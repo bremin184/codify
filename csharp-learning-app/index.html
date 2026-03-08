@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Programming Offline</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#556B2F">
+</head>
+
+<body>
+    <div class="landing-container">
+        <h1 class="landing-title">Learn Programming</h1>
+        <p class="landing-subtitle">Master coding offline at your own pace.</p>
+
+        <div class="language-grid">
+            <a href="csharp_intro.html" class="lang-card csharp active">
+                <h3>C#</h3>
+            </a>
+            <div class="lang-card python inactive">
+                <h3>Python</h3>
+                <small>Coming Soon</small>
+            </div>
+            <div class="lang-card javascript inactive">
+                <h3>JavaScript</h3>
+                <small>Coming Soon</small>
+            </div>
+            <div class="lang-card java inactive">
+                <h3>Java</h3>
+                <small>Coming Soon</small>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js');
+        }
+    </script>
+</body>
+
+</html>

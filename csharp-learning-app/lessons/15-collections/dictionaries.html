@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dictionaries - C# Collections</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a class="active" href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">15.2 Dictionary&lt;TKey, TValue&gt;</h2>
+                    <p>A <strong>Dictionary</strong> stores data as <strong>key-value pairs</strong>. Every item has a unique <em>key</em> that you use to retrieve its <em>value</em>. Think of it like a real dictionary â€” you look up a word (key) to get its definition (value).</p>
+                    <hr>
+
+                    <!-- Lesson 1 -->
+                    <h3 class="subtitle">Lesson 1 â€” Creating a Dictionary</h3>
+                    <p>The syntax <code>Dictionary&lt;TKey, TValue&gt;</code> lets you specify the type of both the key and the value. Keys must be <strong>unique</strong> â€” you cannot have two entries with the same key.</p>
+
+                    <h3 class="subtitle">Syntax</h3>
+                    <div class="code-box"><span class="class">Dictionary</span>&lt;<span class="type">TKey</span>, <span class="type">TValue</span>&gt; name = <span class="keyword">new</span> <span class="class">Dictionary</span>&lt;<span class="type">TKey</span>, <span class="type">TValue</span>&gt;();</div>
+
+                    <h3 class="subtitle">Example</h3>
+                    <div class="code-box"><span class="keyword">using</span> System;
+<span class="keyword">using</span> System.Collections.Generic;
+
+<span class="class">Dictionary</span>&lt;<span class="keyword">int</span>, <span class="keyword">string</span>&gt; students = <span class="keyword">new</span> <span class="class">Dictionary</span>&lt;<span class="keyword">int</span>, <span class="keyword">string</span>&gt;();
+
+students.<span class="method">Add</span>(<span class="number">1</span>, <span class="string">"Logan"</span>);
+students.<span class="method">Add</span>(<span class="number">2</span>, <span class="string">"Mary"</span>);
+students.<span class="method">Add</span>(<span class="number">3</span>, <span class="string">"James"</span>);
+
+Console.<span class="method">WriteLine</span>(students[<span class="number">1</span>]);  <span class="comment">// Access by key</span>
+Console.<span class="method">WriteLine</span>(students[<span class="number">3</span>]);  <span class="comment">// Access by key</span></div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Logan
+James</div>
+                    </div>
+
+                    <div class="notes-section">
+                        <h4>Key Concepts</h4>
+                        <ul>
+                            <li><strong>Key</strong> â€” the unique identifier used to look up a value</li>
+                            <li><strong>Value</strong> â€” the data associated with the key</li>
+                            <li>Keys must be unique â€” adding a duplicate key throws an exception</li>
+                            <li>Values can be any type, including objects and lists</li>
+                        </ul>
+                    </div>
+                    <hr>
+
+                    <!-- Lesson 2 -->
+                    <h3 class="subtitle">Lesson 2 â€” Accessing, Updating &amp; Removing</h3>
+                    <p>Access a value using its key like an array index. Update by assigning a new value to an existing key. Check if a key exists with <code>.ContainsKey()</code> before accessing to avoid exceptions.</p>
+
+                    <div class="code-box"><span class="class">Dictionary</span>&lt;<span class="keyword">string</span>, <span class="keyword">int</span>&gt; scores = <span class="keyword">new</span> <span class="class">Dictionary</span>&lt;<span class="keyword">string</span>, <span class="keyword">int</span>&gt;()
+{
+    { <span class="string">"Alice"</span>, <span class="number">95</span> },
+    { <span class="string">"Bob"</span>,   <span class="number">82</span> },
+    { <span class="string">"Carol"</span>, <span class="number">78</span> }
+};
+
+<span class="comment">// Access</span>
+Console.<span class="method">WriteLine</span>(scores[<span class="string">"Alice"</span>]);   <span class="comment">// 95</span>
+
+<span class="comment">// Update</span>
+scores[<span class="string">"Bob"</span>] = <span class="number">90</span>;
+Console.<span class="method">WriteLine</span>(scores[<span class="string">"Bob"</span>]);     <span class="comment">// 90</span>
+
+<span class="comment">// Safe access â€” check first</span>
+<span class="keyword">if</span> (scores.<span class="method">ContainsKey</span>(<span class="string">"Carol"</span>))
+    Console.<span class="method">WriteLine</span>(scores[<span class="string">"Carol"</span>]); <span class="comment">// 78</span>
+
+<span class="comment">// Remove by key</span>
+scores.<span class="method">Remove</span>(<span class="string">"Carol"</span>);
+Console.<span class="method">WriteLine</span>(scores.Count);       <span class="comment">// 2</span></div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">95
+90
+78
+2</div>
+                    </div>
+                    <hr>
+
+                    <!-- Lesson 3 -->
+                    <h3 class="subtitle">Lesson 3 â€” Looping Through a Dictionary</h3>
+                    <p>Use <code>foreach</code> with <code>var</code> to loop through all key-value pairs. Each iteration gives you a <code>KeyValuePair</code> object with <code>.Key</code> and <code>.Value</code> properties.</p>
+
+                    <div class="code-box"><span class="class">Dictionary</span>&lt;<span class="keyword">string</span>, <span class="keyword">string</span>&gt; capitals = <span class="keyword">new</span> <span class="class">Dictionary</span>&lt;<span class="keyword">string</span>, <span class="keyword">string</span>&gt;()
+{
+    { <span class="string">"Kenya"</span>,    <span class="string">"Nairobi"</span> },
+    { <span class="string">"Uganda"</span>,   <span class="string">"Kampala"</span> },
+    { <span class="string">"Tanzania"</span>, <span class="string">"Dodoma"</span>  }
+};
+
+<span class="comment">// Loop through all key-value pairs</span>
+<span class="keyword">foreach</span> (<span class="keyword">var</span> item <span class="keyword">in</span> capitals)
+{
+    Console.<span class="method">WriteLine</span>(item.Key + <span class="string">" â†’ "</span> + item.Value);
+}
+
+Console.<span class="method">WriteLine</span>(<span class="string">"---"</span>);
+
+<span class="comment">// Loop through keys only</span>
+<span class="keyword">foreach</span> (<span class="keyword">string</span> country <span class="keyword">in</span> capitals.Keys)
+    Console.<span class="method">WriteLine</span>(country);</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Kenya â†’ Nairobi
+Uganda â†’ Kampala
+Tanzania â†’ Dodoma
+---
+Kenya
+Uganda
+Tanzania</div>
+                    </div>
+
+                    <div class="notes-section">
+                        <h4>Common Mistakes</h4>
+                        <ul>
+                            <li>Accessing a key that doesn't exist throws a <code>KeyNotFoundException</code> â€” always use <code>ContainsKey()</code> first</li>
+                            <li>Adding a duplicate key throws an <code>ArgumentException</code> â€” use <code>TryAdd()</code> or check first</li>
+                            <li>Dictionaries are <strong>not ordered</strong> â€” don't rely on insertion order for display</li>
+                        </ul>
+                    </div>
+                    <hr>
+
+                    <!-- Exercises -->
+                    <h3 class="subtitle">Exercises</h3>
+                    <p><strong>Beginner:</strong> Create a <code>Dictionary&lt;int, string&gt;</code> to store product IDs and product names. Add 3 products and print each one.</p>
+                    <p><strong>Intermediate:</strong> Build a word frequency counter. Given a sentence, split it into words and count how many times each word appears using a <code>Dictionary&lt;string, int&gt;</code>.</p>
+                    <p><strong>Advanced:</strong> Create a simple login system using <code>Dictionary&lt;string, string&gt;</code> for username â†’ password. Allow the user to enter a username and password, and check if they match.</p>
+
+                    <div class="topic-nav-buttons">
+                        <a href="lists.html" class="nav-btn">&#8592; Previous: Lists</a>
+                        <a href="queues.html" class="nav-btn">Next: Queues &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+</html>

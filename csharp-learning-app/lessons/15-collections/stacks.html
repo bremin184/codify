@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stacks - C# Collections</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a class="active" href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">15.4 Stack&lt;T&gt;</h2>
+                    <p>A <strong>Stack</strong> is a collection that follows the <strong>LIFO</strong> principle â€” <strong>Last In, First Out</strong>. The last item added is the first item removed. Think of a stack of plates â€” you always take from the top.</p>
+                    <hr>
+
+                    <!-- Lesson 1 -->
+                    <h3 class="subtitle">Lesson 1 â€” What is a Stack?</h3>
+                    <p>Stacks are used in many real programming scenarios: browser back buttons, undo/redo systems, and expression evaluation all rely on the LIFO principle.</p>
+
+                    <div class="code-box"><span class="comment">// Real-world analogy â€” stack of plates</span>
+Add plate   â†’  goes on TOP
+Remove plate â†’ taken from TOP
+
+<span class="comment">// Stack operations</span>
+<span class="method">Push</span>()   â†’  Add to top
+<span class="method">Pop</span>()    â†’  Remove from top
+<span class="method">Peek</span>()   â†’  See top item without removing</div>
+
+                    <h3 class="subtitle">Syntax</h3>
+                    <div class="code-box"><span class="class">Stack</span>&lt;<span class="type">T</span>&gt; stackName = <span class="keyword">new</span> <span class="class">Stack</span>&lt;<span class="type">T</span>&gt;();</div>
+                    <hr>
+
+                    <!-- Lesson 2 -->
+                    <h3 class="subtitle">Lesson 2 â€” Push &amp; Pop</h3>
+                    <p>Use <code>.Push()</code> to add an item to the top. Use <code>.Pop()</code> to remove and return the top item. Use <code>.Peek()</code> to read the top without removing it.</p>
+
+                    <div class="code-box"><span class="keyword">using</span> System;
+<span class="keyword">using</span> System.Collections.Generic;
+
+<span class="class">Stack</span>&lt;<span class="keyword">int</span>&gt; stack = <span class="keyword">new</span> <span class="class">Stack</span>&lt;<span class="keyword">int</span>&gt;();
+
+<span class="comment">// Push items onto the stack</span>
+stack.<span class="method">Push</span>(<span class="number">10</span>);
+stack.<span class="method">Push</span>(<span class="number">20</span>);
+stack.<span class="method">Push</span>(<span class="number">30</span>);
+
+Console.<span class="method">WriteLine</span>(<span class="string">"Top item: "</span> + stack.<span class="method">Peek</span>());   <span class="comment">// 30</span>
+Console.<span class="method">WriteLine</span>(<span class="string">"Stack size: "</span> + stack.Count);   <span class="comment">// 3</span>
+
+<span class="comment">// Pop items off â€” LIFO order</span>
+Console.<span class="method">WriteLine</span>(stack.<span class="method">Pop</span>());  <span class="comment">// 30 (last in, first out)</span>
+Console.<span class="method">WriteLine</span>(stack.<span class="method">Pop</span>());  <span class="comment">// 20</span>
+Console.<span class="method">WriteLine</span>(stack.<span class="method">Pop</span>());  <span class="comment">// 10</span></div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Top item: 30
+Stack size: 3
+30
+20
+10</div>
+                    </div>
+                    <hr>
+
+                    <!-- Lesson 3 -->
+                    <h3 class="subtitle">Lesson 3 â€” Real-World Example: Undo System</h3>
+                    <p>A classic use case for a Stack is implementing an <strong>undo history</strong>. Every action is pushed onto the stack. When the user clicks "Undo", the last action is popped off and reversed.</p>
+
+                    <div class="code-box"><span class="class">Stack</span>&lt;<span class="keyword">string</span>&gt; undoHistory = <span class="keyword">new</span> <span class="class">Stack</span>&lt;<span class="keyword">string</span>&gt;();
+
+<span class="comment">// User performs actions</span>
+undoHistory.<span class="method">Push</span>(<span class="string">"Typed 'Hello'"</span>);
+undoHistory.<span class="method">Push</span>(<span class="string">"Bold text"</span>);
+undoHistory.<span class="method">Push</span>(<span class="string">"Changed font size"</span>);
+
+Console.<span class="method">WriteLine</span>(<span class="string">"Actions performed:"</span>);
+<span class="keyword">foreach</span> (<span class="keyword">string</span> action <span class="keyword">in</span> undoHistory)
+    Console.<span class="method">WriteLine</span>(<span class="string">"  - "</span> + action);
+
+Console.<span class="method">WriteLine</span>(<span class="string">"\nUndoing..."</span>);
+
+<span class="comment">// User presses Ctrl+Z â€” undo last 2 actions</span>
+Console.<span class="method">WriteLine</span>(<span class="string">"Undid: "</span> + undoHistory.<span class="method">Pop</span>());
+Console.<span class="method">WriteLine</span>(<span class="string">"Undid: "</span> + undoHistory.<span class="method">Pop</span>());
+
+Console.<span class="method">WriteLine</span>(<span class="string">"\nRemaining actions: "</span> + undoHistory.Count);</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Actions performed:
+  - Changed font size
+  - Bold text
+  - Typed 'Hello'
+
+Undoing...
+Undid: Changed font size
+Undid: Bold text
+
+Remaining actions: 1</div>
+                    </div>
+
+                    <div class="notes-section">
+                        <h4>Stack vs. Queue Summary</h4>
+                        <ul>
+                            <li><strong>Stack â€” LIFO</strong>: Last in, first out. Like a stack of plates.</li>
+                            <li><strong>Queue â€” FIFO</strong>: First in, first out. Like a line of people.</li>
+                            <li>Both <code>Pop()</code> and <code>Dequeue()</code> throw <code>InvalidOperationException</code> if called on an empty collection</li>
+                            <li>Always check <code>.Count &gt; 0</code> before popping or dequeuing</li>
+                        </ul>
+                    </div>
+                    <hr>
+
+                    <!-- Exercises -->
+                    <h3 class="subtitle">Exercises</h3>
+                    <p><strong>Beginner:</strong> Push the strings <code>"A"</code>, <code>"B"</code>, <code>"C"</code> onto a stack. Pop and print them all in a loop â€” notice they come out in reverse order.</p>
+                    <p><strong>Intermediate:</strong> Use a <code>Stack&lt;string&gt;</code> to simulate browser back navigation. Add 4 "page" URLs with Push. When the user types "back", pop and print the current page name.</p>
+                    <p><strong>Advanced:</strong> Write a method <code>bool IsBalanced(string expression)</code> that uses a stack to check whether brackets are balanced. E.g. <code>"([]{})"</code> = true, <code>"([)]"</code> = false.</p>
+
+                    <div class="topic-nav-buttons">
+                        <a href="queues.html" class="nav-btn">&#8592; Previous: Queues</a>
+                        <a href="hashsets.html" class="nav-btn">Next: HashSet &amp; Generics &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+</html>

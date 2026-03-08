@@ -1,0 +1,437 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Exceptions - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                        <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a class="active" href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">18. Exception Handling</h2>
+                    <p>Exception handling allows programs to <strong>detect, manage, and recover from runtime errors</strong>.</p>
+                    <p>Exception handling is critical because real programs must <strong>handle errors without crashing</strong>. In C#, exception handling is provided by the runtime of the <strong>.NET Common Language Runtime</strong>, which detects runtime errors and throws exceptions.</p>
+
+                    <h3 class="subtitle">Examples of Runtime Errors</h3>
+                    <div class="code-box">Divide by zero
+File not found
+Invalid user input
+Database connection failure</div>
+
+                    <h3 class="subtitle">Main Keywords</h3>
+                    <div class="code-box">try
+catch
+finally
+throw</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">18.1 What is an Exception</h2>
+                    <h3 class="subtitle">Understanding Exceptions</h3>
+                    <p>An <strong>exception</strong> is an error that occurs during program execution.</p>
+
+                    <p>Example Problem:</p>
+                    <div class="code-box">int x = 10;
+int y = 0;
+
+int result = x / y;</div>
+                    <p>This causes:</p>
+                    <div class="code-box">DivideByZeroException</div>
+
+                    <p>Concepts to teach:</p>
+                    <ul>
+                        <li>runtime error</li>
+                        <li>exception object</li>
+                        <li>program crash</li>
+                        <li>stack trace</li>
+                    </ul>
+
+                    <p><strong>Exercise:</strong> Identify which line throws an exception in a given snippet.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Common Exceptions</h3>
+                    <p>Must introduce common C# exceptions:</p>
+                    <div class="code-box">DivideByZeroException
+NullReferenceException
+IndexOutOfRangeException
+FormatException
+FileNotFoundException</div>
+                    
+                    <p>Example:</p>
+                    <div class="code-box">string text = null;
+Console.WriteLine(text.Length);</div>
+                    <p>Exception:</p>
+                    <div class="code-box">NullReferenceException</div>
+
+                    <p><strong>Exercise:</strong> Find which error occurs in a given snippet.</p>
+
+                    <hr>
+
+                    <h2 class="topic-title">18.2 The try Block</h2>
+                    <p>The <code>try</code> block contains code that <strong>might cause an exception</strong>.</p>
+
+                    <h3 class="subtitle">Basic try Usage Syntax</h3>
+                    <div class="code-box">try
+{
+    // risky code
+}</div>
+                    
+                    <p>Example:</p>
+                    <div class="code-box">try
+{
+    int x = 10;
+    int y = 0;
+
+    int result = x / y;
+}</div>
+                    <p><strong>Concept:</strong> The runtime monitors the code inside the block.</p>
+                    <p><strong>Exercise:</strong> Wrap a division operation in a <code>try</code> block.</p>
+
+                    <hr>
+
+                    <h2 class="topic-title">18.3 The catch Block</h2>
+                    <p>The <code>catch</code> block handles exceptions.</p>
+
+                    <h3 class="subtitle">Basic catch Block Syntax</h3>
+                    <div class="code-box">try
+{
+}
+catch
+{
+}</div>
+
+                    <p>Example:</p>
+                    <div class="code-box">try
+{
+    int x = 10;
+    int y = 0;
+    int result = x / y;
+}
+catch
+{
+    Console.WriteLine("Error occurred");
+}</div>
+                    <p>Output:</p>
+                    <div class="code-box">Error occurred</div>
+                    <p><strong>Exercise:</strong> Handle a divide-by-zero error.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Catching Specific Exceptions</h3>
+                    <p>Catch blocks can target <strong>specific exception types</strong>.</p>
+
+                    <p>Example:</p>
+                    <div class="code-box">try
+{
+    int x = 10;
+    int y = 0;
+    int result = x / y;
+}
+catch(DivideByZeroException)
+{
+    Console.WriteLine("Cannot divide by zero");
+}</div>
+                    <p>Output:</p>
+                    <div class="code-box">Cannot divide by zero</div>
+                    <p><strong>Exercise:</strong> Catch a <code>NullReferenceException</code>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Multiple Catch Blocks</h3>
+                    <p>A try block can have multiple catch blocks.</p>
+
+                    <p>Example:</p>
+                    <div class="code-box">try
+{
+    int[] numbers = {1,2,3};
+    Console.WriteLine(numbers[5]);
+}
+catch(IndexOutOfRangeException)
+{
+    Console.WriteLine("Invalid index");
+}
+catch(Exception)
+{
+    Console.WriteLine("General error");
+}</div>
+                    <p><strong>Concepts:</strong> Specific exceptions must come first. General exceptions (like <code>Exception</code>) must come last.</p>
+                    <p><strong>Exercise:</strong> Handle <code>FormatException</code> and <code>DivideByZeroException</code>.</p>
+
+                    <hr>
+
+                    <h2 class="topic-title">18.4 Exception Object</h2>
+                    <p>Exceptions contain information about what went wrong.</p>
+
+                    <h3 class="subtitle">Accessing Exception Details</h3>
+                    <p>Syntax:</p>
+                    <div class="code-box">catch(Exception ex)</div>
+
+                    <p>Example:</p>
+                    <div class="code-box">try
+{
+    int x = int.Parse("abc");
+}
+catch(Exception ex)
+{
+    Console.WriteLine(ex.Message);
+}</div>
+                    <p>Output:</p>
+                    <div class="code-box">Input string was not in a correct format</div>
+
+                    <p>Properties to teach:</p>
+                    <ul>
+                        <li><code>Message</code></li>
+                        <li><code>StackTrace</code></li>
+                        <li><code>Source</code></li>
+                        <li><code>InnerException</code></li>
+                    </ul>
+
+                    <p><strong>Exercise:</strong> Print the exception message.</p>
+
+                    <hr>
+
+                    <h2 class="topic-title">18.5 The finally Block</h2>
+                    <p>The <code>finally</code> block always executes. It is used for <strong>cleanup operations</strong>.</p>
+
+                    <h3 class="subtitle">Basic finally Usage</h3>
+                    <p>Syntax:</p>
+                    <div class="code-box">try
+{
+}
+catch
+{
+}
+finally
+{
+}</div>
+
+                    <p>Example:</p>
+                    <div class="code-box">try
+{
+    int x = 5;
+}
+catch
+{
+    Console.WriteLine("Error");
+}
+finally
+{
+    Console.WriteLine("Finished");
+}</div>
+                    <p>Output:</p>
+                    <div class="code-box">Finished</div>
+
+                    <p><strong>Concepts:</strong> Cleanup, closing resources, database disconnection.</p>
+                    <p><strong>Exercise:</strong> Add finally to close a file.</p>
+
+                    <hr>
+
+                    <h2 class="topic-title">18.6 The throw Keyword</h2>
+                    <p>The <code>throw</code> keyword manually creates exceptions.</p>
+
+                    <h3 class="subtitle">Throwing Exceptions</h3>
+                    <p>Example:</p>
+                    <div class="code-box">int age = -1;
+
+if(age < 0)
+{
+    throw new Exception("Age cannot be negative");
+}</div>
+                    <p>Output:</p>
+                    <div class="code-box">Unhandled Exception: Age cannot be negative</div>
+
+                    <p><strong>Concepts:</strong> Defensive programming, validation rules.</p>
+                    <p><strong>Exercise:</strong> Throw an exception if score &lt; 0.</p>
+
+                    <hr>
+
+                    <h2 class="topic-title">18.7 Custom Exceptions</h2>
+                    <p>Developers can create their own exception classes.</p>
+
+                    <h3 class="subtitle">Creating Custom Exception</h3>
+                    <p>Example:</p>
+                    <div class="code-box">class InvalidAgeException : Exception
+{
+    public InvalidAgeException(string message)
+        : base(message)
+    {
+    }
+}</div>
+                    <p>Usage:</p>
+                    <div class="code-box">if(age < 18)
+{
+    throw new InvalidAgeException("Age must be 18+");
+}</div>
+
+                    <p><strong>Exercise:</strong> Create exception <code>InvalidScoreException</code>.</p>
+
+                    <hr>
+
+                    <h2 class="topic-title">18.8 Exception Propagation</h2>
+                    <p>Exceptions move <strong>up the call stack</strong> until caught.</p>
+
+                    <p>Example:</p>
+                    <div class="code-box">static void MethodA()
+{
+    MethodB();
+}
+
+static void MethodB()
+{
+    throw new Exception("Error");
+}</div>
+
+                    <p><strong>Concepts:</strong> Call stack, stack unwinding, unhandled exception.</p>
+                    <p><strong>Exercise:</strong> Trace the call stack.</p>
+
+                    <hr>
+
+                    <h2 class="topic-title">18.9 Best Practices for Exception Handling</h2>
+                    <ul>
+                        <li>Catch specific exceptions</li>
+                        <li>Avoid empty catch blocks</li>
+                        <li>Do not overuse exceptions</li>
+                        <li>Log errors</li>
+                        <li>Use finally for cleanup</li>
+                    </ul>
+
+                    <p>Example bad code:</p>
+                    <div class="code-box">catch
+{
+}</div>
+                    <p>Better:</p>
+                    <div class="code-box">catch(Exception ex)
+{
+    Console.WriteLine(ex.Message);
+}</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">18.10 Logging Exceptions</h2>
+                    <p>Real applications log errors.</p>
+
+                    <p>Example:</p>
+                    <div class="code-box">catch(Exception ex)
+{
+    File.WriteAllText("error.log", ex.Message);
+}</div>
+
+                    <p><strong>Concepts:</strong> Debugging, error tracking, system monitoring.</p>
+
+                    <hr>
+
+                    <h2 class="topic-title">Exercises Section</h2>
+                    
+                    <h3 class="subtitle">Beginner</h3>
+                    <p>Handle <code>DivideByZeroException</code>.</p>
+
+                    <h3 class="subtitle">Intermediate</h3>
+                    <p>Handle user input errors.</p>
+                    <p>Example:</p>
+                    <div class="code-box">Convert.ToInt32(Console.ReadLine());</div>
+
+                    <h3 class="subtitle">Advanced</h3>
+                    <p>Build a validation system:</p>
+                    <ul>
+                        <li>Age validation</li>
+                        <li>Score validation</li>
+                        <li>File reading validation</li>
+                    </ul>
+
+                    <hr>
+
+                    <h2 class="topic-title">Quiz Questions</h2>
+                    <p>Which keyword ensures cleanup code runs?</p>
+                    <div class="code-box">A. try
+B. finally
+C. throw</div>
+                    <p>Answer: <strong>B. finally</strong></p>
+
+                    <hr>
+
+                    <h2 class="topic-title">Mini Project: Safe Calculator</h2>
+                    <p><strong>Features:</strong></p>
+                    <ul>
+                        <li>Handle divide by zero</li>
+                        <li>Handle invalid input</li>
+                        <li>Log errors</li>
+                        <li>Continue program execution</li>
+                    </ul>
+                    <p><strong>Required methods:</strong></p>
+                    <div class="code-box">Add()
+Subtract()
+Multiply()
+Divide()</div>
+
+                    <div class="topic-nav-buttons">
+                        <a href="../15-collections/hashsets.html" class="nav-btn">&#8592; Previous</a>
+                        <a href="#" class="nav-btn">Next &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+    
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+</html>

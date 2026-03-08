@@ -1,0 +1,286 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abstract Classes - C# Advanced OOP</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a class="active" href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">14.3 Abstract Classes</h2>
+                    <p>An abstract class is a class that is <strong>incomplete by design</strong>. It defines a blueprint that other classes must follow, but it cannot be used directly to create objects. Think of it as a template that enforces structure.</p>
+                    <hr>
+
+                    <!-- Lesson 1 -->
+                    <h3 class="subtitle">Lesson 1 â€” What is an Abstract Class?</h3>
+                    <p>The <code>abstract</code> keyword marks a class as abstract. An abstract class <strong>cannot be instantiated</strong> â€” you cannot create an object from it directly. It only exists to be inherited by other classes.</p>
+
+                    <h3 class="subtitle">Syntax</h3>
+                    <div class="code-box"><span class="keyword">abstract class</span> <span class="class">ClassName</span>
+{
+    <span class="comment">// fields, properties, methods</span>
+}</div>
+
+                    <h3 class="subtitle">Example</h3>
+                    <div class="code-box"><span class="keyword">abstract class</span> <span class="class">Animal</span>
+{
+    <span class="keyword">public string</span> Name;
+
+    <span class="keyword">public void</span> <span class="method">Sleep</span>()
+    {
+        Console.<span class="method">WriteLine</span>(Name + <span class="string">" is sleeping."</span>);
+    }
+}
+
+<span class="keyword">class</span> <span class="class">Dog</span> : <span class="class">Animal</span>
+{
+    <span class="comment">// Dog can add its own methods</span>
+    <span class="keyword">public void</span> <span class="method">Bark</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Woof!"</span>);
+    }
+}</div>
+
+                    <h3 class="subtitle">Valid vs. Invalid</h3>
+                    <div class="code-box"><span class="comment">// âœ— INVALID â€” cannot instantiate abstract class</span>
+<span class="class">Animal</span> a = <span class="keyword">new</span> <span class="class">Animal</span>();   <span class="comment">// Compile error!</span>
+
+<span class="comment">// âœ“ VALID â€” instantiate the derived class</span>
+<span class="class">Dog</span> d = <span class="keyword">new</span> <span class="class">Dog</span>();
+d.Name = <span class="string">"Rex"</span>;
+d.<span class="method">Sleep</span>();   <span class="comment">// inherited from Animal</span>
+d.<span class="method">Bark</span>();    <span class="comment">// defined in Dog</span></div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Rex is sleeping.
+Woof!</div>
+                    </div>
+
+                    <div class="notes-section">
+                        <h4>When to Use Abstract Classes</h4>
+                        <ul>
+                            <li>When you have a concept that makes sense as a base but not as a standalone object (e.g. <code>Shape</code>, <code>Animal</code>, <code>Vehicle</code>)</li>
+                            <li>When you want to share some code between related classes while also enforcing that certain methods must be implemented</li>
+                        </ul>
+                    </div>
+                    <hr>
+
+                    <!-- Lesson 2 -->
+                    <h3 class="subtitle">Lesson 2 â€” Abstract Methods</h3>
+                    <p>An <strong>abstract method</strong> is a method declared in an abstract class that has <strong>no implementation</strong>. Every non-abstract derived class <em>must</em> provide its own implementation using <code>override</code>.</p>
+
+                    <h3 class="subtitle">Syntax</h3>
+                    <div class="code-box"><span class="keyword">abstract class</span> <span class="class">ClassName</span>
+{
+    <span class="keyword">public abstract</span> <span class="type">returnType</span> <span class="method">MethodName</span>();  <span class="comment">// No body!</span>
+}</div>
+
+                    <h3 class="subtitle">Example â€” Shape Calculator</h3>
+                    <div class="code-box"><span class="keyword">abstract class</span> <span class="class">Shape</span>
+{
+    <span class="keyword">public string</span> Color;
+
+    <span class="comment">// Abstract method â€” must be implemented by subclasses</span>
+    <span class="keyword">public abstract double</span> <span class="method">CalculateArea</span>();
+
+    <span class="comment">// Regular method â€” already implemented</span>
+    <span class="keyword">public void</span> <span class="method">Display</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Color: "</span> + Color);
+        Console.<span class="method">WriteLine</span>(<span class="string">"Area: "</span> + <span class="method">CalculateArea</span>());
+    }
+}
+
+<span class="keyword">class</span> <span class="class">Circle</span> : <span class="class">Shape</span>
+{
+    <span class="keyword">public double</span> Radius;
+
+    <span class="keyword">public override double</span> <span class="method">CalculateArea</span>()
+    {
+        <span class="keyword">return</span> Math.PI * Radius * Radius;
+    }
+}
+
+<span class="keyword">class</span> <span class="class">Triangle</span> : <span class="class">Shape</span>
+{
+    <span class="keyword">public double</span> Base, Height;
+
+    <span class="keyword">public override double</span> <span class="method">CalculateArea</span>()
+    {
+        <span class="keyword">return</span> <span class="number">0.5</span> * Base * Height;
+    }
+}</div>
+
+                    <h3 class="subtitle">Usage</h3>
+                    <div class="code-box"><span class="class">Circle</span> c = <span class="keyword">new</span> <span class="class">Circle</span> { Color = <span class="string">"Red"</span>, Radius = <span class="number">7</span> };
+<span class="class">Triangle</span> t = <span class="keyword">new</span> <span class="class">Triangle</span> { Color = <span class="string">"Blue"</span>, Base = <span class="number">10</span>, Height = <span class="number">5</span> };
+
+c.<span class="method">Display</span>();
+Console.<span class="method">WriteLine</span>(<span class="string">"---"</span>);
+t.<span class="method">Display</span>();</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Color: Red
+Area: 153.93804002589985
+---
+Color: Blue
+Area: 25</div>
+                    </div>
+
+                    <div class="notes-section">
+                        <h4>Rules for Abstract Methods</h4>
+                        <ul>
+                            <li>Abstract methods can only exist in abstract classes</li>
+                            <li>They have <strong>no body</strong> â€” just a declaration ending with <code>;</code></li>
+                            <li>Every concrete (non-abstract) derived class <strong>must</strong> override them</li>
+                            <li>They are automatically <code>virtual</code> â€” you don't need both keywords</li>
+                        </ul>
+                    </div>
+                    <hr>
+
+                    <!-- Lesson 3 -->
+                    <h3 class="subtitle">Lesson 3 â€” Abstract Class with Normal Methods</h3>
+                    <p>Abstract classes can mix <strong>abstract methods</strong> (must be overridden) with <strong>regular methods</strong> (already implemented). This lets you share common behavior while enforcing specific behavior in derived classes.</p>
+
+                    <h3 class="subtitle">Example â€” Animal with Shared and Abstract Behavior</h3>
+                    <div class="code-box"><span class="keyword">abstract class</span> <span class="class">Animal</span>
+{
+    <span class="keyword">public string</span> Name;
+
+    <span class="comment">// Regular methods â€” shared by all animals</span>
+    <span class="keyword">public void</span> <span class="method">Sleep</span>()
+    {
+        Console.<span class="method">WriteLine</span>(Name + <span class="string">" is sleeping."</span>);
+    }
+
+    <span class="keyword">public void</span> <span class="method">Move</span>()
+    {
+        Console.<span class="method">WriteLine</span>(Name + <span class="string">" is moving."</span>);
+    }
+
+    <span class="comment">// Abstract methods â€” every animal must define these</span>
+    <span class="keyword">public abstract void</span> <span class="method">Speak</span>();
+    <span class="keyword">public abstract string</span> <span class="method">GetType</span>();
+}
+
+<span class="keyword">class</span> <span class="class">Dog</span> : <span class="class">Animal</span>
+{
+    <span class="keyword">public override void</span> <span class="method">Speak</span>()
+    {
+        Console.<span class="method">WriteLine</span>(Name + <span class="string">" says: Woof!"</span>);
+    }
+
+    <span class="keyword">public override string</span> <span class="method">GetType</span>()
+    {
+        <span class="keyword">return</span> <span class="string">"Canine"</span>;
+    }
+}
+
+<span class="keyword">class</span> <span class="class">Bird</span> : <span class="class">Animal</span>
+{
+    <span class="keyword">public override void</span> <span class="method">Speak</span>()
+    {
+        Console.<span class="method">WriteLine</span>(Name + <span class="string">" says: Tweet!"</span>);
+    }
+
+    <span class="keyword">public override string</span> <span class="method">GetType</span>()
+    {
+        <span class="keyword">return</span> <span class="string">"Avian"</span>;
+    }
+}</div>
+
+                    <h3 class="subtitle">Usage</h3>
+                    <div class="code-box"><span class="class">Dog</span> dog = <span class="keyword">new</span> <span class="class">Dog</span> { Name = <span class="string">"Buddy"</span> };
+dog.<span class="method">Sleep</span>();    <span class="comment">// from Animal</span>
+dog.<span class="method">Move</span>();     <span class="comment">// from Animal</span>
+dog.<span class="method">Speak</span>();    <span class="comment">// from Dog</span>
+Console.<span class="method">WriteLine</span>(<span class="string">"Type: "</span> + dog.<span class="method">GetType</span>());</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Buddy is sleeping.
+Buddy is moving.
+Buddy says: Woof!
+Type: Canine</div>
+                    </div>
+                    <hr>
+
+                    <!-- Exercises -->
+                    <h3 class="subtitle">Exercises</h3>
+                    <p><strong>Beginner:</strong> Create an abstract class <code>Shape</code> with an abstract method <code>Draw()</code>. Create <code>Square</code> and <code>Star</code> derived classes that each override <code>Draw()</code>.</p>
+                    <p><strong>Intermediate:</strong> Build an abstract class <code>Employee</code> with fields <code>Name</code> and <code>HourlyRate</code>, a regular method <code>Greet()</code>, and an abstract method <code>CalculatePay(int hours)</code>. Implement <code>FullTimeEmployee</code> and <code>PartTimeEmployee</code> with different pay logic.</p>
+                    <p><strong>Advanced:</strong> Design an abstract <code>PaymentProcessor</code> class with abstract methods <code>ProcessPayment(double amount)</code> and <code>GetProvider()</code>. Implement <code>CreditCardPayment</code> and <code>MpesaPayment</code> subclasses.</p>
+
+                    <div class="topic-nav-buttons">
+                        <a href="polymorphism.html" class="nav-btn">&#8592; Previous: Polymorphism</a>
+                        <a href="interfaces.html" class="nav-btn">Next: Interfaces &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interfaces - C# Advanced OOP</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a class="active" href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">14.4 Interfaces &amp; 14.5 Dependency Injection</h2>
+                    <p>Interfaces define a <strong>contract</strong> â€” a set of methods and properties that a class <em>must</em> implement. They enable flexible, decoupled designs and are the foundation of modern software architecture in C#.</p>
+                    <hr>
+
+                    <!-- Lesson 1 -->
+                    <h3 class="subtitle">Lesson 1 â€” What is an Interface?</h3>
+                    <p>An interface is like a <strong>promise</strong>: any class that implements an interface guarantees it will provide those methods. Interfaces use the <code>I</code> prefix by convention (e.g. <code>IShape</code>, <code>IDrive</code>).</p>
+                    <p>Unlike classes, interfaces cannot have fields or constructors, and all their members are implicitly <code>public</code>.</p>
+
+                    <h3 class="subtitle">Syntax</h3>
+                    <div class="code-box"><span class="keyword">interface</span> <span class="class">IInterfaceName</span>
+{
+    <span class="type">returnType</span> <span class="method">MethodName</span>();  <span class="comment">// No body, no access modifier</span>
+}</div>
+
+                    <h3 class="subtitle">Example</h3>
+                    <div class="code-box"><span class="keyword">interface</span> <span class="class">IShape</span>
+{
+    <span class="keyword">void</span> <span class="method">Draw</span>();
+    <span class="keyword">double</span> <span class="method">CalculateArea</span>();
+}
+
+<span class="keyword">class</span> <span class="class">Circle</span> : <span class="class">IShape</span>
+{
+    <span class="keyword">public double</span> Radius;
+
+    <span class="keyword">public void</span> <span class="method">Draw</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Drawing circle â—‹"</span>);
+    }
+
+    <span class="keyword">public double</span> <span class="method">CalculateArea</span>()
+    {
+        <span class="keyword">return</span> Math.PI * Radius * Radius;
+    }
+}
+
+<span class="keyword">class</span> <span class="class">Square</span> : <span class="class">IShape</span>
+{
+    <span class="keyword">public double</span> Side;
+
+    <span class="keyword">public void</span> <span class="method">Draw</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Drawing square â–¡"</span>);
+    }
+
+    <span class="keyword">public double</span> <span class="method">CalculateArea</span>()
+    {
+        <span class="keyword">return</span> Side * Side;
+    }
+}</div>
+
+                    <h3 class="subtitle">Usage</h3>
+                    <div class="code-box"><span class="class">IShape</span>[] shapes = {
+    <span class="keyword">new</span> <span class="class">Circle</span> { Radius = <span class="number">5</span> },
+    <span class="keyword">new</span> <span class="class">Square</span> { Side = <span class="number">4</span> }
+};
+
+<span class="keyword">foreach</span> (<span class="class">IShape</span> shape <span class="keyword">in</span> shapes)
+{
+    shape.<span class="method">Draw</span>();
+    Console.<span class="method">WriteLine</span>(<span class="string">"Area: "</span> + shape.<span class="method">CalculateArea</span>());
+}</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Drawing circle â—‹
+Area: 78.53981633974483
+Drawing square â–¡
+Area: 16</div>
+                    </div>
+
+                    <div class="notes-section">
+                        <h4>Key Rules</h4>
+                        <ul>
+                            <li>Interface members have <strong>no access modifiers</strong> â€” they're always public</li>
+                            <li>A class implementing an interface <strong>must</strong> implement ALL interface members</li>
+                            <li>By convention, interface names start with <code>I</code></li>
+                            <li>You can use an interface as a <strong>variable type</strong> â€” enabling polymorphism</li>
+                        </ul>
+                    </div>
+                    <hr>
+
+                    <!-- Lesson 2 -->
+                    <h3 class="subtitle">Lesson 2 â€” Multiple Interfaces</h3>
+                    <p>C# does <strong>not</strong> allow a class to inherit from multiple base classes. But a class <em>can</em> implement <strong>multiple interfaces</strong>. This makes interfaces the tool for achieving multiple-type behavior.</p>
+
+                    <h3 class="subtitle">Example â€” Duck implements IFly and ISwim</h3>
+                    <div class="code-box"><span class="keyword">interface</span> <span class="class">IFly</span>
+{
+    <span class="keyword">void</span> <span class="method">Fly</span>();
+}
+
+<span class="keyword">interface</span> <span class="class">ISwim</span>
+{
+    <span class="keyword">void</span> <span class="method">Swim</span>();
+}
+
+<span class="keyword">interface</span> <span class="class">IWalk</span>
+{
+    <span class="keyword">void</span> <span class="method">Walk</span>();
+}
+
+<span class="comment">// Duck can fly, swim, AND walk</span>
+<span class="keyword">class</span> <span class="class">Duck</span> : <span class="class">IFly</span>, <span class="class">ISwim</span>, <span class="class">IWalk</span>
+{
+    <span class="keyword">public void</span> <span class="method">Fly</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Duck is flying!"</span>);
+    }
+
+    <span class="keyword">public void</span> <span class="method">Swim</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Duck is swimming!"</span>);
+    }
+
+    <span class="keyword">public void</span> <span class="method">Walk</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Duck is waddling!"</span>);
+    }
+}</div>
+
+                    <h3 class="subtitle">Real-World Example â€” Printer/Scanner</h3>
+                    <div class="code-box"><span class="keyword">interface</span> <span class="class">IPrint</span>
+{
+    <span class="keyword">void</span> <span class="method">Print</span>(<span class="keyword">string</span> document);
+}
+
+<span class="keyword">interface</span> <span class="class">IScan</span>
+{
+    <span class="keyword">void</span> <span class="method">Scan</span>();
+}
+
+<span class="keyword">class</span> <span class="class">AllInOnePrinter</span> : <span class="class">IPrint</span>, <span class="class">IScan</span>
+{
+    <span class="keyword">public void</span> <span class="method">Print</span>(<span class="keyword">string</span> document)
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Printing: "</span> + document);
+    }
+
+    <span class="keyword">public void</span> <span class="method">Scan</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Scanning document..."</span>);
+    }
+}</div>
+
+                    <h3 class="subtitle">Usage</h3>
+                    <div class="code-box"><span class="class">AllInOnePrinter</span> printer = <span class="keyword">new</span> <span class="class">AllInOnePrinter</span>();
+printer.<span class="method">Print</span>(<span class="string">"Report.pdf"</span>);
+printer.<span class="method">Scan</span>();
+</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Printing: Report.pdf
+Scanning document...</div>
+                    </div>
+                    <hr>
+
+                    <!-- Lesson 3 -->
+                    <h3 class="subtitle">Lesson 3 â€” Interface vs. Abstract Class</h3>
+                    <p>A common question is: <em>when should I use an interface vs. an abstract class?</em> Here is a clear comparison:</p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Interface</th>
+                                <th>Abstract Class</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Multiple inheritance</td>
+                                <td>Yes â€” implement many</td>
+                                <td>No â€” only one base class</td>
+                            </tr>
+                            <tr>
+                                <td>Fields</td>
+                                <td>No</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td>Constructors</td>
+                                <td>No</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td>Method implementation</td>
+                                <td>No (default optional in C# 8+)</td>
+                                <td>Yes â€” can mix abstract and normal</td>
+                            </tr>
+                            <tr>
+                                <td>Access modifiers</td>
+                                <td>Always public</td>
+                                <td>Any access level</td>
+                            </tr>
+                            <tr>
+                                <td>Best for</td>
+                                <td>Defining capabilities / contracts</td>
+                                <td>Sharing common base code</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="notes-section">
+                        <h4>Rule of Thumb</h4>
+                        <ul>
+                            <li>Use an <strong>interface</strong> when you want to define a <em>capability</em> that unrelated classes can share (e.g. <code>IComparable</code>, <code>IDisposable</code>)</li>
+                            <li>Use an <strong>abstract class</strong> when you have a natural hierarchy and want to share code between closely related classes</li>
+                        </ul>
+                    </div>
+                    <hr>
+
+                    <!-- 14.5 Dependency Injection -->
+                    <h3 class="subtitle">14.5 â€” Dependency Injection (Intro)</h3>
+                    <p>Dependency Injection (DI) is a design technique where an object <strong>receives its dependencies from outside</strong> rather than creating them internally. This makes code more flexible, testable, and modular.</p>
+
+                    <h3 class="subtitle">The Problem â€” Tight Coupling</h3>
+                    <div class="code-box"><span class="comment">// Bad design â€” Car creates its own Engine</span>
+<span class="keyword">class</span> <span class="class">Car</span>
+{
+    <span class="keyword">private</span> <span class="class">Engine</span> engine = <span class="keyword">new</span> <span class="class">Engine</span>();  <span class="comment">// Hard-coded dependency</span>
+
+    <span class="keyword">public void</span> <span class="method">Start</span>()
+    {
+        engine.<span class="method">Run</span>();
+    }
+}</div>
+
+                    <p>This is a problem because if you want to use a different Engine (e.g. an <code>ElectricEngine</code>), you must change the class itself.</p>
+
+                    <h3 class="subtitle">Better Design â€” Constructor Injection via Interface</h3>
+                    <div class="code-box"><span class="comment">// Define a contract for any engine</span>
+<span class="keyword">interface</span> <span class="class">IEngine</span>
+{
+    <span class="keyword">void</span> <span class="method">Run</span>();
+}
+
+<span class="comment">// Two different implementations</span>
+<span class="keyword">class</span> <span class="class">PetrolEngine</span> : <span class="class">IEngine</span>
+{
+    <span class="keyword">public void</span> <span class="method">Run</span>() { Console.<span class="method">WriteLine</span>(<span class="string">"Petrol engine running!"</span>); }
+}
+
+<span class="keyword">class</span> <span class="class">ElectricEngine</span> : <span class="class">IEngine</span>
+{
+    <span class="keyword">public void</span> <span class="method">Run</span>() { Console.<span class="method">WriteLine</span>(<span class="string">"Electric engine running!"</span>); }
+}
+
+<span class="comment">// Car receives its engine from outside (injected)</span>
+<span class="keyword">class</span> <span class="class">Car</span>
+{
+    <span class="keyword">private</span> <span class="class">IEngine</span> engine;
+
+    <span class="keyword">public</span> <span class="class">Car</span>(<span class="class">IEngine</span> engine)   <span class="comment">// Engine is injected here</span>
+    {
+        <span class="keyword">this</span>.engine = engine;
+    }
+
+    <span class="keyword">public void</span> <span class="method">Start</span>()
+    {
+        engine.<span class="method">Run</span>();
+    }
+}</div>
+
+                    <h3 class="subtitle">Usage</h3>
+                    <div class="code-box"><span class="class">Car</span> petrolCar = <span class="keyword">new</span> <span class="class">Car</span>(<span class="keyword">new</span> <span class="class">PetrolEngine</span>());
+petrolCar.<span class="method">Start</span>();
+
+<span class="class">Car</span> electricCar = <span class="keyword">new</span> <span class="class">Car</span>(<span class="keyword">new</span> <span class="class">ElectricEngine</span>());
+electricCar.<span class="method">Start</span>();</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Petrol engine running!
+Electric engine running!</div>
+                    </div>
+
+                    <div class="notes-section">
+                        <h4>Benefits of Dependency Injection</h4>
+                        <ul>
+                            <li><strong>Loose coupling</strong> â€” classes don't know which implementation they're using</li>
+                            <li><strong>Testability</strong> â€” you can inject a mock or fake engine for unit testing</li>
+                            <li><strong>Flexibility</strong> â€” swap implementations without changing the class</li>
+                            <li><strong>Modularity</strong> â€” each class focuses on one job</li>
+                        </ul>
+                    </div>
+                    <hr>
+
+                    <!-- Module Exercises -->
+                    <h3 class="subtitle">Module Exercises</h3>
+                    <p><strong>Beginner:</strong> Create interface <code>IVehicle</code> with methods <code>Start()</code> and <code>Stop()</code>. Implement it in classes <code>Car</code> and <code>Bicycle</code>.</p>
+                    <p><strong>Intermediate:</strong> Create interfaces <code>IPrint</code> and <code>IScan</code>. Build a <code>BasicPrinter</code> that only implements <code>IPrint</code> and an <code>OfficePrinter</code> that implements both.</p>
+                    <p><strong>Advanced:</strong> Build a payment system using DI. Create interface <code>IPaymentProcessor</code> with <code>ProcessPayment(double amount)</code>. Implement <code>CreditCardPayment</code>, <code>MpesaPayment</code>, and <code>PaypalPayment</code>. Create a <code>Checkout</code> class that accepts any <code>IPaymentProcessor</code> through its constructor and processes payments without knowing which provider is used.</p>
+
+                    <!-- Mini Project -->
+                    <h3 class="subtitle">&#127941; Mini Project â€” Vehicle System</h3>
+                    <p>Build a vehicle management system using what you've learned in this entire module:</p>
+                    <div class="code-box"><span class="comment">// Requirements:</span>
+
+<span class="comment">// 1. Interface</span>
+<span class="keyword">interface</span> <span class="class">IDrive</span>
+{
+    <span class="keyword">void</span> <span class="method">Start</span>();
+    <span class="keyword">void</span> <span class="method">Stop</span>();
+    <span class="keyword">void</span> <span class="method">Accelerate</span>(<span class="keyword">int</span> speed);
+}
+
+<span class="comment">// 2. Abstract base class</span>
+<span class="keyword">abstract class</span> <span class="class">Vehicle</span> : <span class="class">IDrive</span>
+{
+    <span class="keyword">public string</span> Model;
+    <span class="keyword">public abstract string</span> <span class="method">GetVehicleType</span>();
+    <span class="comment">// ... implement Start, Stop, Accelerate</span>
+}
+
+<span class="comment">// 3. Concrete classes</span>
+<span class="keyword">class</span> <span class="class">Car</span> : <span class="class">Vehicle</span> { <span class="comment">/* ... */</span> }
+<span class="keyword">class</span> <span class="class">Bike</span> : <span class="class">Vehicle</span> { <span class="comment">/* ... */</span> }
+<span class="keyword">class</span> <span class="class">Truck</span> : <span class="class">Vehicle</span> { <span class="comment">/* ... */</span> }
+
+<span class="comment">// 4. Test with an array of Vehicle objects</span></div>
+
+                    <div class="topic-nav-buttons">
+                        <a href="abstract-classes.html" class="nav-btn">&#8592; Previous: Abstract Classes</a>
+                        <a href="../15-collections/lists.html" class="nav-btn">Next: Collections &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+</html>

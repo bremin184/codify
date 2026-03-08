@@ -1,0 +1,473 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Data Types - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a class="active" href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">C# Data Types</h2>
+
+                    <p>Every variable in C# stores a specific kind of data.</p>
+                    <p>A data type tells the computer what type of value a variable can hold and how much memory should
+                        be reserved for that value.</p>
+                    <p>For example, numbers, text, and logical values all require different storage formats.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">What Is a Data Type?</h3>
+                    <p>A data type defines the kind of data a variable can store.</p>
+                    <p>It also determines what operations can be performed on that data.</p>
+                    <p>Example concept:</p>
+                    <div class="code-box">int age = 25;</div>
+                    <p>Explanation:</p>
+                    <div class="code-box">int â†’ data type
+                        age â†’ variable name
+                        25 â†’ stored value</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Why Data Types Exist</h3>
+                    <p>Computers manage memory very precisely.</p>
+                    <p>Different kinds of data require different amounts of memory and different ways of processing
+                        them.</p>
+                    <ul>
+                        <li>Numbers require arithmetic operations</li>
+                        <li>Text requires character storage</li>
+                        <li>Boolean values represent true or false</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">How Data Types Control Memory</h3>
+                    <p>Each data type reserves a specific number of bytes in memory.</p>
+                    <p>Example:</p>
+                    <div class="code-box">int â†’ 4 bytes
+                        double â†’ 8 bytes
+                        char â†’ 2 bytes
+                        bool â†’ 1 byte</div>
+                    <p>Memory concept:</p>
+                    <div class="code-box">Variable â†’ Memory Address â†’ Stored Value</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Categories of C# Data Types</h3>
+                    <p>C# data types are divided into three main categories:</p>
+                    <ul>
+                        <li>Value Types</li>
+                        <li>Reference Types</li>
+                        <li>Pointer Types</li>
+                    </ul>
+                    <p>For beginner learning we focus on:</p>
+                    <div class="code-box">Value Types
+                        Reference Types</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Value Types vs Reference Types</h3>
+                    <p>Value types store the actual data directly inside the variable.</p>
+                    <p>Reference types store a reference (memory address) pointing to where the data is located.</p>
+                    <p>Value types:</p>
+                    <div class="code-box">int
+                        double
+                        bool
+                        char</div>
+                    <p>Reference types:</p>
+                    <div class="code-box">string
+                        arrays
+                        objects</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Common Built-in Data Types</h3>
+                    <ul>
+                        <li><code>int</code></li>
+                        <li><code>double</code></li>
+                        <li><code>float</code></li>
+                        <li><code>char</code></li>
+                        <li><code>bool</code></li>
+                        <li><code>string</code></li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">Integer Types</h3>
+                    <p>Integer types store whole numbers without decimal points.</p>
+                    <p>Examples:</p>
+                    <div class="code-box">-5
+                        0
+                        42
+                        1000</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Integer Variable</h3>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        int number = 10;
+
+                        Console.WriteLine(number);
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">10</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Floating-Point Types</h3>
+                    <p>Floating-point numbers represent numbers with decimal points.</p>
+                    <p>Examples:</p>
+                    <div class="code-box">3.14
+                        10.5
+                        -0.25</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Decimal Numbers</h3>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        double price = 19.99;
+
+                        Console.WriteLine(price);
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">19.99</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Character Type</h3>
+                    <p>The <code>char</code> type stores a single character.</p>
+                    <p>Characters are enclosed in single quotes.</p>
+                    <p>Example:</p>
+                    <div class="code-box">'A'
+                        'B'
+                        '9'</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Using char</h3>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        char grade = 'A';
+
+                        Console.WriteLine(grade);
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">A</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Boolean Type</h3>
+                    <p>The <code>bool</code> type stores logical values.</p>
+                    <p>Possible values:</p>
+                    <div class="code-box">true
+                        false</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Using bool</h3>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        bool isOnline = true;
+
+                        Console.WriteLine(isOnline);
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">True</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">String Type</h3>
+                    <p>The <code>string</code> type stores sequences of characters.</p>
+                    <p>Strings are enclosed in double quotation marks.</p>
+                    <p>Example:</p>
+                    <div class="code-box">"Hello"
+                        "Programming"
+                        "John"</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Using string</h3>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        string name = "Alice";
+
+                        Console.WriteLine(name);
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">Alice</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">The var Keyword</h3>
+                    <p>C# allows automatic type detection using the <code>var</code> keyword.</p>
+                    <p>The compiler determines the variable's type based on the assigned value.</p>
+                    <p>Example:</p>
+                    <div class="code-box">var age = 30;
+                        var price = 12.5;
+                        var name = "Emma";</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Type Safety in C#</h3>
+                    <p>C# is a <strong>type-safe</strong> language.</p>
+                    <p>This means you cannot store the wrong kind of data inside a variable.</p>
+                    <p>Example error:</p>
+                    <div class="code-box">int number = "Hello";</div>
+                    <p>This will cause a compilation error because text cannot be stored in an integer variable.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Type Size and Memory</h3>
+                    <table>
+                        <tr>
+                            <th>Type</th>
+                            <th>Size</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td>int</td>
+                            <td>4 bytes</td>
+                            <td>whole numbers</td>
+                        </tr>
+                        <tr>
+                            <td>double</td>
+                            <td>8 bytes</td>
+                            <td>decimal numbers</td>
+                        </tr>
+                        <tr>
+                            <td>float</td>
+                            <td>4 bytes</td>
+                            <td>decimal (less precision)</td>
+                        </tr>
+                        <tr>
+                            <td>char</td>
+                            <td>2 bytes</td>
+                            <td>single character</td>
+                        </tr>
+                        <tr>
+                            <td>bool</td>
+                            <td>1 byte</td>
+                            <td>true or false</td>
+                        </tr>
+                        <tr>
+                            <td>string</td>
+                            <td>varies</td>
+                            <td>sequence of characters</td>
+                        </tr>
+                    </table>
+
+                    <hr>
+
+                    <h3 class="subtitle">Default Values of Data Types</h3>
+                    <table>
+                        <tr>
+                            <th>Type</th>
+                            <th>Default Value</th>
+                        </tr>
+                        <tr>
+                            <td>int</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td>double</td>
+                            <td>0.0</td>
+                        </tr>
+                        <tr>
+                            <td>bool</td>
+                            <td>false</td>
+                        </tr>
+                        <tr>
+                            <td>char</td>
+                            <td>'\0'</td>
+                        </tr>
+                        <tr>
+                            <td>string</td>
+                            <td>null</td>
+                        </tr>
+                    </table>
+
+                    <hr>
+
+                    <h3 class="subtitle">Type Conversion</h3>
+                    <p>Sometimes values must be converted between different data types.</p>
+                    <p>Two main types:</p>
+                    <div class="code-box">Implicit Conversion
+                        Explicit Conversion</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Implicit Conversion</h3>
+                    <p>The compiler converts automatically when it is safe to do so.</p>
+                    <p>Example:</p>
+                    <div class="code-box">int number = 10;
+                        double result = number;</div>
+                    <p>This works because <code>double</code> is larger than <code>int</code>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Explicit Conversion (Casting)</h3>
+                    <p>You must manually convert when data could be lost.</p>
+                    <p>Example:</p>
+                    <div class="code-box">double price = 9.99;
+                        int rounded = (int)price;
+
+                        Console.WriteLine(rounded);</div>
+                    <p>Output:</p>
+                    <div class="code-box">9</div>
+                    <p>The decimal part is lost during casting.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Common Mistakes</h3>
+                    <ul>
+                        <li>Storing text inside numeric types</li>
+                        <li>Using wrong data types</li>
+                        <li>Forgetting quotes for strings</li>
+                        <li>Confusing <code>char</code> and <code>string</code></li>
+                    </ul>
+                    <p>Example mistake:</p>
+                    <div class="code-box">int number = "10";</div>
+                    <p>Error because <strong>text cannot be stored in an integer</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Best Practices</h3>
+                    <ul>
+                        <li>Choose the smallest appropriate data type</li>
+                        <li>Use descriptive variable names</li>
+                        <li>Use <code>double</code> for decimal calculations</li>
+                        <li>Use <code>bool</code> for logical conditions</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">Real World Analogy</h3>
+                    <p>Think of data types like different types of containers.</p>
+                    <p>Example:</p>
+                    <div class="code-box">Number container â†’ int
+
+                        Decimal container â†’ double
+
+                        Letter container â†’ char
+
+                        Text container â†’ string
+
+                        True/False container â†’ bool</div>
+                    <p>Each container can only store a <strong>specific kind of item</strong>.</p>
+
+                    <hr>
+
+                    <div class="notes-section">
+                        <h3 class="subtitle">Summary</h3>
+                        <ul>
+                            <li>Data types define what kind of data a variable can store.</li>
+                            <li>Different data types use different memory sizes.</li>
+                            <li>Common types include <code>int</code>, <code>double</code>, <code>char</code>,
+                                <code>bool</code>, and <code>string</code>.
+                            </li>
+                            <li>Value types store data directly.</li>
+                            <li>Reference types store memory references.</li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-nav-buttons">
+                        <a href="../05-variables/variables.html" class="nav-btn">&#8592; Previous</a>
+                        <a href="../07-type-casting/type-casting.html" class="nav-btn">Next &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+
+</html>

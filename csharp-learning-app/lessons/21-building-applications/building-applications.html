@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Building Applications - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                        <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a class="active" href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">23. Building Applications in C#</h2>
+
+                    <p>C# can be used to <strong>build a variety of applications</strong> across platforms:</p>
+                    <ul>
+                        <li><strong>Console applications</strong> &rarr; simple command-line tools</li>
+                        <li><strong>Web APIs</strong> &rarr; services for web and mobile clients</li>
+                        <li><strong>Desktop applications</strong> &rarr; Windows apps with GUI</li>
+                        <li><strong>Mobile applications</strong> &rarr; cross-platform apps using .NET MAUI or Xamarin</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">23.1 Console Applications</h3>
+                    <p>Console apps are <strong>text-based programs</strong>. They are ideal for learning, utilities, and scripts.</p>
+
+                    <p><strong>Creating a Console App:</strong></p>
+                    <div class="code-box">dotnet new console -n MyConsoleApp
+cd MyConsoleApp
+dotnet run</div>
+
+                    <p><strong>Program Structure:</strong></p>
+                    <div class="code-box">using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Hello, Console!");
+        Console.Write("Enter your name: ");
+        string name = Console.ReadLine();
+        Console.WriteLine($"Welcome, {name}!");
+    }
+}</div>
+
+                    <p><strong>Exercise:</strong> Create a console app that asks the user for two numbers and prints their sum.</p>
+                    <p><strong>Best Practices:</strong></p>
+                    <ul>
+                        <li>Keep the code modular &rarr; use methods</li>
+                        <li>Validate user input</li>
+                        <li>Use meaningful variable names</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">23.2 Web APIs using ASP.NET Core</h3>
+                    <p>Web APIs allow clients (web, mobile, desktop) to <strong>communicate via HTTP</strong> using <strong>controllers</strong>, <strong>routes</strong>, and <strong>JSON responses</strong>.</p>
+
+                    <p><strong>Creating a Web API Project:</strong></p>
+                    <div class="code-box">dotnet new webapi -n MyWebAPI
+cd MyWebAPI
+dotnet run</div>
+
+                    <p><strong>Example Controller:</strong></p>
+                    <div class="code-box">using Microsoft.AspNetCore.Mvc;
+
+[ApiController]
+[Route("api/[controller]")]
+public class CalculatorController : ControllerBase
+{
+    [HttpGet("add")]
+    public int Add(int a, int b) =&gt; a + b;
+
+    [HttpGet("multiply")]
+    public int Multiply(int a, int b) =&gt; a * b;
+}</div>
+
+                    <p><strong>Test with:</strong> <code>https://localhost:5001/api/calculator/add?a=5&amp;b=3</code></p>
+                    <p><strong>Exercise:</strong> Create an API with CRUD operations for a <code>Student</code> entity.</p>
+                    
+                    <p><strong>Best Practices:</strong></p>
+                    <ul>
+                        <li>Use <strong>Dependency Injection</strong> for services</li>
+                        <li>Use <strong>DTOs</strong> for client communication</li>
+                        <li>Implement <strong>error handling and logging</strong></li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">23.3 Desktop Applications</h3>
+                    <p>Desktop apps provide <strong>graphical user interfaces (GUI)</strong>.</p>
+                    <p>Frameworks:</p>
+                    <ul>
+                        <li><strong>Windows Forms</strong> &rarr; simple desktop apps</li>
+                        <li><strong>WPF (Windows Presentation Foundation)</strong> &rarr; modern GUI apps, uses <strong>XAML</strong> for layout</li>
+                    </ul>
+
+                    <p><strong>Example WPF Application (XAML):</strong></p>
+                    <div class="code-box">&lt;Window x:Class="MyWpfApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        Title="Hello WPF" Height="200" Width="400"&gt;
+    &lt;StackPanel&gt;
+        &lt;TextBox Name="NameInput" Width="200" Margin="10"/&gt;
+        &lt;Button Click="Greet_Click" Width="100" Margin="10"&gt;Greet&lt;/Button&gt;
+        &lt;TextBlock Name="GreetingText" Margin="10"/&gt;
+    &lt;/StackPanel&gt;
+&lt;/Window&gt;</div>
+
+                    <p><strong>C# Code-Behind:</strong></p>
+                    <div class="code-box">private void Greet_Click(object sender, RoutedEventArgs e)
+{
+    GreetingText.Text = $"Hello, {NameInput.Text}!";
+}</div>
+
+                    <p><strong>Exercise:</strong> Create a desktop app that calculates BMI based on user input.</p>
+
+                    <p><strong>Best Practices:</strong></p>
+                    <ul>
+                        <li>Separate UI from logic &rarr; <strong>MVVM pattern</strong></li>
+                        <li>Handle exceptions gracefully</li>
+                        <li>Keep UI responsive &rarr; use <strong>async operations</strong></li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">23.4 Mobile Applications</h3>
+                    <p>Use <strong>.NET MAUI</strong> or <strong>Xamarin.Forms</strong> to build <strong>cross-platform apps</strong> with a single codebase for <strong>iOS, Android, Windows, macOS</strong>.</p>
+
+                    <p><strong>Creating a .NET MAUI App:</strong></p>
+                    <div class="code-box">dotnet new maui -n MyMauiApp
+cd MyMauiApp
+dotnet build
+dotnet run</div>
+
+                    <p><strong>Basic Example (XAML):</strong></p>
+                    <div class="code-box">&lt;VerticalStackLayout&gt;
+    &lt;Entry x:Name="NameEntry" Placeholder="Enter your name"/&gt;
+    &lt;Button Text="Greet" Clicked="GreetButton_Clicked"/&gt;
+    &lt;Label x:Name="GreetingLabel"/&gt;
+&lt;/VerticalStackLayout&gt;</div>
+
+                    <p><strong>C# Code-Behind:</strong></p>
+                    <div class="code-box">private void GreetButton_Clicked(object sender, EventArgs e)
+{
+    GreetingLabel.Text = $"Hello, {NameEntry.Text}!";
+}</div>
+
+                    <p><strong>Exercise:</strong> Create a mobile app that takes user input and displays it in a list.</p>
+
+                    <p><strong>Best Practices:</strong></p>
+                    <ul>
+                        <li>Use <strong>MVVM pattern</strong> for maintainability</li>
+                        <li>Optimize for <strong>touch interfaces</strong></li>
+                        <li>Test on multiple devices</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">23.5 Application Lifecycle</h3>
+                    <p>Key Points:</p>
+                    <ul>
+                        <li>Console apps &rarr; start &rarr; run &rarr; exit</li>
+                        <li>Web APIs &rarr; start &rarr; listen for requests &rarr; shutdown</li>
+                        <li>Desktop/mobile &rarr; handle <strong>events, navigation, and background tasks</strong></li>
+                    </ul>
+
+                    <p>Example: Use <code>MainWindow_Loaded</code> in WPF, or <code>OnStart</code>, <code>OnSleep</code>, <code>OnResume</code> in mobile apps.</p>
+                    <p><strong>Exercise:</strong> Log app lifecycle events in a desktop or mobile app.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">23.6 Packaging and Deployment</h3>
+
+                    <p><strong>Console Apps:</strong></p>
+                    <div class="code-box">dotnet publish -c Release -r win-x64 --self-contained true</div>
+
+                    <p><strong>Web APIs:</strong> Deploy to <strong>Azure App Service</strong>, <strong>AWS</strong>, or a <strong>Docker container</strong>.</p>
+                    <p><strong>Desktop Apps:</strong> Use <strong>MSIX</strong> or <strong>ClickOnce</strong> deployment.</p>
+                    <p><strong>Mobile Apps:</strong> Package as <strong>.apk (Android)</strong> or <strong>.ipa (iOS)</strong>.</p>
+
+                    <p><strong>Exercise:</strong> Publish a console app as a self-contained executable.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">23.7 Common Mistakes</h3>
+                    <ul>
+                        <li>Mixing UI and business logic</li>
+                        <li>Blocking main thread &rarr; freezes desktop/mobile UI</li>
+                        <li>Ignoring error handling in web APIs</li>
+                        <li>Hardcoding configuration instead of using settings</li>
+                    </ul>
+
+                    <h3 class="subtitle">23.8 Best Practices</h3>
+                    <ul>
+                        <li>Keep code modular and maintainable</li>
+                        <li>Use <strong>async operations</strong> for I/O</li>
+                        <li>Validate inputs and handle exceptions</li>
+                        <li>Use <strong>MVVM</strong> for desktop/mobile apps</li>
+                        <li>Use version control and CI/CD pipelines</li>
+                    </ul>
+
+                    <hr>
+
+                    <h2 class="topic-title">Mini Projects</h2>
+                    <ol>
+                        <li><strong>Console App:</strong> Simple calculator</li>
+                        <li><strong>Web API:</strong> Student management system</li>
+                        <li><strong>Desktop App:</strong> BMI calculator</li>
+                        <li><strong>Mobile App:</strong> To-do list app with local storage</li>
+                    </ol>
+
+                    <p><strong>Exercise:</strong> Pick one project and implement <strong>CRUD operations, input validation, and error handling</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">23.10 Summary</h3>
+                    <ul>
+                        <li>C# supports <strong>multiple application types</strong> &rarr; console, web, desktop, mobile</li>
+                        <li><strong>ASP.NET Core</strong> for APIs, <strong>WPF/WinForms</strong> for desktop, <strong>MAUI/Xamarin</strong> for mobile</li>
+                        <li>Follow <strong>async, modular, and MVVM practices</strong></li>
+                        <li>Packaging and deployment vary by platform</li>
+                    </ul>
+
+                    <div class="topic-nav-buttons">
+                        <a href="../20-async/async-programming.html" class="nav-btn">&#8592; Previous</a>
+                        <a href="#" class="nav-btn" style="pointer-events: none; opacity: 0.5;">Next: Coming Soon &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+</html>

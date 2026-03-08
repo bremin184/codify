@@ -1,0 +1,321 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Sockets - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                        <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a class="active" href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">21.3 Sockets</h2>
+                    
+                    <p>A <strong>socket</strong> is a network endpoint that allows programs to logically send and receive data securely over a network connection.</p>
+                    <p>C# provides low-level socket programming capabilities natively through the <strong><code>System.Net.Sockets</code></strong> namespace.</p>
+
+                    <h3 class="subtitle">21.3.1 What is a Socket?</h3>
+                    <p>Key concepts involved in socket networking:</p>
+                    <ul>
+                        <li>A socket conceptually represents an open connection running between completely isolated programs (typically <strong>Client â†” Server</strong> formats).</li>
+                        <li>Every valid socket fundamentally uses an assigned <strong>IP address</strong> and an absolute <strong>port number</strong> to communicate traffic.</li>
+                    </ul>
+
+                    <p>Standard protocols utilized in sockets:</p>
+                    <table class="data-table">
+                        <tr>
+                            <th>Protocol</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td><strong>TCP</strong> (Transmission Control Protocol)</td>
+                            <td>Highly reliable, guarantees delivery recursively, connection-oriented format.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>UDP</strong> (User Datagram Protocol)</td>
+                            <td>Inherently fast, connectionless, prioritizes speed over guaranteed delivery checks.</td>
+                        </tr>
+                    </table>
+
+                    <p><strong>Example architecture:</strong></p>
+                    <div class="code-box">Client IP: 192.168.1.10
+Client Port: 5000
+
+Server IP: 192.168.1.20
+Server Port: 8000
+
+The client sends a message logic â†’ server technically receives it â†’ sends a continuous response.</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.3.2 TCP Sockets in C#</h3>
+                    
+                    <h4>1ï¸âƒ£ Server Example</h4>
+                    <div class="code-box">using System;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+
+class TcpServer
+{
+    static void Main()
+    {
+        TcpListener server = new TcpListener(IPAddress.Any, 5000);
+        server.Start();
+        Console.WriteLine("Server started, waiting for connection...");
+
+        TcpClient client = server.AcceptTcpClient();
+        NetworkStream stream = client.GetStream();
+
+        byte[] buffer = new byte[1024];
+        int bytesRead = stream.Read(buffer, 0, buffer.Length);
+        string message = Encoding.UTF8.GetString(buffer, 0, bytesRead);
+
+        Console.WriteLine($"Received: {message}");
+
+        byte[] response = Encoding.UTF8.GetBytes("Message received!");
+        stream.Write(response, 0, response.Length);
+
+        client.Close();
+        server.Stop();
+    }
+}</div>
+                    
+                    <p><strong>Explanation:</strong></p>
+                    <ul>
+                        <li><code>TcpListener</code> &rarr; Active listener waiting structurally for incoming TCP-based connections.</li>
+                        <li><code>AcceptTcpClient()</code> &rarr; Generates and explicitly accepts an inbound client.</li>
+                        <li><code>NetworkStream</code> &rarr; Core baseline tunnel used heavily to sequentially read/write massive bytes of data.</li>
+                        <li><code>Encoding.UTF8.GetBytes / GetString</code> &rarr; Strictly converts textual C# strings systematically into hardware-level data packets (bytes).</li>
+                    </ul>
+                    <p><strong>Exercise:</strong> Run this server implementation locally on a terminal background, and prepare an active client console to hook into it natively.</p>
+
+                    <h4>2ï¸âƒ£ Client Example</h4>
+                    <div class="code-box">using System;
+using System.Net.Sockets;
+using System.Text;
+
+class TcpClientApp
+{
+    static void Main()
+    {
+        TcpClient client = new TcpClient("127.0.0.1", 5000);
+        NetworkStream stream = client.GetStream();
+
+        string message = "Hello Server!";
+        byte[] data = Encoding.UTF8.GetBytes(message);
+        stream.Write(data, 0, data.Length);
+
+        byte[] buffer = new byte[1024];
+        int bytesRead = stream.Read(buffer, 0, buffer.Length);
+        Console.WriteLine("Server says: " + Encoding.UTF8.GetString(buffer, 0, bytesRead));
+
+        client.Close();
+    }
+}</div>
+                    <p><strong>Exercise:</strong> Run this client internally to send a fully customizable byte message over local host routing straight to your TCP server.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.3.3 UDP Sockets in C#</h3>
+                    <p>UDP is primarily utilized for gaming architectures, real-time video broadcasting, or streaming infrastructures.</p>
+
+                    <h4>1ï¸âƒ£ UDP Server Example</h4>
+                    <div class="code-box">using System;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+
+class UdpServer
+{
+    static void Main()
+    {
+        UdpClient server = new UdpClient(5001);
+        IPEndPoint remoteEP = new IPEndPoint(IPAddress.Any, 0);
+
+        Console.WriteLine("UDP Server listening...");
+        byte[] data = server.Receive(ref remoteEP);
+        string message = Encoding.UTF8.GetString(data);
+        Console.WriteLine($"Received from {remoteEP}: {message}");
+
+        server.Send(Encoding.UTF8.GetBytes("Ack!"), "Ack!".Length, remoteEP);
+        server.Close();
+    }
+}</div>
+
+                    <h4>2ï¸âƒ£ UDP Client Example</h4>
+                    <div class="code-box">using System;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+
+class UdpClientApp
+{
+    static void Main()
+    {
+        UdpClient client = new UdpClient();
+        byte[] data = Encoding.UTF8.GetBytes("Hello UDP Server!");
+
+        client.Send(data, data.Length, "127.0.0.1", 5001);
+        IPEndPoint serverEP = new IPEndPoint(IPAddress.Any, 0);
+        byte[] received = client.Receive(ref serverEP);
+        Console.WriteLine("Server says: " + Encoding.UTF8.GetString(received));
+
+        client.Close();
+    }
+}</div>
+                    <p><strong>Exercise:</strong> Push numerous disparate UDP networking messages straight from your localized client sequentially towards your actively running UDP endpoint tracker.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.3.4 Asynchronous Sockets</h3>
+                    <p>When running massive active servers globally, using traditional <code>async/await</code> vastly improves native connection performance for concurrent multi-users avoiding infinite blocking.</p>
+
+                    <p><strong>TCP Async Server Example:</strong></p>
+                    <div class="code-box">using System;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Threading.Tasks;
+
+class AsyncTcpServer
+{
+    static async Task Main()
+    {
+        TcpListener server = new TcpListener(IPAddress.Any, 5000);
+        server.Start();
+        Console.WriteLine("Async server started...");
+
+        while(true)
+        {
+            TcpClient client = await server.AcceptTcpClientAsync();
+            _ = HandleClientAsync(client);
+        }
+    }
+
+    static async Task HandleClientAsync(TcpClient client)
+    {
+        NetworkStream stream = client.GetStream();
+        byte[] buffer = new byte[1024];
+        int bytesRead = await stream.ReadAsync(buffer, 0, buffer.Length);
+        string message = Encoding.UTF8.GetString(buffer, 0, bytesRead);
+
+        Console.WriteLine($"Received: {message}");
+
+        byte[] response = Encoding.UTF8.GetBytes("Ack from async server!");
+        await stream.WriteAsync(response, 0, response.Length);
+
+        client.Close();
+    }
+}</div>
+
+                    <p><strong>Exercise:</strong> Methodically convert your previous foundational standalone synchronous TCP systems safely over towards async handlers mapped exactly matching the example structure above.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.3.5 Mini Project â€” Console Chat App</h3>
+                    <p><strong>Application Features:</strong></p>
+                    <ul>
+                        <li>Server simultaneously listens for multiple independent active console clients.</li>
+                        <li>Independent graphical clients seamlessly send individual real-time tracked messages centrally straight natively to the Server loop.</li>
+                        <li>The integrated mapped Server fundamentally broadcasts inbound payloads automatically dynamically down to literally every active Client dynamically.</li>
+                        <li>Effectively demonstrates continuous heavy graphical TCP networking loops properly utilizing streaming pipelines heavily securely.</li>
+                    </ul>
+
+                    <p><strong>Implementation Tips:</strong></p>
+                    <div class="notes-section">
+                        <ul>
+                            <li>Always formally maintain an internal concurrent static mapped C# List dynamically caching connected isolated <code>TcpClient</code> object handlers externally in Server variables securely.</li>
+                            <li>Configure unique threaded mapping precisely explicitly separating processing routines isolated into separate distinct active <code>async Task</code> method pipelines constantly securely validating incoming payloads!</li>
+                            <li>Formally print and format incoming network graphical payloads constantly consistently across standard active global UI layers visually effectively.</li>
+                        </ul>
+                    </div>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.3.6 Common Socket Mistakes</h3>
+                    <ul>
+                        <li>Unintentionally omitting explicit <code>Close()</code> commands formally destroying internal systems rapidly causing unfixable hidden memory hardware logic leaks systemically globally.</li>
+                        <li>Implicitly blindly incorrectly arbitrarily deploying mismatched protocol methodologies concurrently continuously confusing TCP stream payloads sequentially with distinct absolute UDP arrays dangerously severely!</li>
+                        <li>Directly blatantly universally ignoring severe external runtime crashing factors formally originating rapidly straight natively purely off volatile <code>SocketException</code> generation frameworks securely cleanly.</li>
+                        <li>Inadvertently freezing foundational main UI pipeline logical synchronization loops totally globally by arbitrarily calling extremely outdated non-async strict rigid structural thread blocking implementations statically structurally permanently.</li>
+                        <li>Sending logic specifically fundamentally into improper invalid IP addressing formatting schemes absolutely.</li>
+                    </ul>
+
+                    <h3 class="subtitle">21.3.7 Best Industry Networking Practices</h3>
+                    <ul>
+                        <li>Universally exclusively actively leverage modern generic standard <code>using</code> methodologies fundamentally automating complete systematic comprehensive object payload logic internally aggressively formally destroying outdated <code>Dispose()</code> syntax explicitly constantly.</li>
+                        <li>Rigorously deeply explicitly comprehensively actively logically continuously syntactically mathematically physically strictly validate exact absolute specific networking endpoint hardware IP logical routing mappings inherently continuously before strictly heavily statically formally attempting raw direct TCP connection physical data payload initialization logic globally consistently absolutely!</li>
+                        <li>Always formally comprehensively utilize exclusively async TCP mapping infrastructure strictly securely completely avoiding single active process hardware blocking logically heavily seamlessly!</li>
+                    </ul>
+
+                    <div class="topic-nav-buttons">
+                        <a href="../19-networking/rest-apis.html" class="nav-btn">&#8592; Previous</a>
+                        <a href="#" class="nav-btn" style="pointer-events: none; opacity: 0.5;">Next: SignalR &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+    
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+</html>

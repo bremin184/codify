@@ -1,0 +1,551 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Loops - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a class="active" href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">C# Loops</h2>
+
+                    <p>Loops allow a program to execute a block of code repeatedly.</p>
+                    <p>Instead of writing the same instructions many times, a loop can run those instructions
+                        automatically.</p>
+                    <p>Loops are essential for processing data and automating repetitive tasks.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">What Is a Loop?</h3>
+                    <p>A loop is a programming structure that repeats a block of code while a condition remains true.
+                    </p>
+                    <p>Example concept:</p>
+                    <div class="code-box">repeat 10 times
+                        {
+                        print number
+                        }</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Why Loops Are Important</h3>
+                    <p>Loops allow programs to process large amounts of data efficiently.</p>
+                    <ul>
+                        <li>Reading lists of items</li>
+                        <li>Processing user input</li>
+                        <li>Generating sequences of numbers</li>
+                        <li>Automating repetitive operations</li>
+                    </ul>
+                    <p>Example: print numbers 1â€“100. Without loops, you would need <strong>100 print
+                            statements</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Loop Components</h3>
+                    <p>Most loops contain three main parts:</p>
+                    <ul>
+                        <li>Initialization</li>
+                        <li>Condition</li>
+                        <li>Update</li>
+                    </ul>
+                    <p>Example:</p>
+                    <div class="code-box">int i = 0; â† initialization
+                        i < 5 â† condition i++ â† update</div>
+
+                            <hr>
+
+                            <h3 class="subtitle">Infinite Loops</h3>
+                            <p>An infinite loop occurs when the loop condition never becomes false.</p>
+                            <p>Example:</p>
+                            <div class="code-box">while(true)
+                                {
+                                }</div>
+                            <p>This loop <strong>never stops running</strong>.</p>
+
+                            <hr>
+
+                            <h3 class="subtitle">The while Loop</h3>
+                            <p>The <code>while</code> loop repeats code while a condition is true.</p>
+                            <p>Syntax:</p>
+                            <div class="code-box">while(condition)
+                                {
+                                code
+                                }</div>
+
+                            <hr>
+
+                            <h3 class="subtitle">Example: while Loop</h3>
+                            <div class="code-box">int number = 1;
+
+                                while(number <= 5) { Console.WriteLine(number); number++; }</div>
+                                    <p>Output:</p>
+                                    <div class="code-box">1
+                                        2
+                                        3
+                                        4
+                                        5</div>
+
+                                    <hr>
+
+                                    <h3 class="subtitle">Example: Counting Loop</h3>
+                                    <div class="code-box">int count = 0;
+
+                                        while(count < 3) { Console.WriteLine("Hello"); count++; }</div>
+                                            <p>Output:</p>
+                                            <div class="code-box">Hello
+                                                Hello
+                                                Hello</div>
+
+                                            <hr>
+
+                                            <h3 class="subtitle">The do-while Loop</h3>
+                                            <p>The <code>do-while</code> loop executes the code at least once before
+                                                checking the condition.</p>
+                                            <p>Syntax:</p>
+                                            <div class="code-box">do
+                                                {
+                                                code
+                                                }
+                                                while(condition);</div>
+
+                                            <hr>
+
+                                            <h3 class="subtitle">Example: do-while</h3>
+                                            <div class="code-box">int number = 1;
+
+                                                do
+                                                {
+                                                Console.WriteLine(number);
+                                                number++;
+                                                }
+                                                while(number <= 5);</div>
+                                                    <p>Output:</p>
+                                                    <div class="code-box">1
+                                                        2
+                                                        3
+                                                        4
+                                                        5</div>
+                                                    <p>Difference from <code>while</code>:</p>
+                                                    <div class="code-box">do-while runs at least once</div>
+
+                                                    <hr>
+
+                                                    <h3 class="subtitle">The for Loop</h3>
+                                                    <p>The <code>for</code> loop is commonly used when the number of
+                                                        iterations is known.</p>
+                                                    <p>Syntax:</p>
+                                                    <div class="code-box">for(initialization; condition; update)
+                                                        {
+                                                        code
+                                                        }</div>
+
+                                                    <hr>
+
+                                                    <h3 class="subtitle">Example: for Loop</h3>
+                                                    <div class="code-box">for(int i = 1; i <= 5; i++) {
+                                                            Console.WriteLine(i); }</div>
+                                                            <p>Output:</p>
+                                                            <div class="code-box">1
+                                                                2
+                                                                3
+                                                                4
+                                                                5</div>
+
+                                                            <hr>
+
+                                                            <h3 class="subtitle">Loop Control Variables</h3>
+                                                            <p>A loop control variable tracks how many times the loop
+                                                                has executed.</p>
+                                                            <p>Example:</p>
+                                                            <div class="code-box">i
+                                                                counter
+                                                                index</div>
+
+                                                            <hr>
+
+                                                            <h3 class="subtitle">Nested Loops</h3>
+                                                            <p>A nested loop is a loop inside another loop.</p>
+
+                                                            <hr>
+
+                                                            <h3 class="subtitle">Example: Nested Loop</h3>
+                                                            <div class="code-box">for(int i = 1; i <= 3; i++) { for(int
+                                                                    j=1; j <=2; j++) { Console.WriteLine(i + "," + j); }
+                                                                    }</div>
+                                                                    <p>Output:</p>
+                                                                    <div class="code-box">1,1
+                                                                        1,2
+                                                                        2,1
+                                                                        2,2
+                                                                        3,1
+                                                                        3,2</div>
+
+                                                                    <hr>
+
+                                                                    <h3 class="subtitle">The foreach Loop</h3>
+                                                                    <p>The <code>foreach</code> loop iterates through
+                                                                        elements in a collection.</p>
+                                                                    <p>Syntax:</p>
+                                                                    <div class="code-box">foreach(type item in
+                                                                        collection)
+                                                                        {
+                                                                        code
+                                                                        }</div>
+
+                                                                    <hr>
+
+                                                                    <h3 class="subtitle">Example: foreach</h3>
+                                                                    <div class="code-box">string[] fruits = {"Apple",
+                                                                        "Banana", "Orange"};
+
+                                                                        foreach(string fruit in fruits)
+                                                                        {
+                                                                        Console.WriteLine(fruit);
+                                                                        }</div>
+                                                                    <p>Output:</p>
+                                                                    <div class="code-box">Apple
+                                                                        Banana
+                                                                        Orange</div>
+
+                                                                    <hr>
+
+                                                                    <h3 class="subtitle">Break Statement</h3>
+                                                                    <p>The <code>break</code> statement stops the loop
+                                                                        immediately.</p>
+
+                                                                    <hr>
+
+                                                                    <h3 class="subtitle">Example: break</h3>
+                                                                    <div class="code-box">for(int i = 1; i <= 10; i++) {
+                                                                            if(i==5) break; Console.WriteLine(i);
+                                                                            }</div>
+                                                                            <p>Output:</p>
+                                                                            <div class="code-box">1
+                                                                                2
+                                                                                3
+                                                                                4</div>
+
+                                                                            <hr>
+
+                                                                            <h3 class="subtitle">Continue Statement</h3>
+                                                                            <p>The <code>continue</code> statement skips
+                                                                                the current iteration and moves to the
+                                                                                next one.</p>
+
+                                                                            <hr>
+
+                                                                            <h3 class="subtitle">Example: continue</h3>
+                                                                            <div class="code-box">for(int i = 1; i <= 5;
+                                                                                    i++) { if(i==3) continue;
+                                                                                    Console.WriteLine(i); }</div>
+                                                                                    <p>Output:</p>
+                                                                                    <div class="code-box">1
+                                                                                        2
+                                                                                        4
+                                                                                        5</div>
+
+                                                                                    <hr>
+
+                                                                                    <h3 class="subtitle">Looping Through
+                                                                                        Strings</h3>
+                                                                                    <div class="code-box">string word =
+                                                                                        "Hello";
+
+                                                                                        foreach(char letter in word)
+                                                                                        {
+                                                                                        Console.WriteLine(letter);
+                                                                                        }</div>
+                                                                                    <p>Output:</p>
+                                                                                    <div class="code-box">H
+                                                                                        e
+                                                                                        l
+                                                                                        l
+                                                                                        o</div>
+
+                                                                                    <hr>
+
+                                                                                    <h3 class="subtitle">Looping Through
+                                                                                        Arrays</h3>
+                                                                                    <div class="code-box">int[] numbers
+                                                                                        = {1, 2, 3, 4};
+
+                                                                                        foreach(int n in numbers)
+                                                                                        {
+                                                                                        Console.WriteLine(n);
+                                                                                        }</div>
+
+                                                                                    <hr>
+
+                                                                                    <h3 class="subtitle">Common Pattern:
+                                                                                        Sum of Numbers</h3>
+                                                                                    <div class="code-box">int sum = 0;
+
+                                                                                        for(int i = 1; i <= 5; i++) {
+                                                                                            sum +=i; }
+                                                                                            Console.WriteLine(sum);</div>
+                                                                                            <p>Output:</p>
+                                                                                            <div class="code-box">15
+                                                                                            </div>
+
+                                                                                            <hr>
+
+                                                                                            <h3 class="subtitle">Common
+                                                                                                Pattern: Multiplication
+                                                                                                Table</h3>
+                                                                                            <div class="code-box">
+                                                                                                for(int i = 1; i <= 5;
+                                                                                                    i++) {
+                                                                                                    Console.WriteLine("2
+                                                                                                    x " + i + "=" + (2 * i));
+}</div>
+
+                    <hr>
+
+                    <h3 class=" subtitle">Common Pattern: Input Loop</h3>
+                                                                                                    <div
+                                                                                                        class="code-box">
+                                                                                                        string input;
+
+                                                                                                        while((input =
+                                                                                                        Console.ReadLine())
+                                                                                                        != "exit")
+                                                                                                        {
+                                                                                                        Console.WriteLine(input);
+                                                                                                        }</div>
+
+                                                                                                    <hr>
+
+                                                                                                    <h3
+                                                                                                        class="subtitle">
+                                                                                                        Infinite Loop
+                                                                                                        Prevention</h3>
+                                                                                                    <p>Always ensure
+                                                                                                        loops update
+                                                                                                        variables
+                                                                                                        correctly.</p>
+                                                                                                    <p>Bad example:</p>
+                                                                                                    <div
+                                                                                                        class="code-box">
+                                                                                                        while(i < 10) {
+                                                                                                            Console.WriteLine(i);
+                                                                                                            }</div>
+                                                                                                            <p>Missing:
+                                                                                                            </p>
+                                                                                                            <div
+                                                                                                                class="code-box">
+                                                                                                                i++
+                                                                                                            </div>
+
+                                                                                                            <hr>
+
+                                                                                                            <h3
+                                                                                                                class="subtitle">
+                                                                                                                Common
+                                                                                                                Mistakes
+                                                                                                            </h3>
+                                                                                                            <ul>
+                                                                                                                <li>Forgetting
+                                                                                                                    to
+                                                                                                                    update
+                                                                                                                    loop
+                                                                                                                    variables
+                                                                                                                </li>
+                                                                                                                <li>Creating
+                                                                                                                    infinite
+                                                                                                                    loops
+                                                                                                                </li>
+                                                                                                                <li>Using
+                                                                                                                    wrong
+                                                                                                                    loop
+                                                                                                                    type
+                                                                                                                </li>
+                                                                                                                <li>Accessing
+                                                                                                                    invalid
+                                                                                                                    indexes
+                                                                                                                </li>
+                                                                                                            </ul>
+
+                                                                                                            <hr>
+
+                                                                                                            <h3
+                                                                                                                class="subtitle">
+                                                                                                                Best
+                                                                                                                Practices
+                                                                                                            </h3>
+                                                                                                            <ul>
+                                                                                                                <li>Use
+                                                                                                                    <code>for</code>
+                                                                                                                    loops
+                                                                                                                    for
+                                                                                                                    known
+                                                                                                                    iteration
+                                                                                                                    counts
+                                                                                                                </li>
+                                                                                                                <li>Use
+                                                                                                                    <code>foreach</code>
+                                                                                                                    for
+                                                                                                                    collections
+                                                                                                                </li>
+                                                                                                                <li>Keep
+                                                                                                                    loops
+                                                                                                                    simple
+                                                                                                                </li>
+                                                                                                                <li>Avoid
+                                                                                                                    deeply
+                                                                                                                    nested
+                                                                                                                    loops
+                                                                                                                </li>
+                                                                                                            </ul>
+
+                                                                                                            <hr>
+
+                                                                                                            <h3
+                                                                                                                class="subtitle">
+                                                                                                                Real
+                                                                                                                World
+                                                                                                                Analogy
+                                                                                                            </h3>
+                                                                                                            <p>Loops are
+                                                                                                                like
+                                                                                                                assembly
+                                                                                                                lines in
+                                                                                                                factories.
+                                                                                                            </p>
+                                                                                                            <p>The same
+                                                                                                                operation
+                                                                                                                is
+                                                                                                                repeated
+                                                                                                                for each
+                                                                                                                item
+                                                                                                                moving
+                                                                                                                through
+                                                                                                                the
+                                                                                                                line.
+                                                                                                            </p>
+
+                                                                                                            <hr>
+
+                                                                                                            <div
+                                                                                                                class="notes-section">
+                                                                                                                <h3
+                                                                                                                    class="subtitle">
+                                                                                                                    Summary
+                                                                                                                </h3>
+                                                                                                                <ul>
+                                                                                                                    <li>Loops
+                                                                                                                        repeat
+                                                                                                                        blocks
+                                                                                                                        of
+                                                                                                                        code.
+                                                                                                                    </li>
+                                                                                                                    <li><code>while</code>
+                                                                                                                        loops
+                                                                                                                        run
+                                                                                                                        while
+                                                                                                                        conditions
+                                                                                                                        are
+                                                                                                                        true.
+                                                                                                                    </li>
+                                                                                                                    <li><code>do-while</code>
+                                                                                                                        loops
+                                                                                                                        run
+                                                                                                                        at
+                                                                                                                        least
+                                                                                                                        once.
+                                                                                                                    </li>
+                                                                                                                    <li><code>for</code>
+                                                                                                                        loops
+                                                                                                                        are
+                                                                                                                        ideal
+                                                                                                                        for
+                                                                                                                        counting
+                                                                                                                        iterations.
+                                                                                                                    </li>
+                                                                                                                    <li><code>foreach</code>
+                                                                                                                        loops
+                                                                                                                        iterate
+                                                                                                                        through
+                                                                                                                        collections.
+                                                                                                                    </li>
+                                                                                                                </ul>
+                                                                                                            </div>
+
+                                                                                                            <div
+                                                                                                                class="topic-nav-buttons">
+                                                                                                                <a href="../11-conditionals/conditionals.html"
+                                                                                                                    class="nav-btn">&#8592;
+                                                                                                                    Previous</a>
+                                                                                                                <a href="../13-arrays/arrays.html"
+                                                                                                                    class="nav-btn">Next
+                                                                                                                    &#8594;</a>
+                                                                                                            </div>
+                                                                                                    </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+
+</html>

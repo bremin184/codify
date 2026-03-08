@@ -1,0 +1,486 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syntax Basics - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a class="active" href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">C# Syntax Basics</h2>
+
+                    <h3 class="subtitle">Introduction</h3>
+                    <p>Programming languages follow a strict set of rules called <strong>syntax</strong>.</p>
+                    <p>Syntax defines <strong>how code must be written so the compiler understands it</strong>.</p>
+                    <p>In C#, syntax determines:</p>
+                    <ul>
+                        <li>how statements are written</li>
+                        <li>how blocks of code are grouped</li>
+                        <li>how comments work</li>
+                        <li>how identifiers are named</li>
+                    </ul>
+                    <p>Learning syntax is important because even small mistakes can cause compilation errors.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">1. Statements</h3>
+                    <p>A <strong>statement</strong> is a single instruction executed by the program.</p>
+                    <p>Statements tell the computer <strong>what action to perform</strong>.</p>
+                    <p>Example:</p>
+                    <div class="code-box">int x = 5;</div>
+                    <p>This statement declares a variable named <code>x</code> and assigns it the value <code>5</code>.
+                    </p>
+                    <p>Another example:</p>
+                    <div class="code-box">Console.WriteLine(x);</div>
+                    <p>This prints the value of <code>x</code> to the console.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Multiple Statements</h3>
+                    <p>A program usually contains many statements.</p>
+                    <p>Example:</p>
+                    <div class="code-box">int x = 10;
+                        int y = 20;
+                        int sum = x + y;
+
+                        Console.WriteLine(sum);</div>
+
+                    <p>Output:</p>
+                    <div class="code-box">30</div>
+
+                    <p>Explanation:</p>
+                    <ol>
+                        <li><code>int x = 10</code> creates a variable</li>
+                        <li><code>int y = 20</code> creates another variable</li>
+                        <li><code>sum = x + y</code> performs addition</li>
+                        <li><code>Console.WriteLine</code> prints the result</li>
+                    </ol>
+
+                    <hr>
+
+                    <h3 class="subtitle">2. Semicolons</h3>
+                    <p>In C#, <strong>most statements must end with a semicolon</strong>.</p>
+                    <p>The semicolon tells the compiler where a statement ends.</p>
+                    <p>Example:</p>
+                    <div class="code-box">int number = 25;</div>
+                    <p>Without the semicolon the compiler will produce an error.</p>
+                    <p>Incorrect:</p>
+                    <div class="code-box">int number = 25</div>
+                    <p>Correct:</p>
+                    <div class="code-box">int number = 25;</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Multiple Statements on One Line</h3>
+                    <p>Although possible, it is discouraged.</p>
+                    <p>Example:</p>
+                    <div class="code-box">int a = 1; int b = 2;</div>
+                    <p>Better practice:</p>
+                    <div class="code-box">int a = 1;
+                        int b = 2;</div>
+                    <p>This improves readability.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">3. Code Blocks</h3>
+                    <p>A <strong>code block</strong> groups multiple statements together.</p>
+                    <p>Blocks are enclosed with <strong>curly braces</strong>.</p>
+                    <div class="code-box">{
+                        }</div>
+                    <p>Example:</p>
+                    <div class="code-box">if (true)
+                        {
+                        Console.WriteLine("Block executed");
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">Block executed</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Why Blocks Are Important</h3>
+                    <p>Blocks are used in:</p>
+                    <ul>
+                        <li>conditionals</li>
+                        <li>loops</li>
+                        <li>methods</li>
+                        <li>classes</li>
+                    </ul>
+                    <p>Example:</p>
+                    <div class="code-box">class Example
+                        {
+                        static void Main()
+                        {
+                        Console.WriteLine("Hello");
+                        }
+                        }</div>
+                    <p>Each pair of braces defines a <strong>block of code</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">4. Nested Blocks</h3>
+                    <p>Blocks can exist inside other blocks.</p>
+                    <p>Example:</p>
+                    <div class="code-box">if (true)
+                        {
+                        if (true)
+                        {
+                        Console.WriteLine("Nested block");
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">Nested block</div>
+                    <p>Nested blocks allow complex program logic.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">5. Scope</h3>
+                    <p><strong>Scope determines where a variable can be accessed</strong>.</p>
+                    <p>Example:</p>
+                    <div class="code-box">{
+                        int x = 5;
+                        }</div>
+                    <p>Here <code>x</code> only exists inside the block.</p>
+                    <p>Trying to use it outside will cause an error.</p>
+                    <p>Incorrect:</p>
+                    <div class="code-box">{
+                        int x = 5;
+                        }
+
+                        Console.WriteLine(x);</div>
+                    <p>Compiler error:</p>
+                    <div class="code-box">The name 'x' does not exist in the current context</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Correct Example</h3>
+                    <div class="code-box">int x = 5;
+
+                        {
+                        Console.WriteLine(x);
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">5</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">6. Comments</h3>
+                    <p>Comments allow developers to write notes inside code.</p>
+                    <p>Comments are ignored by the compiler.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Single Line Comments</h3>
+                    <p>Single line comments start with:</p>
+                    <div class="code-box">//</div>
+                    <p>Example:</p>
+                    <div class="code-box">// This is a comment
+                        int number = 10;</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Multi-Line Comments</h3>
+                    <p>Multi-line comments use:</p>
+                    <div class="code-box">/* */</div>
+                    <p>Example:</p>
+                    <div class="code-box">/*
+                        This is a
+                        multi-line
+                        comment
+                        */</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">When to Use Comments</h3>
+                    <p>Comments should explain:</p>
+                    <ul>
+                        <li>complex logic</li>
+                        <li>unusual behavior</li>
+                        <li>assumptions</li>
+                    </ul>
+                    <p>Example:</p>
+                    <div class="code-box">// Calculate average score
+                        double average = total / count;</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">7. Documentation Comments</h3>
+                    <p>C# supports <strong>XML documentation comments</strong>.</p>
+                    <p>They start with:</p>
+                    <div class="code-box">///</div>
+                    <p>Example:</p>
+                    <div class="code-box">/// &lt;summary&gt;
+                        /// Calculates area
+                        /// &lt;/summary&gt;
+                        int Area(int width, int height)
+                        {
+                        return width * height;
+                        }</div>
+                    <p>These comments are used to generate documentation for APIs.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">8. Code Formatting</h3>
+                    <p>Formatting improves readability.</p>
+                    <p>Example of poorly formatted code:</p>
+                    <div class="code-box">class Program{
+                        static void Main(){
+                        Console.WriteLine("Hello");}}</div>
+                    <p>Better formatting:</p>
+                    <div class="code-box">class Program
+                        {
+                        static void Main()
+                        {
+                        Console.WriteLine("Hello");
+                        }
+                        }</div>
+                    <p>Proper formatting improves:</p>
+                    <ul>
+                        <li>readability</li>
+                        <li>maintainability</li>
+                        <li>debugging</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">9. Identifiers</h3>
+                    <p>Identifiers are names given to program elements.</p>
+                    <p>Examples:</p>
+                    <ul>
+                        <li>variables</li>
+                        <li>methods</li>
+                        <li>classes</li>
+                    </ul>
+                    <p>Example:</p>
+                    <div class="code-box">int age = 20;</div>
+                    <p>Here <code>age</code> is an identifier.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Identifier Rules</h3>
+                    <p>Identifiers must:</p>
+                    <ul>
+                        <li>start with a letter or underscore</li>
+                        <li>contain letters, digits, or underscores</li>
+                        <li>not be a reserved keyword</li>
+                    </ul>
+                    <p>Invalid example:</p>
+                    <div class="code-box">int 2number = 5;</div>
+                    <p>Valid example:</p>
+                    <div class="code-box">int number2 = 5;</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">10. Keywords</h3>
+                    <p>Keywords are reserved words used by the language.</p>
+                    <p>Examples:</p>
+                    <div class="code-box">class
+                        int
+                        void
+                        if
+                        else
+                        return
+                        public
+                        private</div>
+                    <p>Example:</p>
+                    <div class="code-box">int number = 10;</div>
+                    <p>Here <code>int</code> is a keyword.</p>
+                    <p>You cannot use keywords as identifiers.</p>
+                    <p>Incorrect:</p>
+                    <div class="code-box">int class = 10;</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">11. Whitespace</h3>
+                    <p>Whitespace includes:</p>
+                    <ul>
+                        <li>spaces</li>
+                        <li>tabs</li>
+                        <li>line breaks</li>
+                    </ul>
+                    <p>Whitespace does not affect program execution but improves readability.</p>
+                    <p>Example:</p>
+                    <p>Both versions work:</p>
+                    <div class="code-box">int x=5;</div>
+                    <div class="code-box">int x = 5;</div>
+                    <p>However the second version is easier to read.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example Full Program</h3>
+                    <p>Example:</p>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        // Declare variables
+                        int x = 10;
+                        int y = 5;
+
+                        // Calculate result
+                        int result = x + y;
+
+                        // Print result
+                        Console.WriteLine(result);
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">15</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example Walkthrough</h3>
+                    <ol>
+                        <li><code>using System</code> imports core functionality</li>
+                        <li><code>class Program</code> defines the class</li>
+                        <li><code>Main()</code> starts program execution</li>
+                        <li>Variables <code>x</code> and <code>y</code> are declared</li>
+                        <li><code>result</code> stores the sum</li>
+                        <li><code>Console.WriteLine</code> prints output</li>
+                    </ol>
+
+                    <hr>
+
+                    <div class="notes-section">
+                        <h3 class="subtitle">Notes</h3>
+                        <p>Key syntax rules in C#:</p>
+                        <ul>
+                            <li>statements end with semicolons</li>
+                            <li>curly braces define blocks</li>
+                            <li>indentation improves readability</li>
+                            <li>identifiers must follow naming rules</li>
+                            <li>comments document the code</li>
+                        </ul>
+                        <p>Following syntax rules prevents compiler errors.</p>
+                    </div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Common Mistakes</h3>
+                    <h4>Missing Semicolon</h4>
+                    <p>Incorrect</p>
+                    <div class="code-box">int x = 10</div>
+                    <p>Correct</p>
+                    <div class="code-box">int x = 10;</div>
+
+                    <h4>Using Reserved Keywords as Variables</h4>
+                    <p>Incorrect</p>
+                    <div class="code-box">int class = 5;</div>
+                    <p>Correct</p>
+                    <div class="code-box">int classNumber = 5;</div>
+
+                    <h4>Forgetting Curly Braces</h4>
+                    <p>Incorrect</p>
+                    <div class="code-box">if (true)
+                        Console.WriteLine("Hello");</div>
+                    <p>Better:</p>
+                    <div class="code-box">if (true)
+                        {
+                        Console.WriteLine("Hello");
+                        }</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Exercises</h3>
+                    <h4>Exercise 1</h4>
+                    <p>Write a program that declares two variables and prints their sum.</p>
+
+                    <h4>Exercise 2</h4>
+                    <p>Add a <strong>single-line comment</strong> explaining the purpose of the code.</p>
+
+                    <h4>Exercise 3</h4>
+                    <p>Write a <strong>multi-line comment</strong> describing the program.</p>
+
+                    <hr>
+
+                    <div class="notes-section">
+                        <h3 class="subtitle">Summary</h3>
+                        <p>In this lesson you learned:</p>
+                        <ul>
+                            <li>what statements are</li>
+                            <li>why semicolons are required</li>
+                            <li>how code blocks work</li>
+                            <li>how variable scope works</li>
+                            <li>how comments are written</li>
+                            <li>identifier naming rules</li>
+                            <li>keywords and whitespace</li>
+                        </ul>
+                        <p>These rules form the <strong>basic grammar of the C# language</strong>.</p>
+                    </div>
+
+                    <div class="topic-nav-buttons">
+                        <a href="../02-program-structure/program-structure.html" class="nav-btn">&#8592; Previous</a>
+                        <a href="../04-comments/comments.html" class="nav-btn">Next &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+
+</html>

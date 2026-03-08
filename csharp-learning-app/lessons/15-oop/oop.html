@@ -1,0 +1,612 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# OOP - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a class="active" href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">C# Object-Oriented Programming (OOP)</h2>
+
+                    <p>Object-Oriented Programming organizes programs using <strong>objects and classes</strong>.</p>
+                    <p>It helps structure large programs and makes code reusable, modular, and easier to maintain.</p>
+                    <p>Core principles of OOP:</p>
+                    <ul>
+                        <li><strong>Encapsulation</strong> â€” hiding internal data</li>
+                        <li><strong>Inheritance</strong> â€” reusing code from parent classes</li>
+                        <li><strong>Polymorphism</strong> â€” same interface, different behavior</li>
+                        <li><strong>Abstraction</strong> â€” hiding complexity</li>
+                    </ul>
+
+                    <hr>
+
+                    <!-- 13.1 Classes and Objects -->
+                    <h3 class="subtitle">13.1 â€” What Is a Class</h3>
+                    <p>A <strong>class</strong> is a blueprint used to create objects.</p>
+                    <p>Real-world analogy:</p>
+                    <div class="code-box">Blueprint â†’ House
+                        Class â†’ Object</div>
+                    <p>A class defines:</p>
+                    <ul>
+                        <li>Properties (data)</li>
+                        <li>Methods (behavior)</li>
+                    </ul>
+                    <p>Syntax:</p>
+                    <div class="code-box">class ClassName
+                        {
+                        }</div>
+
+                    <p><strong>Example:</strong></p>
+                    <div class="code-box">class Car
+                        {
+                        }</div>
+
+                    <p><strong>Common mistakes:</strong></p>
+                    <ul>
+                        <li>Class name starting with lowercase</li>
+                        <li>Forgetting braces <code>{}</code></li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">13.1.2 â€” Creating Objects</h3>
+                    <p>An <strong>object</strong> is an instance of a class.</p>
+                    <p>Syntax:</p>
+                    <div class="code-box">ClassName objectName = new ClassName();</div>
+
+                    <p><strong>Example:</strong></p>
+                    <div class="code-box">Car myCar = new Car();</div>
+                    <p>Breakdown:</p>
+                    <table>
+                        <tr>
+                            <th>Part</th>
+                            <th>Meaning</th>
+                        </tr>
+                        <tr>
+                            <td>Car</td>
+                            <td>class (type)</td>
+                        </tr>
+                        <tr>
+                            <td>myCar</td>
+                            <td>object (variable name)</td>
+                        </tr>
+                        <tr>
+                            <td>new Car()</td>
+                            <td>creates the object in memory</td>
+                        </tr>
+                    </table>
+
+                    <p><strong>Full example:</strong></p>
+                    <div class="code-box">class Car
+                        {
+                        }
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        Car car1 = new Car();
+                        }
+                        }</div>
+
+                    <p><strong>Common mistakes:</strong></p>
+                    <ul>
+                        <li>Forgetting the <code>new</code> keyword</li>
+                        <li>Wrong class name</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">13.1.3 â€” Multiple Objects</h3>
+                    <p>A class can create many objects. Each object has its own <strong>separate memory</strong>.</p>
+                    <div class="code-box">Car car1 = new Car();
+                        Car car2 = new Car();
+                        Car car3 = new Car();</div>
+                    <p>Each object is independent â€” changing one does not affect the others.</p>
+
+                    <hr>
+
+                    <!-- 13.2 Fields -->
+                    <h3 class="subtitle">13.2 â€” Fields</h3>
+                    <p>A <strong>field</strong> is a variable declared inside a class.</p>
+
+                    <p><strong>Declaring a Field:</strong></p>
+                    <div class="code-box">class Car
+                        {
+                        public string color;
+                        }</div>
+
+                    <p><strong>Using Fields:</strong></p>
+                    <div class="code-box">Car myCar = new Car();
+                        myCar.color = "Red";
+
+                        Console.WriteLine(myCar.color);</div>
+                    <p>Output:</p>
+                    <div class="code-box">Red</div>
+
+                    <p><strong>Accessing Fields:</strong></p>
+                    <div class="code-box">object.field</div>
+
+                    <p><strong>Field Initialization:</strong></p>
+                    <p>Fields can have default values:</p>
+                    <div class="code-box">class Car
+                        {
+                        public string brand = "Toyota";
+                        }</div>
+
+                    <hr>
+
+                    <!-- 13.3 Properties -->
+                    <h3 class="subtitle">13.3 â€” Properties</h3>
+                    <p>Properties are <strong>controlled fields</strong>. They allow validation and protection of data.
+                    </p>
+
+                    <p><strong>Auto-Property Syntax:</strong></p>
+                    <div class="code-box">public string Name { get; set; }</div>
+
+                    <p><strong>Example:</strong></p>
+                    <div class="code-box">class Student
+                        {
+                        public string Name { get; set; }
+                        }
+
+                        Student s = new Student();
+                        s.Name = "Logan";
+
+                        Console.WriteLine(s.Name);</div>
+                    <p>Output:</p>
+                    <div class="code-box">Logan</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">13.3.2 â€” Get and Set</h3>
+                    <p><code>get</code> reads the value. <code>set</code> assigns the value.</p>
+
+                    <p><strong>Full Property with Backing Field:</strong></p>
+                    <div class="code-box">class Person
+                        {
+                        private int age;
+
+                        public int Age
+                        {
+                        get { return age; }
+                        set { age = value; }
+                        }
+                        }</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">13.3.3 â€” Read-Only Properties</h3>
+                    <p>A property with only <code>get</code> is read-only. Value can only be set in the constructor.</p>
+                    <div class="code-box">public int Age { get; }</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">13.3.4 â€” Property Validation</h3>
+                    <p>Properties can validate values before assigning them.</p>
+                    <div class="code-box">class Person
+                        {
+                        private int age;
+
+                        public int Age
+                        {
+                        get { return age; }
+                        set
+                        {
+                        if(value >= 0)
+                        age = value;
+                        }
+                        }
+                        }</div>
+                    <p>This protects the object state â€” negative ages are rejected.</p>
+
+                    <hr>
+
+                    <!-- 13.4 Constructors -->
+                    <h3 class="subtitle">13.4 â€” Constructors</h3>
+                    <p>A <strong>constructor</strong> is a special method that runs automatically when an object is
+                        created.</p>
+                    <p>Syntax:</p>
+                    <div class="code-box">public ClassName()
+                        {
+                        }</div>
+
+                    <p><strong>Example:</strong></p>
+                    <div class="code-box">class Car
+                        {
+                        public Car()
+                        {
+                        Console.WriteLine("Car created");
+                        }
+                        }
+
+                        Car myCar = new Car();</div>
+                    <p>Output:</p>
+                    <div class="code-box">Car created</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">13.4.2 â€” Parameterized Constructors</h3>
+                    <p>Constructors can accept parameters to initialize object data.</p>
+                    <div class="code-box">class Student
+                        {
+                        public string name;
+
+                        public Student(string n)
+                        {
+                        name = n;
+                        }
+                        }
+
+                        Student s = new Student("Logan");
+                        Console.WriteLine(s.name);</div>
+                    <p>Output:</p>
+                    <div class="code-box">Logan</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">13.4.3 â€” Constructor Overloading</h3>
+                    <p>A class can have <strong>multiple constructors</strong> with different parameters.</p>
+                    <div class="code-box">class Car
+                        {
+                        public string brand;
+
+                        public Car()
+                        {
+                        brand = "Unknown";
+                        }
+
+                        public Car(string b)
+                        {
+                        brand = b;
+                        }
+                        }
+
+                        Car car1 = new Car();
+                        Car car2 = new Car("Toyota");
+
+                        Console.WriteLine(car1.brand);
+                        Console.WriteLine(car2.brand);</div>
+                    <p>Output:</p>
+                    <div class="code-box">Unknown
+                        Toyota</div>
+
+                    <hr>
+
+                    <!-- 13.5 Access Modifiers -->
+                    <h3 class="subtitle">13.5 â€” Access Modifiers</h3>
+                    <p>Access modifiers control the <strong>visibility</strong> of class members.</p>
+
+                    <p><strong>public</strong> â€” accessible from anywhere:</p>
+                    <div class="code-box">public int age;</div>
+
+                    <p><strong>private</strong> â€” accessible only inside the class:</p>
+                    <div class="code-box">private int salary;</div>
+
+                    <p><strong>protected</strong> â€” accessible in the class and derived classes:</p>
+                    <div class="code-box">protected int level;</div>
+
+                    <p><strong>internal</strong> â€” accessible inside the same assembly:</p>
+                    <div class="code-box">internal int code;</div>
+
+                    <p><strong>Comparison Table:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Modifier</th>
+                            <th>Same Class</th>
+                            <th>Derived Class</th>
+                            <th>Outside</th>
+                        </tr>
+                        <tr>
+                            <td>public</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>private</td>
+                            <td>Yes</td>
+                            <td>No</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td>protected</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td>internal</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>Same assembly</td>
+                        </tr>
+                    </table>
+
+                    <hr>
+
+                    <!-- 13.6 Encapsulation -->
+                    <h3 class="subtitle">13.6 â€” Encapsulation</h3>
+                    <p>Encapsulation means <strong>hiding internal data</strong> and exposing only what is necessary.
+                    </p>
+                    <p>Pattern:</p>
+                    <div class="code-box">Private fields
+                        Public properties</div>
+
+                    <p><strong>Example:</strong></p>
+                    <div class="code-box">class BankAccount
+                        {
+                        private double balance;
+
+                        public double Balance
+                        {
+                        get { return balance; }
+                        }
+
+                        public void Deposit(double amount)
+                        {
+                        if(amount > 0)
+                        balance += amount;
+                        }
+
+                        public void Withdraw(double amount)
+                        {
+                        if(amount > 0 && amount <= balance) balance -=amount; } }</div>
+
+                            <p><strong>Usage:</strong></p>
+                            <div class="code-box">BankAccount account = new BankAccount();
+
+                                account.Deposit(1000);
+                                account.Withdraw(300);
+
+                                Console.WriteLine(account.Balance);</div>
+                            <p>Output:</p>
+                            <div class="code-box">700</div>
+
+                            <hr>
+
+                            <h3 class="subtitle">13.6.2 â€” Why Encapsulation Matters</h3>
+                            <p>Benefits:</p>
+                            <ul>
+                                <li><strong>Security</strong> â€” prevents unauthorized access</li>
+                                <li><strong>Validation</strong> â€” ensures data integrity</li>
+                                <li><strong>Maintainability</strong> â€” internal changes don't break external code</li>
+                            </ul>
+                            <p>Problem without encapsulation:</p>
+                            <div class="code-box">// Direct access â€” dangerous!
+                                account.balance = -5000;</div>
+                            <p>Solution with encapsulation:</p>
+                            <div class="code-box">// Controlled access â€” safe!
+                                account.Deposit(5000);</div>
+
+                            <hr>
+
+                            <!-- Full Example -->
+                            <h3 class="subtitle">Full Example: Student Class</h3>
+                            <div class="code-box">using System;
+
+                                class Student
+                                {
+                                private string name;
+                                private int age;
+
+                                public string Name
+                                {
+                                get { return name; }
+                                set { name = value; }
+                                }
+
+                                public int Age
+                                {
+                                get { return age; }
+                                set
+                                {
+                                if(value >= 0)
+                                age = value;
+                                }
+                                }
+
+                                public Student(string name, int age)
+                                {
+                                this.name = name;
+                                this.Age = age;
+                                }
+
+                                public void Display()
+                                {
+                                Console.WriteLine("Name: " + name);
+                                Console.WriteLine("Age: " + age);
+                                }
+                                }
+
+                                class Program
+                                {
+                                static void Main()
+                                {
+                                Student s1 = new Student("Logan", 20);
+                                Student s2 = new Student("Alice", 22);
+
+                                s1.Display();
+                                s2.Display();
+                                }
+                                }</div>
+                            <p>Output:</p>
+                            <div class="code-box">Name: Logan
+                                Age: 20
+                                Name: Alice
+                                Age: 22</div>
+
+                            <hr>
+
+                            <!-- Mini Project -->
+                            <h3 class="subtitle">Mini Project: Bank Account System</h3>
+                            <div class="code-box">using System;
+
+                                class BankAccount
+                                {
+                                private string owner;
+                                private double balance;
+
+                                public string Owner
+                                {
+                                get { return owner; }
+                                }
+
+                                public double Balance
+                                {
+                                get { return balance; }
+                                }
+
+                                public BankAccount(string owner, double initial)
+                                {
+                                this.owner = owner;
+                                this.balance = initial;
+                                }
+
+                                public void Deposit(double amount)
+                                {
+                                if(amount > 0)
+                                {
+                                balance += amount;
+                                Console.WriteLine("Deposited: " + amount);
+                                }
+                                }
+
+                                public void Withdraw(double amount)
+                                {
+                                if(amount > 0 && amount <= balance) { balance -=amount; Console.WriteLine("Withdrawn: " + amount);
+        }
+        else
+        {
+            Console.WriteLine(" Insufficient funds"); } } public void ShowBalance() { Console.WriteLine(owner
+                                    + " Balance: " + balance); } } class Program { static void Main() { BankAccount
+                                    acc=new BankAccount("Logan", 1000); acc.Deposit(500); acc.Withdraw(200);
+                                    acc.ShowBalance(); } }</div>
+                                    <p>Output:</p>
+                                    <div class="code-box">Deposited: 500
+                                        Withdrawn: 200
+                                        Logan Balance: 1300</div>
+
+                                    <hr>
+
+                                    <h3 class="subtitle">Common Mistakes</h3>
+                                    <ul>
+                                        <li>Making all fields <code>public</code> instead of using properties</li>
+                                        <li>Forgetting the <code>new</code> keyword when creating objects</li>
+                                        <li>Not initializing fields before use</li>
+                                        <li>Confusing fields and properties</li>
+                                        <li>Missing constructor parameters</li>
+                                    </ul>
+
+                                    <hr>
+
+                                    <h3 class="subtitle">Best Practices</h3>
+                                    <ul>
+                                        <li>Use <strong>private fields</strong> with <strong>public properties</strong>
+                                        </li>
+                                        <li>Always validate data in property setters</li>
+                                        <li>Use constructors to initialize required data</li>
+                                        <li>Follow PascalCase for class and property names</li>
+                                        <li>Keep classes focused on a single responsibility</li>
+                                    </ul>
+
+                                    <hr>
+
+                                    <h3 class="subtitle">Real World Analogy</h3>
+                                    <p>A class is like a <strong>cookie cutter</strong>.</p>
+                                    <p>The cookie cutter (class) defines the shape. Each cookie (object) is a separate
+                                        instance made from that shape.</p>
+                                    <p>Each cookie can have different decorations (field values), but they all share the
+                                        same shape (structure).</p>
+
+                                    <hr>
+
+                                    <div class="notes-section">
+                                        <h3 class="subtitle">Summary</h3>
+                                        <ul>
+                                            <li>A class is a blueprint for creating objects.</li>
+                                            <li>An object is an instance of a class.</li>
+                                            <li>Fields store data inside objects.</li>
+                                            <li>Properties provide controlled access to fields.</li>
+                                            <li>Constructors initialize objects when created.</li>
+                                            <li>Access modifiers control visibility.</li>
+                                            <li>Encapsulation protects internal data.</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="topic-nav-buttons">
+                                        <a href="../14-methods/methods.html" class="nav-btn">&#8592; Previous</a>
+                                        <a href="../16-inheritance/inheritance.html" class="nav-btn">Next &#8594;</a>
+                                    </div>
+                            </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+
+</html>

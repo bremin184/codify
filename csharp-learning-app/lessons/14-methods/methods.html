@@ -1,0 +1,647 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Methods - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a class="active" href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">C# Methods (Functions)</h2>
+
+                    <p>Methods are reusable blocks of code that perform a specific task.</p>
+                    <p>Instead of writing the same code multiple times, you define it once inside a method and call it
+                        whenever needed.</p>
+                    <p>Methods help break programs into smaller, manageable pieces â€” making code easier to read, test,
+                        and maintain.</p>
+
+                    <hr>
+
+                    <!-- 12.1 Creating Methods -->
+                    <h3 class="subtitle">12.1 â€” What Is a Method</h3>
+                    <p>A method is a named block of code that only runs when it is called.</p>
+                    <p>Why methods are used:</p>
+                    <ul>
+                        <li>Code reuse â€” write once, use many times</li>
+                        <li>Organization â€” break programs into smaller tasks</li>
+                        <li>Readability â€” descriptive method names explain intent</li>
+                        <li>Testing â€” smaller pieces are easier to test</li>
+                    </ul>
+                    <p>Syntax:</p>
+                    <div class="code-box">returnType MethodName()
+                        {
+                        // code
+                        }</div>
+
+                    <p><strong>Example: Creating and Calling a Method</strong></p>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void MyMethod()
+                        {
+                        Console.WriteLine("Hello from method");
+                        }
+
+                        static void Main()
+                        {
+                        MyMethod();
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">Hello from method</div>
+
+                    <p><strong>Common mistakes:</strong></p>
+                    <ul>
+                        <li>Forgetting parentheses <code>()</code> when calling</li>
+                        <li>Forgetting <code>static</code> keyword</li>
+                        <li>Defining a method but never calling it</li>
+                    </ul>
+
+                    <hr>
+
+                    <!-- Method Syntax Breakdown -->
+                    <h3 class="subtitle">12.1.2 â€” Method Syntax Breakdown</h3>
+                    <p>Every method has specific components:</p>
+                    <div class="code-box">accessModifier returnType methodName(parameters)
+                        {
+                        // method body
+                        }</div>
+
+                    <p><strong>Access Modifiers:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Modifier</th>
+                            <th>Meaning</th>
+                        </tr>
+                        <tr>
+                            <td>public</td>
+                            <td>accessible from anywhere</td>
+                        </tr>
+                        <tr>
+                            <td>private</td>
+                            <td>accessible only within same class</td>
+                        </tr>
+                        <tr>
+                            <td>protected</td>
+                            <td>accessible within class and subclasses</td>
+                        </tr>
+                        <tr>
+                            <td>internal</td>
+                            <td>accessible within same assembly</td>
+                        </tr>
+                    </table>
+
+                    <p><strong>Return Types:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Type</th>
+                            <th>Meaning</th>
+                        </tr>
+                        <tr>
+                            <td>void</td>
+                            <td>returns nothing</td>
+                        </tr>
+                        <tr>
+                            <td>int</td>
+                            <td>returns an integer</td>
+                        </tr>
+                        <tr>
+                            <td>string</td>
+                            <td>returns text</td>
+                        </tr>
+                        <tr>
+                            <td>bool</td>
+                            <td>returns true or false</td>
+                        </tr>
+                    </table>
+
+                    <p><strong>Method Naming:</strong> Use PascalCase â€” capitalize the first letter of each word.</p>
+                    <div class="code-box">CalculateTotal()
+                        PrintMessage()
+                        GetUserName()</div>
+
+                    <p><strong>Example:</strong></p>
+                    <div class="code-box">public int AddNumbers()
+                        {
+                        return 5 + 5;
+                        }</div>
+
+                    <hr>
+
+                    <!-- 12.2 Calling Methods -->
+                    <h3 class="subtitle">12.2 â€” Calling Methods</h3>
+                    <p>A method runs only when it is called. Calling a method transfers execution to the method body.
+                    </p>
+
+                    <p><strong>Example:</strong></p>
+                    <div class="code-box">static void Hello()
+                        {
+                        Console.WriteLine("Hello");
+                        }
+
+                        static void Main()
+                        {
+                        Hello();
+                        }</div>
+
+                    <p><strong>Execution order:</strong></p>
+                    <div class="code-box">1. Program starts in Main
+                        2. Hello() is called
+                        3. Method executes and prints "Hello"
+                        4. Control returns to Main</div>
+
+                    <p><strong>Calling Multiple Methods:</strong></p>
+                    <div class="code-box">static void First()
+                        {
+                        Console.WriteLine("First");
+                        }
+
+                        static void Second()
+                        {
+                        Console.WriteLine("Second");
+                        }
+
+                        static void Main()
+                        {
+                        First();
+                        Second();
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">First
+                        Second</div>
+
+                    <hr>
+
+                    <!-- 12.3 Method Parameters -->
+                    <h3 class="subtitle">12.3 â€” Method Parameters</h3>
+                    <p>Parameters allow passing values into methods.</p>
+                    <p>A <strong>parameter</strong> is defined in the method signature. An <strong>argument</strong> is
+                        the value passed when calling.</p>
+
+                    <p><strong>Single Parameter:</strong></p>
+                    <div class="code-box">static void PrintName(string name)
+                        {
+                        Console.WriteLine(name);
+                        }
+
+                        // Calling
+                        PrintName("Logan");</div>
+                    <p>Output:</p>
+                    <div class="code-box">Logan</div>
+
+                    <p><strong>Multiple Parameters:</strong></p>
+                    <div class="code-box">static void Add(int a, int b)
+                        {
+                        Console.WriteLine(a + b);
+                        }
+
+                        // Calling
+                        Add(5, 3);</div>
+                    <p>Output:</p>
+                    <div class="code-box">8</div>
+
+                    <p><strong>Default Parameters:</strong></p>
+                    <p>Parameters can have default values, making them optional.</p>
+                    <div class="code-box">static void Greet(string name = "Guest")
+                        {
+                        Console.WriteLine("Hello " + name);
+                        }
+
+                        // Calling
+                        Greet();
+                        Greet("Logan");</div>
+                    <p>Output:</p>
+                    <div class="code-box">Hello Guest
+                        Hello Logan</div>
+
+                    <p><strong>Common mistakes:</strong></p>
+                    <ul>
+                        <li>Wrong data type for argument</li>
+                        <li>Missing required parameter</li>
+                        <li>Putting default parameters before required ones</li>
+                    </ul>
+
+                    <hr>
+
+                    <!-- 12.4 Return Values -->
+                    <h3 class="subtitle">12.4 â€” Return Values</h3>
+                    <p>Methods can return results using the <code>return</code> keyword.</p>
+                    <p>Syntax:</p>
+                    <div class="code-box">returnType MethodName()
+                        {
+                        return value;
+                        }</div>
+
+                    <p><strong>Returning an Integer:</strong></p>
+                    <div class="code-box">static int Add(int a, int b)
+                        {
+                        return a + b;
+                        }
+
+                        // Calling
+                        int result = Add(5, 4);
+                        Console.WriteLine(result);</div>
+                    <p>Output:</p>
+                    <div class="code-box">9</div>
+
+                    <p><strong>Returning a String:</strong></p>
+                    <div class="code-box">static string GetMessage()
+                        {
+                        return "Hello World";
+                        }
+
+                        Console.WriteLine(GetMessage());</div>
+                    <p>Output:</p>
+                    <div class="code-box">Hello World</div>
+
+                    <p><strong>Returning a Boolean:</strong></p>
+                    <div class="code-box">static bool IsAdult(int age)
+                        {
+                        return age >= 18;
+                        }
+
+                        Console.WriteLine(IsAdult(20));</div>
+                    <p>Output:</p>
+                    <div class="code-box">True</div>
+
+                    <hr>
+
+                    <!-- 12.5 Method Overloading -->
+                    <h3 class="subtitle">12.5 â€” Method Overloading</h3>
+                    <p>Method overloading means having multiple methods with the <strong>same name</strong> but
+                        <strong>different parameters</strong>.
+                    </p>
+                    <p>The compiler decides which version to call based on the arguments provided.</p>
+
+                    <p><strong>Example:</strong></p>
+                    <div class="code-box">static int Add(int a, int b)
+                        {
+                        return a + b;
+                        }
+
+                        static double Add(double a, double b)
+                        {
+                        return a + b;
+                        }
+
+                        // Calling
+                        Console.WriteLine(Add(5, 3));
+                        Console.WriteLine(Add(2.5, 3.5));</div>
+                    <p>Output:</p>
+                    <div class="code-box">8
+                        6</div>
+
+                    <p><strong>Rules:</strong></p>
+                    <ul>
+                        <li>Same method name</li>
+                        <li>Different parameter list (type, count, or order)</li>
+                        <li>Return type alone is <strong>not</strong> enough to differentiate</li>
+                    </ul>
+
+                    <p><strong>Common mistakes:</strong></p>
+                    <ul>
+                        <li>Same parameter types in both versions</li>
+                        <li>Thinking return type alone makes them different</li>
+                    </ul>
+
+                    <hr>
+
+                    <!-- 12.6 Recursive Methods -->
+                    <h3 class="subtitle">12.6 â€” Recursive Methods</h3>
+                    <p>A recursive method is a method that <strong>calls itself</strong>.</p>
+                    <p>Used for problems that can be broken into smaller versions of the same problem.</p>
+                    <p>Use cases: factorial, Fibonacci, tree traversal, algorithms.</p>
+
+                    <p><strong>Key concepts:</strong></p>
+                    <ul>
+                        <li><strong>Base case</strong> â€” condition that stops recursion</li>
+                        <li><strong>Recursive case</strong> â€” method calls itself with smaller input</li>
+                        <li><strong>Stack overflow</strong> â€” occurs if base case is missing</li>
+                    </ul>
+
+                    <p><strong>Example: Factorial</strong></p>
+                    <div class="code-box">static int Factorial(int n)
+                        {
+                        if(n == 1)
+                        return 1;
+
+                        return n * Factorial(n - 1);
+                        }
+
+                        Console.WriteLine(Factorial(5));</div>
+                    <p>Output:</p>
+                    <div class="code-box">120</div>
+                    <p>Execution trace:</p>
+                    <div class="code-box">Factorial(5) = 5 * Factorial(4)
+                        Factorial(4) = 4 * Factorial(3)
+                        Factorial(3) = 3 * Factorial(2)
+                        Factorial(2) = 2 * Factorial(1)
+                        Factorial(1) = 1
+
+                        Result: 5 * 4 * 3 * 2 * 1 = 120</div>
+
+                    <hr>
+
+                    <!-- 12.7 Local Functions -->
+                    <h3 class="subtitle">12.7 â€” Local Functions</h3>
+                    <p>Local functions are methods defined <strong>inside other methods</strong>.</p>
+                    <p>They are only accessible within the containing method.</p>
+                    <p>Benefits: scope restriction, helper functions, improved readability.</p>
+
+                    <p><strong>Example:</strong></p>
+                    <div class="code-box">static void Outer()
+                        {
+                        void Inner()
+                        {
+                        Console.WriteLine("Inside inner function");
+                        }
+
+                        Inner();
+                        }
+
+                        // Calling
+                        Outer();</div>
+                    <p>Output:</p>
+                    <div class="code-box">Inside inner function</div>
+
+                    <hr>
+
+                    <!-- 12.8 Expression-Bodied Methods -->
+                    <h3 class="subtitle">12.8 â€” Expression-Bodied Methods</h3>
+                    <p>A shorter syntax for simple methods that contain a single expression.</p>
+
+                    <p><strong>Example:</strong></p>
+                    <div class="code-box">static int Square(int x) => x * x;
+
+                        Console.WriteLine(Square(5));</div>
+                    <p>Output:</p>
+                    <div class="code-box">25</div>
+
+                    <p><strong>Equivalent long version:</strong></p>
+                    <div class="code-box">static int Square(int x)
+                        {
+                        return x * x;
+                        }</div>
+
+                    <hr>
+
+                    <!-- 12.9 Ref and Out Parameters -->
+                    <h3 class="subtitle">12.9 â€” Ref and Out Parameters</h3>
+
+                    <p><strong>Ref Parameter:</strong></p>
+                    <p>Passes a variable <strong>by reference</strong>. Changes inside the method affect the original
+                        variable.</p>
+                    <div class="code-box">static void Increment(ref int x)
+                        {
+                        x++;
+                        }
+
+                        int number = 5;
+                        Increment(ref number);
+                        Console.WriteLine(number);</div>
+                    <p>Output:</p>
+                    <div class="code-box">6</div>
+
+                    <p><strong>Out Parameter:</strong></p>
+                    <p>Used for returning <strong>multiple values</strong> from a method. The variable does not need to
+                        be initialized before passing.</p>
+                    <div class="code-box">static void GetValues(out int a, out int b)
+                        {
+                        a = 5;
+                        b = 10;
+                        }
+
+                        int x, y;
+                        GetValues(out x, out y);
+                        Console.WriteLine(x + " " + y);</div>
+                    <p>Output:</p>
+                    <div class="code-box">5 10</div>
+
+                    <p><strong>Rules:</strong></p>
+                    <ul>
+                        <li><code>ref</code> â€” variable must be initialized before passing</li>
+                        <li><code>out</code> â€” variable must be assigned inside the method</li>
+                    </ul>
+
+                    <hr>
+
+                    <!-- 12.10 Params Keyword -->
+                    <h3 class="subtitle">12.10 â€” Params Keyword</h3>
+                    <p>The <code>params</code> keyword allows passing a <strong>variable number of arguments</strong>.
+                    </p>
+
+                    <p><strong>Example:</strong></p>
+                    <div class="code-box">static int Sum(params int[] numbers)
+                        {
+                        int total = 0;
+
+                        foreach(int n in numbers)
+                        total += n;
+
+                        return total;
+                        }
+
+                        Console.WriteLine(Sum(1, 2, 3, 4));</div>
+                    <p>Output:</p>
+                    <div class="code-box">10</div>
+
+                    <p>You can pass any number of arguments:</p>
+                    <div class="code-box">Sum(5)
+                        Sum(1, 2)
+                        Sum(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)</div>
+
+                    <hr>
+
+                    <!-- 12.11 Lambda Methods -->
+                    <h3 class="subtitle">12.11 â€” Lambda Expressions</h3>
+                    <p>Lambda expressions are <strong>anonymous functions</strong> â€” short inline functions without a
+                        name.</p>
+
+                    <p><strong>Syntax:</strong></p>
+                    <div class="code-box">(parameters) => expression</div>
+
+                    <p><strong>Example:</strong></p>
+                    <div class="code-box">Func&lt;int, int&gt; square = x => x * x;
+
+                        Console.WriteLine(square(5));</div>
+                    <p>Output:</p>
+                    <div class="code-box">25</div>
+
+                    <p><strong>Lambda with Multiple Parameters:</strong></p>
+                    <div class="code-box">Func&lt;int, int, int&gt; add = (a, b) => a + b;
+
+                        Console.WriteLine(add(3, 4));</div>
+                    <p>Output:</p>
+                    <div class="code-box">7</div>
+
+                    <hr>
+
+                    <!-- 12.12 Best Practices -->
+                    <h3 class="subtitle">12.12 â€” Best Practices for Methods</h3>
+                    <p>Design principles for writing good methods:</p>
+                    <ul>
+                        <li><strong>Single responsibility</strong> â€” each method should do one thing</li>
+                        <li><strong>Descriptive names</strong> â€” method name should explain its purpose</li>
+                        <li><strong>Avoid large methods</strong> â€” break into smaller helpers</li>
+                        <li><strong>Avoid global state</strong> â€” use parameters and return values</li>
+                        <li><strong>Return values instead of printing</strong> â€” makes methods reusable</li>
+                    </ul>
+
+                    <p><strong>Bad vs Good naming:</strong></p>
+                    <table>
+                        <tr>
+                            <th>Bad</th>
+                            <th>Good</th>
+                        </tr>
+                        <tr>
+                            <td>DoStuff()</td>
+                            <td>CalculateInvoiceTotal()</td>
+                        </tr>
+                        <tr>
+                            <td>Process()</td>
+                            <td>ValidateUserInput()</td>
+                        </tr>
+                        <tr>
+                            <td>Run()</td>
+                            <td>SendEmailNotification()</td>
+                        </tr>
+                    </table>
+
+                    <hr>
+
+                    <!-- Mini Project -->
+                    <h3 class="subtitle">Mini Project: Calculator Using Methods</h3>
+                    <p>A complete example combining everything learned:</p>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static int Add(int a, int b) => a + b;
+                        static int Subtract(int a, int b) => a - b;
+                        static int Multiply(int a, int b) => a * b;
+                        static double Divide(int a, int b) => (double)a / b;
+
+                        static void Main()
+                        {
+                        Console.WriteLine("Add: " + Add(10, 5));
+                        Console.WriteLine("Subtract: " + Subtract(10, 5));
+                        Console.WriteLine("Multiply: " + Multiply(10, 5));
+                        Console.WriteLine("Divide: " + Divide(10, 5));
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">Add: 15
+                        Subtract: 5
+                        Multiply: 50
+                        Divide: 2</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Common Mistakes</h3>
+                    <ul>
+                        <li>Forgetting to call the method after defining it</li>
+                        <li>Mismatching parameter types</li>
+                        <li>Missing <code>return</code> statement in non-void methods</li>
+                        <li>Infinite recursion (no base case)</li>
+                        <li>Confusing <code>ref</code> and <code>out</code></li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">Real World Analogy</h3>
+                    <p>Methods are like <strong>recipes in a cookbook</strong>.</p>
+                    <p>Each recipe (method) has a name, ingredients (parameters), and instructions (body).</p>
+                    <p>You follow the recipe (call the method) and get a result (return value).</p>
+
+                    <hr>
+
+                    <div class="notes-section">
+                        <h3 class="subtitle">Summary</h3>
+                        <ul>
+                            <li>Methods are reusable blocks of code.</li>
+                            <li>Parameters pass data into methods.</li>
+                            <li>Return values send results back to the caller.</li>
+                            <li>Method overloading allows same name with different parameters.</li>
+                            <li>Recursion lets a method call itself.</li>
+                            <li><code>ref</code> and <code>out</code> pass variables by reference.</li>
+                            <li><code>params</code> accepts variable-length arguments.</li>
+                            <li>Lambda expressions create short inline functions.</li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-nav-buttons">
+                        <a href="../13-arrays/arrays.html" class="nav-btn">&#8592; Previous</a>
+                        <a href="../15-oop/oop.html" class="nav-btn">Next &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+
+</html>

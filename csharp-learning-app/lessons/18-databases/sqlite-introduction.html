@@ -1,0 +1,473 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Databases - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a class="active" href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">20. Databases</h2>
+                    
+                    <p>Databases allow programs to <strong>store, organize, retrieve, and manage large amounts of data efficiently</strong>.</p>
+                    <p>Unlike regular files, databases provide:</p>
+                    <ul>
+                        <li>Structured data storage</li>
+                        <li>Fast searching</li>
+                        <li>Relationships between data</li>
+                        <li>Secure multi-user access</li>
+                    </ul>
+                    <p>In C#, databases are heavily accessed using <strong>ADO.NET</strong> or <strong>ORM frameworks like Entity Framework</strong>.</p>
+                    <p>For learning purposes, we start with <strong>SQLite</strong>, which is a <strong>lightweight embedded database</strong>.</p>
+
+                    <h3 class="subtitle">Database Concepts</h3>
+                    <table class="data-table">
+                        <tr>
+                            <th>Concept</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td>Database</td>
+                            <td>Organized collection of data</td>
+                        </tr>
+                        <tr>
+                            <td>Table</td>
+                            <td>Structure containing rows and columns</td>
+                        </tr>
+                        <tr>
+                            <td>Row</td>
+                            <td>A single record</td>
+                        </tr>
+                        <tr>
+                            <td>Column</td>
+                            <td>A field describing data</td>
+                        </tr>
+                        <tr>
+                            <td>Primary Key</td>
+                            <td>Unique identifier</td>
+                        </tr>
+                        <tr>
+                            <td>Query</td>
+                            <td>Command to retrieve data</td>
+                        </tr>
+                    </table>
+
+                    <p>Example table:</p>
+                    <div class="code-box">| ID | Name  | Age |
+| -- | ----- | --- |
+| 1  | Alice | 20  |
+| 2  | Bob   | 25  |</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">20.1 SQL Basics</h2>
+                    <p>SQL stands for <strong>Structured Query Language</strong>. It is used to <strong>interact with databases</strong>.</p>
+
+                    <h3 class="subtitle">Main SQL Commands</h3>
+                    <table class="data-table">
+                        <tr>
+                            <th>Command</th>
+                            <th>Purpose</th>
+                        </tr>
+                        <tr>
+                            <td><code>SELECT</code></td>
+                            <td>Retrieve data</td>
+                        </tr>
+                        <tr>
+                            <td><code>INSERT</code></td>
+                            <td>Add data</td>
+                        </tr>
+                        <tr>
+                            <td><code>UPDATE</code></td>
+                            <td>Modify data</td>
+                        </tr>
+                        <tr>
+                            <td><code>DELETE</code></td>
+                            <td>Remove data</td>
+                        </tr>
+                        <tr>
+                            <td><code>CREATE</code></td>
+                            <td>Create tables</td>
+                        </tr>
+                    </table>
+
+                    <br>
+
+                    <h3 class="subtitle">Lesson 1 &mdash; Creating a Table</h3>
+                    <p>Example SQL:</p>
+                    <div class="code-box">CREATE TABLE Students
+(
+    Id INTEGER PRIMARY KEY,
+    Name TEXT,
+    Age INTEGER
+);</div>
+
+                    <h3 class="subtitle">Lesson 2 &mdash; Inserting Data</h3>
+                    <p>Example:</p>
+                    <div class="code-box">INSERT INTO Students (Name, Age)
+VALUES ('Alice', 20);</div>
+                    <p>Add another record:</p>
+                    <div class="code-box">INSERT INTO Students (Name, Age)
+VALUES ('Bob', 22);</div>
+
+                    <h3 class="subtitle">Lesson 3 &mdash; Retrieving Data</h3>
+                    <p>Example:</p>
+                    <div class="code-box">SELECT * FROM Students;</div>
+                    <p>Output:</p>
+                    <div class="code-box">1  Alice  20
+2  Bob    22</div>
+
+                    <h3 class="subtitle">Lesson 4 &mdash; Filtering Data</h3>
+                    <p>Example:</p>
+                    <div class="code-box">SELECT * FROM Students
+WHERE Age > 20;</div>
+
+                    <h3 class="subtitle">Lesson 5 &mdash; Updating Data</h3>
+                    <p>Example:</p>
+                    <div class="code-box">UPDATE Students
+SET Age = 23
+WHERE Name = 'Bob';</div>
+
+                    <h3 class="subtitle">Lesson 6 &mdash; Deleting Data</h3>
+                    <p>Example:</p>
+                    <div class="code-box">DELETE FROM Students
+WHERE Name = 'Alice';</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">20.2 Installing SQLite</h2>
+                    <p>SQLite is an <strong>embedded database engine</strong>.</p>
+                    <p>Advantages:</p>
+                    <ul>
+                        <li>Zero configuration</li>
+                        <li>Lightweight</li>
+                        <li>Stored as a single file</li>
+                        <li>Perfect for learning</li>
+                    </ul>
+                    <p>In a C# project, install the package via NuGet:</p>
+                    <div class="code-box">Microsoft.Data.Sqlite</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">20.3 Connecting to SQLite in C#</h2>
+
+                    <h3 class="subtitle">Lesson 1 &mdash; Creating a Database Connection</h3>
+                    <p>Example:</p>
+                    <div class="code-box">using Microsoft.Data.Sqlite;
+
+class Program
+{
+    static void Main()
+    {
+        string connectionString = "Data Source=students.db";
+
+        using (SqliteConnection connection = new SqliteConnection(connectionString))
+        {
+            connection.Open();
+            Console.WriteLine("Database connected!");
+        }
+    }
+}</div>
+
+                    <h3 class="subtitle">Lesson 2 &mdash; Creating Tables from C#</h3>
+                    <p>Example:</p>
+                    <div class="code-box">string sql =
+@"CREATE TABLE IF NOT EXISTS Students
+(
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name TEXT,
+    Age INTEGER
+);";
+
+SqliteCommand command = new SqliteCommand(sql, connection);
+command.ExecuteNonQuery();</div>
+                    <p><code>ExecuteNonQuery()</code> is used for <strong>commands that don't return data</strong>.</p>
+
+                    <h3 class="subtitle">Lesson 3 &mdash; Inserting Data from C#</h3>
+                    <p>Example:</p>
+                    <div class="code-box">string sql = "INSERT INTO Students (Name, Age) VALUES ('Alice', 21)";
+
+SqliteCommand command = new SqliteCommand(sql, connection);
+command.ExecuteNonQuery();</div>
+
+                    <h3 class="subtitle">Lesson 4 &mdash; Reading Data</h3>
+                    <p>Example:</p>
+                    <div class="code-box">string sql = "SELECT * FROM Students";
+
+SqliteCommand command = new SqliteCommand(sql, connection);
+
+using(SqliteDataReader reader = command.ExecuteReader())
+{
+    while(reader.Read())
+    {
+        Console.WriteLine(reader["Name"] + " " + reader["Age"]);
+    }
+}</div>
+                    <p>Output:</p>
+                    <div class="code-box">Alice 21
+Bob 22</div>
+
+                    <h3 class="subtitle">Lesson 5 &mdash; Parameterized Queries</h3>
+                    <p>Avoid <strong>SQL injection attacks</strong>.</p>
+                    <p>Example:</p>
+                    <div class="code-box">string sql = "INSERT INTO Students (Name, Age) VALUES (@name, @age)";
+
+SqliteCommand command = new SqliteCommand(sql, connection);
+
+command.Parameters.AddWithValue("@name", "Chris");
+command.Parameters.AddWithValue("@age", 24);
+
+command.ExecuteNonQuery();</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">20.4 CRUD Operations</h2>
+                    <p>CRUD stands for <strong>Create, Read, Update, Delete</strong>.</p>
+                    
+                    <table class="data-table">
+                        <tr>
+                            <th>Operation</th>
+                            <th>SQL Command</th>
+                        </tr>
+                        <tr>
+                            <td>Create</td>
+                            <td><code>INSERT</code></td>
+                        </tr>
+                        <tr>
+                            <td>Read</td>
+                            <td><code>SELECT</code></td>
+                        </tr>
+                        <tr>
+                            <td>Update</td>
+                            <td><code>UPDATE</code></td>
+                        </tr>
+                        <tr>
+                            <td>Delete</td>
+                            <td><code>DELETE</code></td>
+                        </tr>
+                    </table>
+
+                    <p>Example program structure:</p>
+                    <div class="code-box">AddStudent();
+GetStudents();
+UpdateStudent();
+DeleteStudent();</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">20.5 Working with Multiple Records</h2>
+                    <p>Example:</p>
+                    <div class="code-box">List&lt;string&gt; students = new List&lt;string&gt;();
+
+string sql = "SELECT Name FROM Students";
+
+SqliteCommand command = new SqliteCommand(sql, connection);
+
+using(SqliteDataReader reader = command.ExecuteReader())
+{
+    while(reader.Read())
+    {
+        students.Add(reader.GetString(0));
+    }
+}</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">20.6 Transactions</h2>
+                    <p>Transactions ensure <strong>data safety</strong>.</p>
+                    <p>Example:</p>
+                    <div class="code-box">using(var transaction = connection.BeginTransaction())
+{
+    try
+    {
+        SqliteCommand cmd1 = new SqliteCommand("INSERT INTO Students (Name,Age) VALUES ('Tom',20)", connection);
+        cmd1.ExecuteNonQuery();
+
+        SqliteCommand cmd2 = new SqliteCommand("INSERT INTO Students (Name,Age) VALUES ('Jane',22)", connection);
+        cmd2.ExecuteNonQuery();
+
+        transaction.Commit();
+    }
+    catch
+    {
+        transaction.Rollback();
+    }
+}</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">20.7 Entity Framework (ORM)</h2>
+                    <p>Entity Framework simplifies database work. Instead of SQL queries, you work with <strong>C# objects</strong>.</p>
+
+                    <p>Example model:</p>
+                    <div class="code-box">class Student
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public int Age { get; set; }
+}</div>
+
+                    <p>Insert data:</p>
+                    <div class="code-box">context.Students.Add(new Student
+{
+    Name = "Alice",
+    Age = 20
+});
+
+context.SaveChanges();</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">20.8 LINQ Queries</h2>
+                    <p>LINQ allows querying data directly natively in C#.</p>
+                    <p>Example:</p>
+                    <div class="code-box">var students = context.Students
+                .Where(s => s.Age > 20)
+                .ToList();</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">Exercises</h2>
+
+                    <h3 class="subtitle">Beginner</h3>
+                    <ul>
+                        <li>Create a <code>Students</code> table</li>
+                        <li>Insert 5 student records</li>
+                        <li>Retrieve all records using C#</li>
+                    </ul>
+
+                    <h3 class="subtitle">Intermediate</h3>
+                    <ul>
+                        <li>Update a student's age</li>
+                        <li>Delete a student</li>
+                        <li>Display students older than 21</li>
+                    </ul>
+
+                    <h3 class="subtitle">Advanced</h3>
+                    <ul>
+                        <li>Create <code>Student</code> and <code>Course</code> tables</li>
+                        <li>Store relationships logically through Primary/Foreign keys</li>
+                        <li>Query students enrolled in a specific course</li>
+                    </ul>
+
+                    <hr>
+
+                    <h2 class="topic-title">Quiz Questions</h2>
+                    <p>Which SQL command specifically retrieves data from a connected database context?</p>
+                    <div class="code-box">A. INSERT
+B. SELECT
+C. UPDATE</div>
+                    <p>Answer: <strong>B. SELECT</strong></p>
+
+                    <hr>
+
+                    <h2 class="topic-title">Mini Project: Student Database Manager</h2>
+                    <p><strong>Features:</strong></p>
+                    <ul>
+                        <li>Add students</li>
+                        <li>View students</li>
+                        <li>Update students</li>
+                        <li>Delete students</li>
+                        <li>Store data in local <strong>SQLite database</strong>.</li>
+                    </ul>
+
+                    <p><strong>Example Student class:</strong></p>
+                    <div class="code-box">class Student
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public int Age { get; set; }
+}</div>
+
+                    <p><strong>Menu Example:</strong></p>
+                    <div class="code-box">1 Add Student
+2 View Students
+3 Update Student
+4 Delete Student
+5 Exit</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">Real-World Applications</h2>
+                    <p>Databases power almost every software system:</p>
+                    <ul>
+                        <li>Banking systems</li>
+                        <li>E-commerce platforms</li>
+                        <li>Social media</li>
+                        <li>Inventory systems</li>
+                        <li>Mobile apps</li>
+                        <li>Cloud services</li>
+                    </ul>
+
+                    <div class="topic-nav-buttons">
+                        <a href="../17-file-handling/reading-files.html" class="nav-btn">&#8592; Previous</a>
+                        <a href="#" class="nav-btn" style="pointer-events: none; opacity: 0.5;">Next: Networking &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+    
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+</html>

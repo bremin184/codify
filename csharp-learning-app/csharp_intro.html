@@ -1,0 +1,495 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Introduction - Offline C# Learning</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="index.html">Home</a></li>
+                    <li><a href="csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="lessons/02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="lessons/03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="lessons/04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="lessons/05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="lessons/06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="lessons/07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="lessons/08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="lessons/09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="lessons/10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="lessons/11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="lessons/12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="lessons/13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="lessons/14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="lessons/15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="lessons/14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="lessons/14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="lessons/14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="lessons/14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="lessons/14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="lessons/15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="lessons/15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="lessons/15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="lessons/15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="lessons/15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="lessons/16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="lessons/17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="lessons/18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="lessons/19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="lessons/19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="lessons/19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="lessons/19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="lessons/19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="lessons/19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="lessons/20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="lessons/21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <!-- PAGE 1 CONTENT -->
+                    <h2 class="topic-title">C# Introduction</h2>
+
+                    <p>C# (pronounced <strong>C-Sharp</strong>) is a modern programming language used to build many
+                        types of applications.</p>
+                    <p>It was created by Microsoft as part of the .NET platform and combines features from several
+                        languages like C, C++, and Java.</p>
+
+                    <p>C# is designed to be:</p>
+                    <ul>
+                        <li>simple</li>
+                        <li>modern</li>
+                        <li>object-oriented</li>
+                        <li>type-safe</li>
+                        <li>scalable</li>
+                    </ul>
+
+                    <p>Because of these characteristics, it is widely used for professional software development.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">What C# Is Used For</h3>
+                    <p>C# can build many kinds of applications.</p>
+
+                    <h4>Desktop Applications</h4>
+                    <p>Windows software using:</p>
+                    <ul>
+                        <li>Windows Forms</li>
+                        <li>WPF</li>
+                    </ul>
+                    <p>Example:</p>
+                    <div class="code-box">Calculator
+                        Text editor
+                        Business software</div>
+
+                    <h4>Web Applications</h4>
+                    <p>Using <strong>ASP.NET Core</strong>.</p>
+                    <p>Example:</p>
+                    <div class="code-box">Online stores
+                        REST APIs
+                        Web dashboards</div>
+
+                    <h4>Game Development</h4>
+                    <p>Most <strong>Unity</strong> games are written in C#.</p>
+                    <p>Examples:</p>
+                    <div class="code-box">Mobile games
+                        3D games
+                        VR simulations</div>
+
+                    <h4>Cloud Services</h4>
+                    <p>Used for backend systems deployed on cloud platforms.</p>
+                    <p>Example:</p>
+                    <div class="code-box">Payment APIs
+                        Authentication systems
+                        Microservices</div>
+
+                    <h4>Mobile Applications</h4>
+                    <p>Using .NET MAUI or Xamarin.</p>
+                    <p>Example:</p>
+                    <div class="code-box">Android apps
+                        iOS apps
+                        Cross-platform mobile tools</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Basic C# Example</h3>
+                    <p>Example code:</p>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        Console.WriteLine("Hello C#");
+                        }
+                        }</div>
+                    <hr>
+
+                    <h3 class="subtitle">Output</h3>
+                    <div class="code-box">Hello C#</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example Explanation</h3>
+                    <div class="code-box">using System;</div>
+                    <p>Imports the <strong>System namespace</strong>, which contains essential classes like
+                        <code>Console</code>.
+                    </p>
+
+                    <hr>
+                    <div class="code-box">class Program</div>
+                    <p>Defines a class named Program.</p>
+                    <p>C# programs are built using <strong>classes</strong>.</p>
+
+                    <hr>
+                    <div class="code-box">static void Main()</div>
+                    <p>Main is the <strong>entry point</strong> of a C# application.</p>
+                    <p>The program starts executing here.</p>
+
+                    <hr>
+                    <div class="code-box">Console.WriteLine()</div>
+                    <p>Prints text to the console.</p>
+
+                    <hr>
+
+                    <div class="notes-section">
+                        <h3 class="subtitle">Notes</h3>
+                        <p>Important facts about C#:</p>
+                        <p>C# is:</p>
+                        <ul>
+                            <li>statically typed</li>
+                            <li>compiled</li>
+                            <li>object-oriented</li>
+                            <li>memory managed</li>
+                        </ul>
+                        <p>Memory management is handled automatically using <strong>garbage collection</strong>.</p>
+                    </div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Common Mistakes</h3>
+                    <h4>Missing Semicolon</h4>
+                    <p>Wrong</p>
+                    <div class="code-box">int x = 5</div>
+                    <p>Correct</p>
+                    <div class="code-box">int x = 5;</div>
+
+                    <hr>
+
+                    <h4>Missing Main Method</h4>
+                    <p>Every console program must contain:</p>
+                    <div class="code-box">static void Main()</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Exercise</h3>
+                    <p>Create a program that prints:</p>
+                    <div class="code-box">Welcome to C#</div>
+
+                    <br><br>
+                    <!-- PAGE 2 CONTENT -->
+
+                    <h2 class="topic-title">C# vs Other Programming Languages</h2>
+
+                    <p>Programming languages have different purposes.</p>
+                    <p>C# shares similarities with languages such as:</p>
+
+                    <ul>
+                        <li>Java</li>
+                        <li>Python</li>
+                        <li>C++</li>
+                    </ul>
+
+                    <p>Understanding the differences helps you choose the right tool for a task.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">C# vs Java</h3>
+                    <p>Similarities:</p>
+                    <ul>
+                        <li>object oriented</li>
+                        <li>statically typed</li>
+                        <li>compiled languages</li>
+                    </ul>
+
+                    <p>Example Java code</p>
+                    <div class="code-box">System.out.println("Hello");</div>
+
+                    <p>Example C#</p>
+                    <div class="code-box">Console.WriteLine("Hello");</div>
+
+                    <hr>
+
+                    <p>Differences:</p>
+                    <table>
+                        <tr>
+                            <th>Feature</th>
+                            <th>C#</th>
+                            <th>Java</th>
+                        </tr>
+                        <tr>
+                            <td>Platform</td>
+                            <td>.NET</td>
+                            <td>JVM</td>
+                        </tr>
+                        <tr>
+                            <td>Syntax</td>
+                            <td>simpler properties</td>
+                            <td>getter/setter heavy</td>
+                        </tr>
+                        <tr>
+                            <td>Game dev</td>
+                            <td>Unity</td>
+                            <td>rarely</td>
+                        </tr>
+                    </table>
+
+                    <hr>
+
+                    <h3 class="subtitle">C# vs Python</h3>
+                    <p>Python example</p>
+                    <div class="code-box">print("Hello")</div>
+
+                    <p>C# example</p>
+                    <div class="code-box">Console.WriteLine("Hello");</div>
+
+                    <p>Key difference:</p>
+                    <p>Python:</p>
+                    <div class="code-box">interpreted
+                        dynamically typed</div>
+
+                    <p>C#:</p>
+                    <div class="code-box">compiled
+                        statically typed</div>
+
+                    <p>This makes C# faster for large applications.</p>
+                    <hr>
+
+                    <h3 class="subtitle">C# vs C++</h3>
+                    <p>C++ example</p>
+                    <div class="code-box">cout &lt;&lt; "Hello";</div>
+
+                    <p>C# example</p>
+                    <div class="code-box">Console.WriteLine("Hello");</div>
+
+                    <p>Key differences:</p>
+                    <p>C++:</p>
+                    <ul>
+                        <li>manual memory management</li>
+                        <li>pointers</li>
+                        <li>lower-level control</li>
+                    </ul>
+
+                    <p>C#:</p>
+                    <ul>
+                        <li>automatic memory management</li>
+                        <li>safer</li>
+                        <li>easier to maintain</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">Compiled vs Interpreted Languages</h3>
+                    <p>Compiled languages convert code to machine instructions before execution.</p>
+                    <p>Example:</p>
+                    <div class="code-box">C#
+                        C++
+                        Rust</div>
+
+                    <p>Interpreted languages run code line-by-line.</p>
+                    <p>Example:</p>
+                    <div class="code-box">Python
+                        JavaScript
+                        Ruby</div>
+
+                    <p>C# is compiled into <strong>Intermediate Language (IL)</strong> then executed by the
+                        <strong>CLR</strong>.
+                    </p>
+
+                    <hr>
+
+                    <div class="notes-section">
+                        <h3 class="subtitle">Notes</h3>
+                        <p>Choosing a language depends on:</p>
+                        <ul>
+                            <li>performance</li>
+                            <li>ecosystem</li>
+                            <li>developer productivity</li>
+                        </ul>
+                        <p>C# is strong in:</p>
+                        <div class="code-box">enterprise software
+                            game development
+                            backend systems</div>
+                    </div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Exercise</h3>
+                    <p>Identify whether the following is compiled or interpreted.</p>
+                    <div class="code-box">Python
+                        C#
+                        JavaScript</div>
+
+                    <br><br>
+                    <!-- PAGE 3 CONTENT -->
+
+                    <h2 class="topic-title">Installing C#</h2>
+
+                    <p>To write and run C# programs, you need development tools.</p>
+                    <p>Main components:</p>
+                    <div class="code-box">.NET SDK
+                        Code editor
+                        Terminal</div>
+                    <hr>
+
+                    <h3 class="subtitle">Option 1 &mdash; Install Visual Studio</h3>
+                    <p>Visual Studio is the full development environment.</p>
+
+                    <p>Steps:</p>
+                    <ol>
+                        <li>Download Visual Studio</li>
+                        <li>Run installer</li>
+                        <li>Select</li>
+                    </ol>
+                    <div class="code-box">.NET desktop development
+                        ASP.NET development</div>
+
+                    <p>After installation you can create projects easily.</p>
+                    <hr>
+
+                    <h3 class="subtitle">Option 2 &mdash; Install .NET SDK</h3>
+                    <p>The .NET SDK allows building C# programs from the command line.</p>
+
+                    <p>Install from:</p>
+                    <div class="code-box">dotnet.microsoft.com</div>
+
+                    <p>After installation verify:</p>
+                    <div class="code-box">dotnet --version</div>
+                    <hr>
+
+                    <h3 class="subtitle">Option 3 &mdash; Visual Studio Code</h3>
+                    <p>Lightweight editor.</p>
+
+                    <p>Steps:</p>
+                    <ol>
+                        <li>Install VS Code</li>
+                        <li>Install C# extension</li>
+                        <li>Install .NET SDK</li>
+                    </ol>
+
+                    <p>Then open a project folder.</p>
+                    <hr>
+
+                    <h3 class="subtitle">Creating Your First Project</h3>
+                    <p>Open terminal.</p>
+                    <p>Run:</p>
+                    <div class="code-box">dotnet new console</div>
+                    <p>This creates a new console project.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Running the Program</h3>
+                    <p>Run the project:</p>
+                    <div class="code-box">dotnet run</div>
+                    <p>Output:</p>
+                    <div class="code-box">Hello World</div>
+                    <hr>
+
+                    <h3 class="subtitle">Example Project Structure</h3>
+                    <p>After creating a project you will see:</p>
+                    <div class="code-box">Program.cs
+                        project.csproj
+                        bin/
+                        obj/</div>
+
+                    <p>Explanation:</p>
+                    <table>
+                        <tr>
+                            <th>File</th>
+                            <th>Purpose</th>
+                        </tr>
+                        <tr>
+                            <td>Program.cs</td>
+                            <td>main program</td>
+                        </tr>
+                        <tr>
+                            <td>.csproj</td>
+                            <td>project settings</td>
+                        </tr>
+                        <tr>
+                            <td>bin</td>
+                            <td>compiled output</td>
+                        </tr>
+                        <tr>
+                            <td>obj</td>
+                            <td>temporary build files</td>
+                        </tr>
+                    </table>
+                    <hr>
+
+                    <div class="notes-section">
+                        <h3 class="subtitle">Notes</h3>
+                        <p>Important commands:</p>
+                        <p>Create project</p>
+                        <div class="code-box">dotnet new console</div>
+                        <p>Build project</p>
+                        <div class="code-box">dotnet build</div>
+                        <p>Run project</p>
+                        <div class="code-box">dotnet run</div>
+                    </div>
+                    <hr>
+
+                    <h3 class="subtitle">Common Mistakes</h3>
+                    <h4>SDK Not Installed</h4>
+                    <p>Error:</p>
+                    <div class="code-box">dotnet command not found</div>
+                    <p>Solution:</p>
+                    <p>Install the .NET SDK.</p>
+
+                    <hr>
+
+                    <h4>Running Outside Project Folder</h4>
+                    <p><code>dotnet run</code> must be executed inside the project directory.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Exercise</h3>
+                    <p>Create a console project and print:</p>
+                    <div class="code-box">My first C# program</div>
+
+                    <div class="topic-nav-buttons">
+                        <a href="index.html" class="nav-btn">&#8592; Previous</a>
+                        <a href="lessons/02-program-structure/first-csharp-program.html" class="nav-btn">Next
+                            &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/highlighter.js"></script>
+</body>
+
+</html>

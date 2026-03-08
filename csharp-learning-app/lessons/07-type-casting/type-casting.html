@@ -1,0 +1,374 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Type Casting - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a class="active" href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">C# Type Casting</h2>
+
+                    <p>In C#, it is often necessary to convert values from one data type to another.</p>
+                    <p>This process is called <strong>type casting</strong> or <strong>type conversion</strong>.</p>
+                    <p>For example, you may need to convert an integer to a decimal number, or convert text input into a
+                        number.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">What Is Type Casting?</h3>
+                    <p>Type casting is the process of converting a value from one data type to another.</p>
+                    <p>This allows values stored in one format to be used as another type.</p>
+                    <p>Example:</p>
+                    <div class="code-box">int number = 10;
+                        double price = number;</div>
+                    <p>Explanation:</p>
+                    <div class="code-box">int â†’ original type
+                        double â†’ new type
+                        number â†’ value being converted</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Why Type Conversion Is Necessary</h3>
+                    <p>Programs often combine values of different types.</p>
+                    <p>To perform calculations or store values correctly, the types must sometimes be converted.</p>
+                    <ul>
+                        <li>Combining integers with decimals</li>
+                        <li>Reading numbers from user input</li>
+                        <li>Processing numeric calculations</li>
+                        <li>Converting between numeric sizes</li>
+                    </ul>
+                    <p>Example scenario:</p>
+                    <div class="code-box">int quantity = 5;
+                        double price = 9.99;
+                        double total = quantity * price;</div>
+                    <p>The integer <strong>automatically converts to double</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Categories of Type Conversion</h3>
+                    <p>C# provides two main types of type conversion:</p>
+                    <ul>
+                        <li>Implicit Conversion (Automatic)</li>
+                        <li>Explicit Conversion (Manual Casting)</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">Implicit Conversion</h3>
+                    <p>Implicit conversion happens automatically when converting a smaller type into a larger compatible
+                        type.</p>
+                    <p>Because the destination type can store all values of the original type, no data is lost.</p>
+                    <p>Common implicit conversions:</p>
+                    <div class="code-box">int â†’ long
+                        int â†’ double
+                        float â†’ double
+                        char â†’ int</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Implicit Conversion</h3>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        int number = 25;
+                        double result = number;
+
+                        Console.WriteLine(result);
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">25</div>
+                    <p>Explanation:</p>
+                    <div class="code-box">int automatically converts to double</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Explicit Conversion</h3>
+                    <p>Explicit conversion is required when converting a larger data type into a smaller type.</p>
+                    <p>This process is called casting and must be written manually by the programmer.</p>
+                    <p>Syntax:</p>
+                    <div class="code-box">(targetType)value</div>
+                    <p>Example:</p>
+                    <div class="code-box">int number = (int)9.8;</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Explicit Casting</h3>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        double price = 9.75;
+
+                        int rounded = (int)price;
+
+                        Console.WriteLine(rounded);
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">9</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Why Explicit Casting Is Required</h3>
+                    <p>Explicit casting prevents accidental data loss.</p>
+                    <p>When converting from a larger data type to a smaller one, some information might be lost.</p>
+                    <p>Example:</p>
+                    <div class="code-box">double 9.75 â†’ int 9</div>
+                    <p>The decimal part <strong>.75 disappears</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Loss of Data During Casting</h3>
+                    <p>Casting from larger types to smaller types can remove information.</p>
+                    <p>Example:</p>
+                    <div class="code-box">double value = 8.99;
+                        int number = (int)value;</div>
+                    <p>Result:</p>
+                    <div class="code-box">8</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">The Convert Class</h3>
+                    <p>C# provides the <code>Convert</code> class to safely convert between many data types.</p>
+                    <p>Common methods:</p>
+                    <div class="code-box">Convert.ToInt32()
+                        Convert.ToDouble()
+                        Convert.ToBoolean()
+                        Convert.ToString()</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Convert Method</h3>
+                    <div class="code-box">double number = 9.99;
+
+                        int result = Convert.ToInt32(number);
+
+                        Console.WriteLine(result);</div>
+                    <p>Output:</p>
+                    <div class="code-box">10</div>
+                    <p>Explanation:</p>
+                    <div class="code-box">Convert rounds the value</div>
+                    <p>Unlike casting which <strong>truncates decimals</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Converting User Input</h3>
+                    <p><code>Console.ReadLine()</code> returns text, so numeric input must be converted.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Converting Input</h3>
+                    <div class="code-box">string input = Console.ReadLine();
+
+                        int age = Convert.ToInt32(input);
+
+                        Console.WriteLine(age);</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Parse Methods</h3>
+                    <p>Many data types provide <code>Parse()</code> methods for converting strings.</p>
+                    <p>Examples:</p>
+                    <div class="code-box">int.Parse()
+                        double.Parse()
+                        bool.Parse()</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: int.Parse</h3>
+                    <div class="code-box">string numberText = "42";
+
+                        int number = int.Parse(numberText);
+
+                        Console.WriteLine(number);</div>
+                    <p>Output:</p>
+                    <div class="code-box">42</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">TryParse Method</h3>
+                    <p><code>TryParse</code> attempts a conversion without crashing the program.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: TryParse</h3>
+                    <div class="code-box">string text = "50";
+
+                        int number;
+
+                        bool success = int.TryParse(text, out number);
+
+                        Console.WriteLine(success);
+                        Console.WriteLine(number);</div>
+                    <p>Output:</p>
+                    <div class="code-box">True
+                        50</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Boxing and Unboxing</h3>
+                    <p>Boxing converts a value type into an object type.</p>
+                    <p>Unboxing converts an object back to a value type.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Boxing</h3>
+                    <div class="code-box">int number = 25;
+
+                        object obj = number;</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Unboxing</h3>
+                    <div class="code-box">object obj = 50;
+
+                        int number = (int)obj;</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Type Checking Before Conversion</h3>
+                    <p>C# allows checking types before casting.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: is Operator</h3>
+                    <div class="code-box">object value = 10;
+
+                        if(value is int)
+                        {
+                        Console.WriteLine("Value is integer");
+                        }</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: as Operator</h3>
+                    <div class="code-box">object text = "Hello";
+
+                        string result = text as string;
+
+                        Console.WriteLine(result);</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Common Mistakes</h3>
+                    <ul>
+                        <li>Casting incompatible types</li>
+                        <li>Forgetting to convert user input</li>
+                        <li>Assuming casting rounds numbers</li>
+                        <li>Not checking TryParse result</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">Best Practices</h3>
+                    <ul>
+                        <li>Use implicit conversion whenever possible</li>
+                        <li>Use <code>Convert</code> for safer conversions</li>
+                        <li>Use <code>TryParse</code> for user input</li>
+                        <li>Avoid unnecessary casting</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">Real World Analogy</h3>
+                    <p>Type casting is similar to converting units of measurement.</p>
+                    <p>Example:</p>
+                    <div class="code-box">meters â†’ centimeters
+                        dollars â†’ cents</div>
+                    <p>The value stays the same but the <strong>representation changes</strong>.</p>
+
+                    <hr>
+
+                    <div class="notes-section">
+                        <h3 class="subtitle">Summary</h3>
+                        <ul>
+                            <li>Type casting converts one data type into another.</li>
+                            <li>Implicit conversion happens automatically.</li>
+                            <li>Explicit casting must be written manually.</li>
+                            <li><code>Convert</code> and <code>Parse</code> help convert values safely.</li>
+                            <li><code>TryParse</code> prevents program crashes.</li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-nav-buttons">
+                        <a href="../06-data-types/data-types.html" class="nav-btn">&#8592; Previous</a>
+                        <a href="../08-operators/operators.html" class="nav-btn">Next &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+
+</html>

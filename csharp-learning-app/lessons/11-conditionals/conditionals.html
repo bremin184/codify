@@ -1,0 +1,456 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Conditional Statements - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a class="active" href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">C# Conditional Statements</h2>
+
+                    <p>Conditional statements allow a program to make decisions based on conditions.</p>
+                    <p>Instead of executing every line of code sequentially, the program can choose which instructions
+                        to run depending on certain values.</p>
+                    <p>This enables programs to react differently depending on input or data.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">What Are Conditional Statements?</h3>
+                    <p>Conditional statements evaluate an expression and execute different code depending on whether the
+                        result is true or false.</p>
+                    <p>Example concept:</p>
+                    <div class="code-box">if(condition)
+                        {
+                        run this code
+                        }</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Why Conditional Logic Is Important</h3>
+                    <p>Conditional logic allows programs to behave intelligently.</p>
+                    <ul>
+                        <li>Checking passwords</li>
+                        <li>Validating input</li>
+                        <li>Making decisions in games</li>
+                        <li>Applying business rules</li>
+                    </ul>
+                    <p>Example:</p>
+                    <div class="code-box">if(passwordCorrect)
+                        allowLogin</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Boolean Expressions</h3>
+                    <p>Conditions are evaluated using boolean expressions.</p>
+                    <p>A boolean expression returns either <strong>true</strong> or <strong>false</strong>.</p>
+                    <p>Examples:</p>
+                    <div class="code-box">age >= 18
+                        score == 100
+                        isLoggedIn == true</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Boolean Expression</h3>
+                    <div class="code-box">int age = 20;
+
+                        Console.WriteLine(age >= 18);</div>
+                    <p>Output:</p>
+                    <div class="code-box">True</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">The if Statement</h3>
+                    <p>The <code>if</code> statement executes code only if a condition is true.</p>
+                    <p>Syntax:</p>
+                    <div class="code-box">if(condition)
+                        {
+                        code
+                        }</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Basic if</h3>
+                    <div class="code-box">int age = 20;
+
+                        if(age >= 18)
+                        {
+                        Console.WriteLine("Adult");
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">Adult</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">The if-else Statement</h3>
+                    <p>The <code>else</code> block executes when the <code>if</code> condition is false.</p>
+                    <p>Syntax:</p>
+                    <div class="code-box">if(condition)
+                        {
+                        code
+                        }
+                        else
+                        {
+                        other code
+                        }</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: if else</h3>
+                    <div class="code-box">int age = 16;
+
+                        if(age >= 18)
+                        {
+                        Console.WriteLine("Adult");
+                        }
+                        else
+                        {
+                        Console.WriteLine("Minor");
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">Minor</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">The else if Statement</h3>
+                    <p><code>else if</code> allows checking multiple conditions sequentially.</p>
+                    <p>Syntax:</p>
+                    <div class="code-box">if(condition)
+                        {
+                        }
+                        else if(condition)
+                        {
+                        }
+                        else
+                        {
+                        }</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Multiple Conditions</h3>
+                    <div class="code-box">int score = 85;
+
+                        if(score >= 90)
+                        {
+                        Console.WriteLine("A");
+                        }
+                        else if(score >= 80)
+                        {
+                        Console.WriteLine("B");
+                        }
+                        else
+                        {
+                        Console.WriteLine("C");
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">B</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Nested if Statements</h3>
+                    <p>An <code>if</code> statement can appear inside another <code>if</code> statement.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Nested if</h3>
+                    <div class="code-box">int age = 25;
+                        bool hasTicket = true;
+
+                        if(age >= 18)
+                        {
+                        if(hasTicket)
+                        {
+                        Console.WriteLine("Entry allowed");
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">Entry allowed</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Logical Operators in Conditions</h3>
+                    <p>Logical operators combine multiple conditions.</p>
+                    <table>
+                        <tr>
+                            <th>Operator</th>
+                            <th>Meaning</th>
+                        </tr>
+                        <tr>
+                            <td>&amp;&amp;</td>
+                            <td>AND</td>
+                        </tr>
+                        <tr>
+                            <td>||</td>
+                            <td>OR</td>
+                        </tr>
+                        <tr>
+                            <td>!</td>
+                            <td>NOT</td>
+                        </tr>
+                    </table>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Logical Conditions</h3>
+                    <div class="code-box">int age = 20;
+                        bool hasID = true;
+
+                        if(age >= 18 && hasID)
+                        {
+                        Console.WriteLine("Access granted");
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">Access granted</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Short-Circuit Evaluation</h3>
+                    <p>Logical operators may stop evaluating expressions early.</p>
+                    <p>Example:</p>
+                    <div class="code-box">false && something</div>
+                    <p>The second part is <strong>never evaluated</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Comparing Numbers</h3>
+                    <div class="code-box">int a = 5;
+                        int b = 10;
+
+                        if(a < b) { Console.WriteLine("a is smaller"); }</div>
+
+                            <hr>
+
+                            <h3 class="subtitle">Comparing Strings</h3>
+                            <p>Strings can also be compared.</p>
+                            <div class="code-box">string password = "admin";
+
+                                if(password == "admin")
+                                {
+                                Console.WriteLine("Login allowed");
+                                }</div>
+
+                            <hr>
+
+                            <h3 class="subtitle">The switch Statement</h3>
+                            <p>The <code>switch</code> statement selects one of many code blocks to execute.</p>
+                            <p>Syntax:</p>
+                            <div class="code-box">switch(expression)
+                                {
+                                case value:
+                                code
+                                break;
+
+                                default:
+                                code
+                                break;
+                                }</div>
+
+                            <hr>
+
+                            <h3 class="subtitle">Example: switch</h3>
+                            <div class="code-box">int day = 2;
+
+                                switch(day)
+                                {
+                                case 1:
+                                Console.WriteLine("Monday");
+                                break;
+
+                                case 2:
+                                Console.WriteLine("Tuesday");
+                                break;
+
+                                default:
+                                Console.WriteLine("Other");
+                                break;
+                                }</div>
+                            <p>Output:</p>
+                            <div class="code-box">Tuesday</div>
+
+                            <hr>
+
+                            <h3 class="subtitle">Switch with Multiple Cases</h3>
+                            <div class="code-box">int number = 2;
+
+                                switch(number)
+                                {
+                                case 1:
+                                case 2:
+                                case 3:
+                                Console.WriteLine("Small number");
+                                break;
+                                }</div>
+
+                            <hr>
+
+                            <h3 class="subtitle">Switch Expressions (Modern C#)</h3>
+                            <p>Modern C# introduced switch expressions.</p>
+                            <div class="code-box">int number = 2;
+
+                                string result = number switch
+                                {
+                                1 => "One",
+                                2 => "Two",
+                                _ => "Other"
+                                };
+
+                                Console.WriteLine(result);</div>
+
+                            <hr>
+
+                            <h3 class="subtitle">Ternary Operator</h3>
+                            <p>A shorter form of if-else.</p>
+                            <p>Syntax:</p>
+                            <div class="code-box">condition ? value1 : value2</div>
+
+                            <hr>
+
+                            <h3 class="subtitle">Example: Ternary</h3>
+                            <div class="code-box">int age = 20;
+
+                                string result = age >= 18 ? "Adult" : "Minor";
+
+                                Console.WriteLine(result);</div>
+                            <p>Output:</p>
+                            <div class="code-box">Adult</div>
+
+                            <hr>
+
+                            <h3 class="subtitle">Common Patterns: Login Check</h3>
+                            <div class="code-box">if(username == "admin" && password == "1234")
+                                {
+                                Console.WriteLine("Access granted");
+                                }</div>
+
+                            <hr>
+
+                            <h3 class="subtitle">Common Patterns: Grade System</h3>
+                            <div class="code-box">if(score >= 90) grade = "A";
+                                else if(score >= 80) grade = "B";
+                                else if(score >= 70) grade = "C";
+                                else grade = "F";</div>
+
+                            <hr>
+
+                            <h3 class="subtitle">Common Patterns: Age Category</h3>
+                            <div class="code-box">if(age < 13) Console.WriteLine("Child"); else if(age < 20)
+                                    Console.WriteLine("Teen"); else Console.WriteLine("Adult");</div>
+
+                                    <hr>
+
+                                    <h3 class="subtitle">Common Mistakes</h3>
+                                    <ul>
+                                        <li>Using <code>=</code> instead of <code>==</code></li>
+                                        <li>Forgetting braces</li>
+                                        <li>Writing impossible conditions</li>
+                                        <li>Ignoring logical operator precedence</li>
+                                    </ul>
+
+                                    <hr>
+
+                                    <h3 class="subtitle">Best Practices</h3>
+                                    <ul>
+                                        <li>Keep conditions simple</li>
+                                        <li>Use meaningful variable names</li>
+                                        <li>Prefer <code>switch</code> when checking many values</li>
+                                        <li>Avoid deeply nested conditions</li>
+                                    </ul>
+
+                                    <hr>
+
+                                    <h3 class="subtitle">Real World Analogy</h3>
+                                    <p>Conditional statements are like traffic lights.</p>
+                                    <ul>
+                                        <li>If the light is green â†’ go</li>
+                                        <li>If the light is red â†’ stop</li>
+                                        <li>If the light is yellow â†’ slow down</li>
+                                    </ul>
+
+                                    <hr>
+
+                                    <div class="notes-section">
+                                        <h3 class="subtitle">Summary</h3>
+                                        <ul>
+                                            <li>Conditionals allow programs to make decisions.</li>
+                                            <li><code>if</code> statements run code when conditions are true.</li>
+                                            <li><code>else</code> handles alternative paths.</li>
+                                            <li><code>switch</code> selects between many options.</li>
+                                            <li>Ternary operators provide shorthand conditions.</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="topic-nav-buttons">
+                                        <a href="../10-user-input/user-input.html" class="nav-btn">&#8592; Previous</a>
+                                        <a href="../12-loops/loops.html" class="nav-btn">Next &#8594;</a>
+                                    </div>
+                            </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+
+</html>

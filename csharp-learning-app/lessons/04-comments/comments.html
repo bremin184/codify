@@ -1,0 +1,266 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Comments - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a class="active" href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">C# Comments</h2>
+
+                    <p>Comments are pieces of text inside your code that are ignored by the C# compiler.</p>
+                    <p>They are used to explain code, leave notes for yourself, or help other developers understand your
+                        program.</p>
+                    <p>Comments do not affect how a program runs. They exist purely for humans reading the code.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Why Comments Matter</h3>
+                    <p>Programs can become complex very quickly. Comments help explain:</p>
+                    <ul>
+                        <li>What a section of code does</li>
+                        <li>Why a specific solution was chosen</li>
+                        <li>What a variable represents</li>
+                        <li>Temporary notes during development</li>
+                    </ul>
+                    <p>Without comments, code may become difficult to understand even for the person who originally
+                        wrote it.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Single-Line Comments</h3>
+                    <p>Single-line comments begin with two forward slashes:</p>
+                    <div class="code-box">// This is a comment</div>
+                    <p>Anything written after <code>//</code> on that line will be ignored by the compiler.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Comment Explaining Code</h3>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        // This line prints text to the console
+                        Console.WriteLine("Hello World");
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">Hello World</div>
+                    <p>The comment explains what the line below it does.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Comment After Code</h3>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        Console.WriteLine("Hello World"); // Print greeting
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">Hello World</div>
+                    <p>Comments can also appear at the end of a line of code.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Multi-Line Comments</h3>
+                    <p>Multi-line comments allow you to write longer explanations that span multiple lines.</p>
+                    <p>They begin with <code>/*</code> and end with <code>*/</code>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Multi-Line Comment</h3>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        /*
+                        This program prints a greeting
+                        to the console window.
+                        */
+
+                        Console.WriteLine("Hello World");
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">Hello World</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Describing a Program</h3>
+                    <div class="code-box">/*
+                        Program Name: Greeting Program
+
+                        Description:
+                        This program demonstrates how
+                        Console.WriteLine prints output
+                        to the console window.
+                        */
+
+                        using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        Console.WriteLine("Welcome to C#");
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">Welcome to C#</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Commenting Out Code</h3>
+                    <p>Developers often temporarily disable code by commenting it out.</p>
+                    <p>This allows testing different parts of a program without deleting code permanently.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Commenting Out a Line</h3>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        Console.WriteLine("First line");
+
+                        // Console.WriteLine("This line is disabled");
+
+                        Console.WriteLine("Third line");
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">First line
+                        Third line</div>
+                    <p>The commented line does not run.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Documentation Comments</h3>
+                    <p>C# also supports special comments used to generate documentation.</p>
+                    <p>These begin with three forward slashes:</p>
+                    <div class="code-box">/// This method prints a greeting</div>
+                    <p>Documentation comments are used with tools that automatically generate API documentation.</p>
+                    <p>You will encounter them when working with larger applications and libraries.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Best Practices for Comments</h3>
+                    <ul>
+                        <li>Write comments that explain <strong>why</strong> the code exists, not just what it does.
+                        </li>
+                        <li>Avoid obvious comments.</li>
+                        <li>Keep comments short and clear.</li>
+                        <li>Update comments when code changes.</li>
+                        <li>Use comments to explain complex logic.</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">Common Mistakes</h3>
+                    <ul>
+                        <li>Writing comments that repeat the code.</li>
+                        <li>Leaving outdated comments in code.</li>
+                        <li>Using too many comments instead of writing clear code.</li>
+                        <li>Using comments to hide poorly written code.</li>
+                    </ul>
+
+                    <hr>
+
+                    <div class="notes-section">
+                        <h3 class="subtitle">Summary</h3>
+                        <ul>
+                            <li>Comments are ignored by the compiler.</li>
+                            <li>They help humans understand code.</li>
+                            <li><code>//</code> creates a single-line comment.</li>
+                            <li><code>/* */</code> creates a multi-line comment.</li>
+                            <li>Comments can disable code during testing.</li>
+                            <li>Documentation comments help generate API docs.</li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-nav-buttons">
+                        <a href="../03-syntax-basics/syntax-basics.html" class="nav-btn">&#8592; Previous</a>
+                        <a href="../05-variables/variables.html" class="nav-btn">Next &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+
+</html>

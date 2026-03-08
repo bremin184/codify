@@ -1,0 +1,315 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Variables - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a class="active" href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">C# Variables</h2>
+
+                    <p>Variables are used to store data in a program.</p>
+                    <p>A variable acts as a container that holds a value. That value can later be used, modified, or
+                        displayed.</p>
+                    <p>Programs rely heavily on variables because they allow information to be stored and manipulated
+                        while the program runs.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">What Is a Variable?</h3>
+                    <p>A variable is a named storage location in memory.</p>
+                    <p>When a program creates a variable, the computer reserves a small space in memory where a value
+                        can be stored.</p>
+                    <p>The name of the variable is used to access the stored value later.</p>
+                    <p>Example explanation:</p>
+                    <div class="code-box">variable name â†’ memory location â†’ stored value</div>
+                    <p>Example:</p>
+                    <div class="code-box">age = 25</div>
+                    <p>The variable <strong>age</strong> stores the number <strong>25</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Declaring Variables</h3>
+                    <p>In C#, a variable must be declared before it can be used.</p>
+                    <p>Declaring a variable means specifying:</p>
+                    <ul>
+                        <li>The variable's data type</li>
+                        <li>The variable's name</li>
+                    </ul>
+                    <p>Basic syntax:</p>
+                    <div class="code-box">type variableName;</div>
+                    <p>Example:</p>
+                    <div class="code-box">int age;</div>
+                    <p>This declares a variable named <strong>age</strong> that can store integers.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Declaring a Variable</h3>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        int age;
+
+                        age = 25;
+
+                        Console.WriteLine(age);
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">25</div>
+                    <p>Explanation:</p>
+                    <div class="code-box">int age; â†’ declare variable
+                        age = 25; â†’ assign value
+                        Console.WriteLine(age); â†’ display value</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Assigning Values</h3>
+                    <p>Assigning a value means placing data inside the variable.</p>
+                    <p>This is done using the assignment operator:</p>
+                    <div class="code-box">=</div>
+                    <p>Example:</p>
+                    <div class="code-box">age = 25</div>
+                    <p>The value <strong>25</strong> is stored inside the variable <strong>age</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Declare and Assign</h3>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        int age = 25;
+
+                        Console.WriteLine(age);
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">25</div>
+                    <p>Explanation:</p>
+                    <div class="code-box">int age = 25;</div>
+                    <p>This does <strong>two things</strong>:</p>
+                    <ol>
+                        <li>Declares the variable</li>
+                        <li>Assigns the value</li>
+                    </ol>
+
+                    <hr>
+
+                    <h3 class="subtitle">Declaring Multiple Variables</h3>
+                    <p>Multiple variables of the same type can be declared on one line.</p>
+                    <p>Syntax:</p>
+                    <div class="code-box">type variable1, variable2, variable3;</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Multiple Variables</h3>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        int x = 5, y = 10, z = 15;
+
+                        Console.WriteLine(x);
+                        Console.WriteLine(y);
+                        Console.WriteLine(z);
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">5
+                        10
+                        15</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Combining Variables</h3>
+                    <p>Variables can be combined when printing output.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Displaying a Variable With Text</h3>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        string name = "Alex";
+
+                        Console.WriteLine("Hello " + name);
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">Hello Alex</div>
+                    <p>This is called <strong>string concatenation</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Real Life Analogy</h3>
+                    <p>Imagine a labeled box.</p>
+                    <p>The label is the variable name, and the content inside the box is the stored value.</p>
+                    <p>Example:</p>
+                    <div class="code-box">Box Label â†’ age
+                        Box Content â†’ 25</div>
+                    <p>If you change the value:</p>
+                    <div class="code-box">age = 30</div>
+                    <p>The <strong>box stays the same</strong>, but the <strong>content changes</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Variable Naming Rules</h3>
+                    <ul>
+                        <li>Variable names must begin with a letter or underscore.</li>
+                        <li>Variable names cannot contain spaces.</li>
+                        <li>Variable names cannot start with numbers.</li>
+                        <li>Variable names are case-sensitive.</li>
+                    </ul>
+                    <p>Valid:</p>
+                    <div class="code-box">age
+                        userName
+                        _total
+                        score1</div>
+                    <p>Invalid:</p>
+                    <div class="code-box">1age
+                        user name
+                        class</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Best Practices</h3>
+                    <ul>
+                        <li>Use descriptive names.</li>
+                        <li>Avoid single-letter names.</li>
+                        <li>Follow camelCase naming style.</li>
+                    </ul>
+                    <p>Good:</p>
+                    <div class="code-box">userAge
+                        totalPrice
+                        studentScore</div>
+                    <p>Bad:</p>
+                    <div class="code-box">a
+                        x
+                        data1</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">How Variables Work in Memory</h3>
+                    <p>When a variable is created, the program requests memory from the computer.</p>
+                    <p>That memory location stores the variable's value while the program runs.</p>
+                    <p>Example concept:</p>
+                    <div class="code-box">Variable: age
+
+                        Memory location: 0x0012
+
+                        Stored value: 25</div>
+                    <p>You don't see memory addresses directly in normal code, but they exist internally.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Common Mistakes</h3>
+                    <ul>
+                        <li>Using a variable before declaring it.</li>
+                        <li>Using unclear variable names.</li>
+                        <li>Forgetting the semicolon.</li>
+                        <li>Trying to store the wrong type of data.</li>
+                    </ul>
+                    <p>Example mistake:</p>
+                    <div class="code-box">age = 25</div>
+                    <p>Error because <strong>age was never declared</strong>.</p>
+
+                    <hr>
+
+                    <div class="notes-section">
+                        <h3 class="subtitle">Summary</h3>
+                        <ul>
+                            <li>Variables store data.</li>
+                            <li>Every variable has a type and name.</li>
+                            <li>Values are assigned using the <code>=</code> operator.</li>
+                            <li>Variables can be declared and assigned at the same time.</li>
+                            <li>Good variable names improve code readability.</li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-nav-buttons">
+                        <a href="../04-comments/comments.html" class="nav-btn">&#8592; Previous</a>
+                        <a href="../06-data-types/data-types.html" class="nav-btn">Next &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+
+</html>

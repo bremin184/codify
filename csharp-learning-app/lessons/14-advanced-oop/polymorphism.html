@@ -1,0 +1,299 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polymorphism - C# Advanced OOP</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a class="active" href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">14.2 Polymorphism</h2>
+                    <p>Polymorphism means <strong>"many forms"</strong>. It allows methods to behave differently depending on which object is calling them. This is one of the most powerful features in OOP â€” write one line of code that works differently for different object types.</p>
+                    <hr>
+
+                    <!-- Lesson 1 -->
+                    <h3 class="subtitle">Lesson 1 â€” What is Polymorphism?</h3>
+                    <p>The classic example: all animals can <em>speak</em>, but each animal speaks differently. A <code>Dog</code> barks. A <code>Cat</code> meows. Yet we can call the same method <code>Speak()</code> on all of them.</p>
+
+                    <p>To enable polymorphism in C#, the base class method must be marked <code>virtual</code>, and the derived class override must be marked <code>override</code>.</p>
+
+                    <h3 class="subtitle">Example</h3>
+                    <div class="code-box"><span class="keyword">class</span> <span class="class">Animal</span>
+{
+    <span class="keyword">public virtual void</span> <span class="method">Speak</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Animal sound"</span>);
+    }
+}
+
+<span class="keyword">class</span> <span class="class">Dog</span> : <span class="class">Animal</span>
+{
+    <span class="keyword">public override void</span> <span class="method">Speak</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Bark!"</span>);
+    }
+}
+
+<span class="keyword">class</span> <span class="class">Cat</span> : <span class="class">Animal</span>
+{
+    <span class="keyword">public override void</span> <span class="method">Speak</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Meow!"</span>);
+    }
+}</div>
+
+                    <h3 class="subtitle">Usage â€” Runtime Polymorphism</h3>
+                    <p>The real power: you can store different animal types in an <code>Animal</code> variable. At <strong>runtime</strong>, C# automatically calls the correct version of <code>Speak()</code>.</p>
+                    <div class="code-box"><span class="class">Animal</span> a1 = <span class="keyword">new</span> <span class="class">Dog</span>();
+<span class="class">Animal</span> a2 = <span class="keyword">new</span> <span class="class">Cat</span>();
+
+a1.<span class="method">Speak</span>();  <span class="comment">// Calls Dog's Speak()</span>
+a2.<span class="method">Speak</span>();  <span class="comment">// Calls Cat's Speak()</span></div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Bark!
+Meow!</div>
+                    </div>
+
+                    <div class="notes-section">
+                        <h4>Key Keywords</h4>
+                        <ul>
+                            <li><code>virtual</code> â€” marks a method in the base class as overridable</li>
+                            <li><code>override</code> â€” replaces the base class implementation in a derived class</li>
+                            <li>This is called <strong>runtime polymorphism</strong> because the decision of which method to call happens at runtime, not compile time</li>
+                        </ul>
+                    </div>
+                    <hr>
+
+                    <!-- Lesson 2 -->
+                    <h3 class="subtitle">Lesson 2 â€” Method Overriding</h3>
+                    <p>Method overriding lets a derived class <strong>replace a base class method</strong> with its own version. The override must have the exact same method signature (name, parameters, return type).</p>
+
+                    <h3 class="subtitle">Example â€” Shape Drawing</h3>
+                    <div class="code-box"><span class="keyword">class</span> <span class="class">Shape</span>
+{
+    <span class="keyword">public virtual void</span> <span class="method">Draw</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Drawing shape"</span>);
+    }
+
+    <span class="keyword">public virtual double</span> <span class="method">Area</span>()
+    {
+        <span class="keyword">return</span> <span class="number">0</span>;
+    }
+}
+
+<span class="keyword">class</span> <span class="class">Circle</span> : <span class="class">Shape</span>
+{
+    <span class="keyword">public double</span> Radius;
+
+    <span class="keyword">public override void</span> <span class="method">Draw</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Drawing circle â—‹"</span>);
+    }
+
+    <span class="keyword">public override double</span> <span class="method">Area</span>()
+    {
+        <span class="keyword">return</span> Math.PI * Radius * Radius;
+    }
+}
+
+<span class="keyword">class</span> <span class="class">Rectangle</span> : <span class="class">Shape</span>
+{
+    <span class="keyword">public double</span> Width, Height;
+
+    <span class="keyword">public override void</span> <span class="method">Draw</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Drawing rectangle â–¡"</span>);
+    }
+
+    <span class="keyword">public override double</span> <span class="method">Area</span>()
+    {
+        <span class="keyword">return</span> Width * Height;
+    }
+}</div>
+
+                    <h3 class="subtitle">Usage</h3>
+                    <div class="code-box"><span class="class">Shape</span>[] shapes = {
+    <span class="keyword">new</span> <span class="class">Circle</span> { Radius = <span class="number">5</span> },
+    <span class="keyword">new</span> <span class="class">Rectangle</span> { Width = <span class="number">4</span>, Height = <span class="number">6</span> }
+};
+
+<span class="keyword">foreach</span> (<span class="class">Shape</span> s <span class="keyword">in</span> shapes)
+{
+    s.<span class="method">Draw</span>();
+    Console.<span class="method">WriteLine</span>(<span class="string">"Area: "</span> + s.<span class="method">Area</span>());
+}</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Drawing circle â—‹
+Area: 78.53981633974483
+Drawing rectangle â–¡
+Area: 24</div>
+                    </div>
+
+                    <div class="notes-section">
+                        <h4>Common Mistake</h4>
+                        <ul>
+                            <li>Forgetting the <code>virtual</code> keyword on the base class method â€” without it, the override won't work as expected</li>
+                            <li>Forgetting the <code>override</code> keyword â€” without it, the derived class method hides (not overrides) the base method, which behaves differently</li>
+                        </ul>
+                    </div>
+                    <hr>
+
+                    <!-- Lesson 3 -->
+                    <h3 class="subtitle">Lesson 3 â€” Method Overloading vs. Overriding</h3>
+                    <p>These two terms sound similar but are completely different concepts. This is one of the most common sources of confusion for beginners.</p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Overloading</th>
+                                <th>Overriding</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Where</td>
+                                <td>Same class</td>
+                                <td>Derived class</td>
+                            </tr>
+                            <tr>
+                                <td>Requires inheritance</td>
+                                <td>No</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td>Parameters</td>
+                                <td>Must be different</td>
+                                <td>Must be same</td>
+                            </tr>
+                            <tr>
+                                <td>Keyword</td>
+                                <td>None</td>
+                                <td><code>virtual</code> / <code>override</code></td>
+                            </tr>
+                            <tr>
+                                <td>Resolved at</td>
+                                <td>Compile time</td>
+                                <td>Runtime</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3 class="subtitle">Overloading Example</h3>
+                    <div class="code-box"><span class="keyword">class</span> <span class="class">Calculator</span>
+{
+    <span class="comment">// Overload 1 â€” takes two ints</span>
+    <span class="keyword">public int</span> <span class="method">Add</span>(<span class="keyword">int</span> a, <span class="keyword">int</span> b)
+    {
+        <span class="keyword">return</span> a + b;
+    }
+
+    <span class="comment">// Overload 2 â€” takes two doubles</span>
+    <span class="keyword">public double</span> <span class="method">Add</span>(<span class="keyword">double</span> a, <span class="keyword">double</span> b)
+    {
+        <span class="keyword">return</span> a + b;
+    }
+
+    <span class="comment">// Overload 3 â€” takes three ints</span>
+    <span class="keyword">public int</span> <span class="method">Add</span>(<span class="keyword">int</span> a, <span class="keyword">int</span> b, <span class="keyword">int</span> c)
+    {
+        <span class="keyword">return</span> a + b + c;
+    }
+}</div>
+
+                    <h3 class="subtitle">Usage</h3>
+                    <div class="code-box"><span class="class">Calculator</span> calc = <span class="keyword">new</span> <span class="class">Calculator</span>();
+Console.<span class="method">WriteLine</span>(calc.<span class="method">Add</span>(<span class="number">2</span>, <span class="number">3</span>));         <span class="comment">// 5</span>
+Console.<span class="method">WriteLine</span>(calc.<span class="method">Add</span>(<span class="number">2.5</span>, <span class="number">3.5</span>));     <span class="comment">// 6.0</span>
+Console.<span class="method">WriteLine</span>(calc.<span class="method">Add</span>(<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>));      <span class="comment">// 6</span></div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">5
+6
+6</div>
+                    </div>
+                    <hr>
+
+                    <!-- Exercises -->
+                    <h3 class="subtitle">Exercises</h3>
+                    <p><strong>Beginner:</strong> Create a <code>Vehicle</code> base class with a <code>virtual Move()</code> method. Create <code>Car</code>, <code>Bike</code>, and <code>Boat</code> derived classes, each overriding <code>Move()</code> with their own output.</p>
+                    <p><strong>Intermediate:</strong> Build a <code>Shape</code> hierarchy with <code>Triangle</code>, <code>Circle</code>, and <code>Square</code>. Override <code>Draw()</code> and <code>Area()</code> for each. Use an array of <code>Shape</code> objects to call methods polymorphically.</p>
+                    <p><strong>Advanced:</strong> Create a <code>Printer</code> class with overloaded <code>Print()</code> methods: one for <code>string</code>, one for <code>int</code>, one for <code>double[]</code>. Demonstrate calling all three versions.</p>
+
+                    <div class="topic-nav-buttons">
+                        <a href="inheritance.html" class="nav-btn">&#8592; Previous: Inheritance</a>
+                        <a href="abstract-classes.html" class="nav-btn">Next: Abstract Classes &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+</html>

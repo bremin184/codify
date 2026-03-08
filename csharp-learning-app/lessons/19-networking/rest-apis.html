@@ -1,0 +1,351 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# REST APIs - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                            <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a class="active" href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">21.2 REST APIs</h2>
+                    
+                    <p>A <strong>REST API (Representational State Transfer)</strong> is a way for software to communicate over HTTP using stateless requests.</p>
+                    <p>In C#, you can both <strong>consume external APIs</strong> and <strong>build your own APIs</strong> using ASP.NET Core Web API.</p>
+
+                    <h3 class="subtitle">21.2.1 What is a REST API</h3>
+                    <p>Key architectural principles:</p>
+                    <ul>
+                        <li><strong>Resources:</strong> Anything you can access (e.g., users, products, messages).</li>
+                        <li><strong>Endpoints:</strong> URLs where resources are available.</li>
+                        <li><strong>HTTP Methods:</strong> Define the action to perform on resources.</li>
+                        <li><strong>Stateless:</strong> Each request contains all required information; the server stores no session data.</li>
+                        <li><strong>JSON:</strong> Most REST APIs use lightweight JSON for data transfer.</li>
+                    </ul>
+
+                    <p>Common HTTP methods used in REST:</p>
+                    <table class="data-table">
+                        <tr>
+                            <th>Method</th>
+                            <th>Action</th>
+                        </tr>
+                        <tr>
+                            <td><code>GET</code></td>
+                            <td>Retrieve</td>
+                        </tr>
+                        <tr>
+                            <td><code>POST</code></td>
+                            <td>Create</td>
+                        </tr>
+                        <tr>
+                            <td><code>PUT</code></td>
+                            <td>Update</td>
+                        </tr>
+                        <tr>
+                            <td><code>DELETE</code></td>
+                            <td>Remove</td>
+                        </tr>
+                    </table>
+
+                    <p><strong>Example Endpoint:</strong></p>
+                    <div class="code-box">GET https://api.example.com/users/1</div>
+                    <p><strong>Standard JSON Response:</strong></p>
+                    <div class="code-box">{
+  "id": 1,
+  "name": "Alice"
+}</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.2.2 Creating a REST API in C# (ASP.NET Core)</h3>
+                    
+                    <h4>Step 1 â€” Create a Web API Project</h4>
+                    <p>Run these commands in your terminal:</p>
+                    <div class="code-box">dotnet new webapi -n StudentApi
+cd StudentApi
+dotnet run</div>
+                    <p>Your API will physically run on <code>http://localhost:5000</code> by default in your local environment.</p>
+
+                    <h4>Step 2 â€” Define a Model</h4>
+                    <p>Models govern the structure of your data in memory.</p>
+                    <div class="code-box">public class Student
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public int Age { get; set; }
+}</div>
+
+                    <h4>Step 3 â€” Create a Controller</h4>
+                    <p>Controllers map HTTP routes to underlying C# methods seamlessly.</p>
+                    <div class="code-box">using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
+
+[ApiController]
+[Route("api/[controller]")]
+public class StudentsController : ControllerBase
+{
+    private static List&lt;Student&gt; students = new List&lt;Student&gt;
+    {
+        new Student { Id=1, Name="Alice", Age=20 },
+        new Student { Id=2, Name="Bob", Age=22 }
+    };
+
+    [HttpGet]
+    public IActionResult GetStudents()
+    {
+        return Ok(students);
+    }
+
+    [HttpGet("{id}")]
+    public IActionResult GetStudent(int id)
+    {
+        var student = students.Find(s => s.Id == id);
+        if(student == null) return NotFound();
+        return Ok(student);
+    }
+
+    [HttpPost]
+    public IActionResult AddStudent(Student student)
+    {
+        students.Add(student);
+        return CreatedAtAction(nameof(GetStudent), new { id = student.Id }, student);
+    }
+
+    [HttpPut("{id}")]
+    public IActionResult UpdateStudent(int id, Student updatedStudent)
+    {
+        var student = students.Find(s => s.Id == id);
+        if(student == null) return NotFound();
+
+        student.Name = updatedStudent.Name;
+        student.Age = updatedStudent.Age;
+
+        return NoContent();
+    }
+
+    [HttpDelete("{id}")]
+    public IActionResult DeleteStudent(int id)
+    {
+        var student = students.Find(s => s.Id == id);
+        if(student == null) return NotFound();
+
+        students.Remove(student);
+        return NoContent();
+    }
+}</div>
+                    <p><strong>Concepts Covered:</strong></p>
+                    <ul>
+                        <li><code>[HttpGet]</code>, <code>[HttpPost]</code>, <code>[HttpPut]</code>, <code>[HttpDelete]</code> &rarr; map endpoints accurately to corresponding backend methods.</li>
+                        <li><code>ControllerBase</code> &rarr; lightweight controller framework lacking unnecessary graphical views.</li>
+                        <li><code>Ok()</code>, <code>NotFound()</code>, <code>CreatedAtAction()</code> &rarr; Standard HTTP response constructors.</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.2.3 Consuming a REST API in C#</h3>
+                    <p>You can natively consume your newly built local API or external public APIs safely using <code>HttpClient</code>.</p>
+                    
+                    <h4>GET Request Example:</h4>
+                    <div class="code-box">using System.Net.Http;
+using System.Text.Json;
+
+HttpClient client = new HttpClient();
+string url = "http://localhost:5000/api/students";
+
+string response = await client.GetStringAsync(url);
+List&lt;Student&gt; students = JsonSerializer.Deserialize&lt;List&lt;Student&gt;&gt;(response, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
+foreach(var student in students)
+{
+    Console.WriteLine($"{student.Id}: {student.Name} ({student.Age})");
+}</div>
+
+                    <h4>POST Request Example:</h4>
+                    <div class="code-box">Student newStudent = new Student { Id=3, Name="Charlie", Age=21 };
+string json = JsonSerializer.Serialize(newStudent);
+
+var content = new StringContent(json, System.Text.Encoding.UTF8, "application/json");
+HttpResponseMessage res = await client.PostAsync(url, content);
+
+Console.WriteLine(res.StatusCode); // Should gracefully print exactly 201 Created</div>
+
+                    <p><strong>Exercise:</strong> Run your server and physically consume your own local API constructing GET and POST web requests via console app logic.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.2.4 Query Parameters and Filtering</h3>
+                    <p>APIs regularly allow complex data filtering utilizing query parameters securely.</p>
+
+                    <p><strong>ASP.NET Controller Endpoint:</strong></p>
+                    <div class="code-box">[HttpGet("search")]
+public IActionResult SearchStudents([FromQuery] string name)
+{
+    var results = students.FindAll(s => s.Name.Contains(name));
+    return Ok(results);
+}</div>
+
+                    <p><strong>Client API Call:</strong></p>
+                    <div class="code-box">string response = await client.GetStringAsync("http://localhost:5000/api/students/search?name=Alice");</div>
+
+                    <p><strong>Exercise:</strong> Add a flexible search endpoint logic to filter registered students implicitly by Age threshold.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.2.5 Error Handling &amp; Status Codes</h3>
+                    <p>It's mandated that APIs return correct HTTP headers validating operations logically.</p>
+
+                    <table class="data-table">
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Response Pattern</th>
+                        </tr>
+                        <tr>
+                            <td>Success GET</td>
+                            <td><code>200 OK</code></td>
+                        </tr>
+                        <tr>
+                            <td>Resource created</td>
+                            <td><code>201 Created</code></td>
+                        </tr>
+                        <tr>
+                            <td>Not found</td>
+                            <td><code>404 Not Found</code></td>
+                        </tr>
+                        <tr>
+                            <td>Bad request</td>
+                            <td><code>400 Bad Request</code></td>
+                        </tr>
+                        <tr>
+                            <td>Server error</td>
+                            <td><code>500 Internal Server Error</code></td>
+                        </tr>
+                    </table>
+
+                    <p><strong>Example &mdash; Safely Returning 404:</strong></p>
+                    <div class="code-box">[HttpGet("{id}")]
+public IActionResult GetStudent(int id)
+{
+    var student = students.Find(s => s.Id == id);
+    if(student == null) return NotFound("Student not found");
+    return Ok(student);
+}</div>
+
+                    <p><strong>Exercise:</strong> Update your API to purposefully reject invalid POST requests cleanly with <code>400 Bad Request</code> parameters.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.2.6 Mini Project: Student API + C# Client</h3>
+
+                    <p><strong>Server Side Requirements:</strong></p>
+                    <ul>
+                        <li>Build an expansive REST API specifically targeting students utilizing deep CRUD metrics</li>
+                        <li>Integrate it cleanly with an internal in-memory data list or the external SQLite framework</li>
+                    </ul>
+
+                    <p><strong>Client Side Requirements:</strong></p>
+                    <ul>
+                        <li>Spin up a standard C# console framework app</li>
+                        <li>Automate <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code> iterations continuously pushing queries</li>
+                        <li>Deserialize outbound JSON streams smoothly into mapped internal object instances</li>
+                        <li>Graphically update operations gracefully printed to secure terminal</li>
+                    </ul>
+
+                    <p><strong>Example Workflow Engine:</strong></p>
+                    <ol>
+                        <li>GET all available backend students</li>
+                        <li>Add a new remote student safely via POST</li>
+                        <li>Update a localized student payload via PUT</li>
+                        <li>Delete existing inactive students formally via DELETE</li>
+                        <li>Search remaining structured pools seamlessly referencing strict keyword query loops</li>
+                    </ol>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.2.7 Common Mistakes in REST Construction</h3>
+                    <ul>
+                        <li>Forgetting <code>async/await</code> tags inevitably blocks the main structural UI thread or terminal operation</li>
+                        <li>Misconfiguring <code>JsonSerializer</code> parameters repeatedly generates silent invisible parsing mismatches</li>
+                        <li>Returning <code>200 OK</code> arbitrarily for failure states confusing API customers deeply</li>
+                        <li>Accidentally broadcasting wildly sensitive database objects mapping directly out raw endpoint tunnels</li>
+                        <li>Ignoring standardized data validation checks causing DB injections securely breaching internal metrics</li>
+                    </ul>
+
+                    <h3 class="subtitle">21.2.8 Architectural Best Practices</h3>
+                    <ul>
+                        <li>Employ strict semantic routing for endpoints precisely like: <code>/api/students</code></li>
+                        <li>Adhere heavily to appropriate mapping of HTTP status classifications natively provided by the core framework</li>
+                        <li>Restrict data models natively exclusively targeting JSON structures exclusively matching front-end compatibility universally</li>
+                        <li>Keep controller classes extremely exceptionally mathematically thin: move massive backend calculation logics down deep primarily directly towards independent service layers heavily.</li>
+                    </ul>
+
+                    <div class="topic-nav-buttons">
+                        <a href="../19-networking/http-basics.html" class="nav-btn">&#8592; Previous</a>
+                        <a href="#" class="nav-btn" style="pointer-events: none; opacity: 0.5;">Next: Sockets &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+    
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+</html>

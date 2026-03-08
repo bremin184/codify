@@ -1,0 +1,577 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# File Handling - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a class="active" href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">19. File Handling</h2>
+                    <p>File handling allows programs to <strong>store, retrieve, and manipulate data on disk</strong>.</p>
+                    <p>Without file handling, data would disappear when the program closes. C# file handling is provided through the <strong>.NET <code>System.IO</code> namespace</strong>.</p>
+                    
+                    <div class="code-box">using System.IO;</div>
+
+                    <p>Common uses for File Handling in C#:</p>
+                    <ul>
+                        <li>Saving application settings</li>
+                        <li>Logging program activity</li>
+                        <li>Storing user data</li>
+                        <li>Reading configuration files</li>
+                        <li>Exporting reports</li>
+                        <li>Importing data</li>
+                    </ul>
+
+                    <h3 class="subtitle">File Handling Concepts</h3>
+                    <table class="data-table">
+                        <tr>
+                            <th>Concept</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td>File</td>
+                            <td>A stored collection of data</td>
+                        </tr>
+                        <tr>
+                            <td>Directory</td>
+                            <td>A folder containing files</td>
+                        </tr>
+                        <tr>
+                            <td>Stream</td>
+                            <td>Flow of data from source to destination</td>
+                        </tr>
+                        <tr>
+                            <td>Serialization</td>
+                            <td>Converting objects into storable formats</td>
+                        </tr>
+                        <tr>
+                            <td>Path</td>
+                            <td>Location of a file</td>
+                        </tr>
+                    </table>
+
+                    <br>
+
+                    <h3 class="subtitle">File Operation Types</h3>
+                    <table class="data-table">
+                        <tr>
+                            <th>Operation</th>
+                            <th>Purpose</th>
+                        </tr>
+                        <tr>
+                            <td>Read</td>
+                            <td>Load data from file</td>
+                        </tr>
+                        <tr>
+                            <td>Write</td>
+                            <td>Create or overwrite file</td>
+                        </tr>
+                        <tr>
+                            <td>Append</td>
+                            <td>Add data to existing file</td>
+                        </tr>
+                        <tr>
+                            <td>Delete</td>
+                            <td>Remove file</td>
+                        </tr>
+                        <tr>
+                            <td>Move</td>
+                            <td>Change file location</td>
+                        </tr>
+                        <tr>
+                            <td>Copy</td>
+                            <td>Duplicate file</td>
+                        </tr>
+                    </table>
+
+                    <hr>
+
+                    <h2 class="topic-title">19.1 Reading Files</h2>
+                    <p>Reading files loads stored information into memory.</p>
+
+                    <h3 class="subtitle">Lesson 1 &mdash; <code>File.ReadAllText()</code></h3>
+                    <p>Reads the <strong>entire file as a single string</strong>. Best for <strong>small files</strong>.</p>
+                    <p>Example:</p>
+                    <div class="code-box">using System;
+using System.IO;
+
+class Program
+{
+    static void Main()
+    {
+        string content = File.ReadAllText("example.txt");
+        Console.WriteLine(content);
+    }
+}</div>
+                    <p>Example file (<code>example.txt</code>):</p>
+                    <div class="code-box">Hello World
+Welcome to File Handling</div>
+                    <p>Output:</p>
+                    <div class="code-box">Hello World
+Welcome to File Handling</div>
+                    <p><strong>Exercise:</strong> Read a file named <code>notes.txt</code> and print its contents.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Lesson 2 &mdash; <code>File.ReadAllLines()</code></h3>
+                    <p>Reads file into <strong>an array of lines</strong>.</p>
+                    <p>Example:</p>
+                    <div class="code-box">string[] lines = File.ReadAllLines("example.txt");
+
+foreach(string line in lines)
+{
+    Console.WriteLine(line);
+}</div>
+                    <p>Memory representation:</p>
+                    <div class="code-box">lines[0] â†’ Hello World
+lines[1] â†’ Welcome to File Handling</div>
+                    <p><strong>Exercise:</strong> Print only the <strong>first line</strong> of a file.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Lesson 3 &mdash; <code>File.ReadLines()</code></h3>
+                    <p>Reads lines <strong>lazily</strong> (better for large files to save memory).</p>
+                    <p>Example:</p>
+                    <div class="code-box">foreach(string line in File.ReadLines("example.txt"))
+{
+    Console.WriteLine(line);
+}</div>
+
+                    <p>Difference:</p>
+                    <table class="data-table">
+                        <tr>
+                            <th>Method</th>
+                            <th>Behavior</th>
+                        </tr>
+                        <tr>
+                            <td><code>ReadAllLines</code></td>
+                            <td>Loads entire file all at once</td>
+                        </tr>
+                        <tr>
+                            <td><code>ReadLines</code></td>
+                            <td>Reads line by line slowly when iterating</td>
+                        </tr>
+                    </table>
+
+                    <hr>
+
+                    <h3 class="subtitle">Lesson 4 &mdash; Using <code>StreamReader</code></h3>
+                    <p>Used for <strong>large files or precise control</strong>.</p>
+                    <p>Example:</p>
+                    <div class="code-box">using System;
+using System.IO;
+
+class Program
+{
+    static void Main()
+    {
+        using(StreamReader reader = new StreamReader("example.txt"))
+        {
+            string line;
+
+            while((line = reader.ReadLine()) != null)
+            {
+                Console.WriteLine(line);
+            }
+        }
+    }
+}</div>
+                    <p><strong>Important concept:</strong> The <code>using</code> statement automatically <strong>closes the file after use</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Lesson 5 &mdash; Reading Character by Character</h3>
+                    <p>Example:</p>
+                    <div class="code-box">using(StreamReader reader = new StreamReader("example.txt"))
+{
+    int ch;
+
+    while((ch = reader.Read()) != -1)
+    {
+        Console.Write((char)ch);
+    }
+}</div>
+                    <p>Used typically for parsers, interpreters, and file scanners.</p>
+
+                    <hr>
+
+                    <h2 class="topic-title">19.2 Writing Files</h2>
+                    <p>Writing saves data into files.</p>
+
+                    <h3 class="subtitle">Lesson 1 &mdash; <code>File.WriteAllText()</code></h3>
+                    <p>Creates or overwrites a file entirely.</p>
+                    <p>Example:</p>
+                    <div class="code-box">File.WriteAllText("output.txt", "Hello File Handling");</div>
+                    <p>If the file exists &rarr; <strong>it will be replaced</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Lesson 2 &mdash; <code>File.WriteAllLines()</code></h3>
+                    <p>Writes multiple lines from an array.</p>
+                    <p>Example:</p>
+                    <div class="code-box">string[] data =
+{
+    "Line 1",
+    "Line 2",
+    "Line 3"
+};
+
+File.WriteAllLines("output.txt", data);</div>
+                    <p>File output:</p>
+                    <div class="code-box">Line 1
+Line 2
+Line 3</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Lesson 3 &mdash; <code>File.AppendAllText()</code></h3>
+                    <p>Adds text without deleting existing content.</p>
+                    <p>Example:</p>
+                    <div class="code-box">File.AppendAllText("output.txt", "\nNew line added");</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Lesson 4 &mdash; <code>StreamWriter</code></h3>
+                    <p>Best for <strong>loop-based writing</strong>.</p>
+                    <p>Example:</p>
+                    <div class="code-box">using(StreamWriter writer = new StreamWriter("numbers.txt"))
+{
+    for(int i = 1; i <= 10; i++)
+    {
+        writer.WriteLine(i);
+    }
+}</div>
+                    <p>Output:</p>
+                    <div class="code-box">1
+2
+3
+...
+10</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Lesson 5 &mdash; Writing with Encoding</h3>
+                    <p>Example:</p>
+                    <div class="code-box">using(StreamWriter writer = new StreamWriter("text.txt", false, System.Text.Encoding.UTF8))
+{
+    writer.WriteLine("UTF8 text example");
+}</div>
+                    <p>Encoding types commonly used include <code>UTF8</code>, <code>ASCII</code>, and <code>Unicode</code>.</p>
+
+                    <hr>
+
+                    <h2 class="topic-title">19.3 File Paths</h2>
+                    <p>Paths specify <strong>where files are located</strong>.</p>
+
+                    <h3 class="subtitle">Absolute Path</h3>
+                    <p>Specifies the full origin location.</p>
+                    <div class="code-box">C:\Users\John\Documents\data.txt</div>
+                    <p>Example:</p>
+                    <div class="code-box">string path = @"C:\Temp\data.txt";</div>
+                    
+                    <h3 class="subtitle">Relative Path</h3>
+                    <p>Location relative to the program completely executing folder.</p>
+                    <div class="code-box">data.txt</div>
+                    <p>Example:</p>
+                    <div class="code-box">File.ReadAllText("data.txt");</div>
+
+                    <h3 class="subtitle">Using the <code>Path</code> Class</h3>
+                    <p>The <code>Path</code> class safely handles connecting paths.</p>
+                    <div class="code-box">string folder = "Logs";
+string file = "app.txt";
+
+string fullPath = Path.Combine(folder, file);</div>
+                    <p>Result: <code>Logs/app.txt</code> (Safe cross-platform syntax handling).</p>
+
+                    <h3 class="subtitle">Getting File Info</h3>
+                    <div class="code-box">FileInfo file = new FileInfo("example.txt");
+
+Console.WriteLine(file.Length);
+Console.WriteLine(file.CreationTime);</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">19.4 Working with Directories</h2>
+                    <p>Directories help organize multiple files safely.</p>
+
+                    <h3 class="subtitle">Creating Directories</h3>
+                    <div class="code-box">Directory.CreateDirectory("MyFolder");</div>
+
+                    <h3 class="subtitle">Checking if Directory Exists</h3>
+                    <div class="code-box">if(Directory.Exists("MyFolder"))
+{
+    Console.WriteLine("Folder exists");
+}</div>
+
+                    <h3 class="subtitle">Listing Files</h3>
+                    <div class="code-box">string[] files = Directory.GetFiles("MyFolder");
+
+foreach(string file in files)
+{
+    Console.WriteLine(file);
+}</div>
+
+                    <h3 class="subtitle">Listing Directories</h3>
+                    <div class="code-box">string[] dirs = Directory.GetDirectories(".");</div>
+
+                    <h3 class="subtitle">Deleting Directories</h3>
+                    <div class="code-box">Directory.Delete("MyFolder", true);</div>
+                    <p><code>true</code> means delete <strong>all contents recursively</strong>.</p>
+
+                    <hr>
+
+                    <h2 class="topic-title">19.5 File Operations</h2>
+
+                    <h3 class="subtitle">Copying Files</h3>
+                    <div class="code-box">File.Copy("source.txt", "backup.txt");</div>
+
+                    <h3 class="subtitle">Moving Files</h3>
+                    <div class="code-box">File.Move("old.txt", "new.txt");</div>
+
+                    <h3 class="subtitle">Checking if File Exists</h3>
+                    <div class="code-box">if(File.Exists("example.txt"))
+{
+    Console.WriteLine("File exists");
+}</div>
+
+                    <h3 class="subtitle">Deleting Files</h3>
+                    <div class="code-box">File.Delete("example.txt");</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">19.6 Streams</h2>
+                    <p>Streams are <strong>data pipelines</strong>. Data flows like water through a pipe.</p>
+
+                    <p>Common stream types:</p>
+                    <table class="data-table">
+                        <tr>
+                            <th>Stream</th>
+                            <th>Purpose</th>
+                        </tr>
+                        <tr>
+                            <td><code>FileStream</code></td>
+                            <td>File data</td>
+                        </tr>
+                        <tr>
+                            <td><code>MemoryStream</code></td>
+                            <td>Memory buffer</td>
+                        </tr>
+                        <tr>
+                            <td><code>NetworkStream</code></td>
+                            <td>Network data</td>
+                        </tr>
+                        <tr>
+                            <td><code>BufferedStream</code></td>
+                            <td>Performance buffer</td>
+                        </tr>
+                    </table>
+
+                    <br>
+
+                    <h3 class="subtitle">FileStream Example</h3>
+                    <div class="code-box">using(FileStream fs = new FileStream("data.txt", FileMode.Create))
+{
+    byte[] data = System.Text.Encoding.UTF8.GetBytes("Hello Stream");
+
+    fs.Write(data, 0, data.Length);
+}</div>
+
+                    <h3 class="subtitle">Reading From FileStream</h3>
+                    <div class="code-box">using(FileStream fs = new FileStream("data.txt", FileMode.Open))
+{
+    byte[] buffer = new byte[1024];
+
+    int bytesRead = fs.Read(buffer, 0, buffer.Length);
+
+    string text = System.Text.Encoding.UTF8.GetString(buffer, 0, bytesRead);
+
+    Console.WriteLine(text);
+}</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">19.7 Serialization</h2>
+                    <p>Serialization converts <strong>objects into storable formats</strong>. Most modern applications utilize <strong>JSON</strong>.</p>
+
+                    <h3 class="subtitle">JSON Serialization Example</h3>
+                    <div class="code-box">using System.Text.Json;
+
+class Person
+{
+    public string Name { get; set; }
+    public int Age { get; set; }
+}</div>
+
+                    <p>Serialize:</p>
+                    <div class="code-box">Person p = new Person { Name="Alex", Age=25 };
+
+string json = JsonSerializer.Serialize(p);
+
+File.WriteAllText("person.json", json);</div>
+                    <p>Output file (<code>person.json</code>):</p>
+                    <div class="code-box">{"Name":"Alex","Age":25}</div>
+
+                    <h3 class="subtitle">JSON Deserialization</h3>
+                    <div class="code-box">string json = File.ReadAllText("person.json");
+
+Person p = JsonSerializer.Deserialize&lt;Person&gt;(json);
+
+Console.WriteLine(p.Name);</div>
+                    <p>Output:</p>
+                    <div class="code-box">Alex</div>
+
+                    <h3 class="subtitle">Serializing Lists</h3>
+                    <div class="code-box">List&lt;Person&gt; people = new List&lt;Person&gt;()
+{
+    new Person{ Name="Alice", Age=20},
+    new Person{ Name="Bob", Age=30}
+};
+
+string json = JsonSerializer.Serialize(people);
+
+File.WriteAllText("people.json", json);</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">19.8 Exception Handling in File Operations</h2>
+                    <p>Files may easily cause errors (like file not found, permission denied, disk full).</p>
+                    <div class="code-box">try
+{
+    string text = File.ReadAllText("data.txt");
+}
+catch(Exception ex)
+{
+    Console.WriteLine(ex.Message);
+}</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">Exercises</h2>
+
+                    <h3 class="subtitle">Beginner</h3>
+                    <ul>
+                        <li>Create a file and write text to it.</li>
+                        <li>Read the file inside C# and display contents.</li>
+                    </ul>
+
+                    <h3 class="subtitle">Intermediate</h3>
+                    <ul>
+                        <li>Write the numbers 1-100 to a file utilizing loops.</li>
+                        <li>Append newer numbers onto the end of the data file dynamically.</li>
+                    </ul>
+
+                    <h3 class="subtitle">Advanced</h3>
+                    <ul>
+                        <li>Save a list of arbitrary <code>Student</code> objects utilizing JSON Serialization.</li>
+                        <li>Load and Deserialize students from existing JSON file logs.</li>
+                    </ul>
+
+                    <h2 class="topic-title">Quiz Questions</h2>
+                    <p>Which class safely and naturally writes huge arrays of data and text inside looping functions?</p>
+                    <div class="code-box">A. StreamWriter
+B. StreamReader
+C. Console</div>
+                    <p>Answer: <strong>A. StreamWriter</strong></p>
+
+                    <hr>
+
+                    <h2 class="topic-title">Mini Project: Student Record Manager</h2>
+                    <p><strong>Features:</strong></p>
+                    <ul>
+                        <li>Add student internally to a class map</li>
+                        <li>Save student attributes directly to a physical file</li>
+                        <li>Read and print student information recursively</li>
+                        <li>Serialize bulk lists of student metrics into valid JSON output code</li>
+                    </ul>
+
+                    <p><strong>Required Classes:</strong></p>
+                    <div class="code-box">class Student
+{
+    public string Name { get; set; }
+    public int Age { get; set; }
+}</div>
+
+                    <hr>
+
+                    <h2 class="topic-title">Real-World Applications</h2>
+                    <p>File handling is fundamentally heavily used inside real applications for tasks like:</p>
+                    <ul>
+                        <li>Logging enterprise networking systems</li>
+                        <li>Storing encrypted developer configuration files</li>
+                        <li>Implementing game save configurations globally</li>
+                        <li>Database and CSV report exports</li>
+                    </ul>
+
+                    <div class="topic-nav-buttons">
+                        <a href="../16-exceptions/try-catch.html" class="nav-btn">&#8592; Previous</a>
+                        <a href="#" class="nav-btn" style="pointer-events: none; opacity: 0.5;">Next: Databases &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+    
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+</html>

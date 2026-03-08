@@ -1,0 +1,495 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Structure - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a class="active" href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">C# Program Structure</h2>
+
+                    <h3 class="subtitle">Introduction</h3>
+                    <p>Every C# program follows a specific structure that allows the compiler and runtime to understand
+                        how the program should execute.</p>
+                    <p>Understanding the structure of a C# program is essential because it explains:</p>
+                    <ul>
+                        <li>where execution starts</li>
+                        <li>how code is organized</li>
+                        <li>how files relate to projects</li>
+                        <li>how programs are compiled and run</li>
+                    </ul>
+
+                    <p>C# programs are organized into:</p>
+                    <ul>
+                        <li>namespaces</li>
+                        <li>classes</li>
+                        <li>methods</li>
+                        <li>statements</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">1. First C# Program</h3>
+                    <p>A typical C# program looks like this:</p>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        Console.WriteLine("Hello World");
+                        }
+                        }</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Output</h3>
+                    <div class="code-box">Hello World</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Explanation of the Program</h3>
+                    <p>This simple program contains several parts.</p>
+                    <p>We will break them down step-by-step.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">2. The using Directive</h3>
+                    <div class="code-box">using System;</div>
+                    <p>The <code>using</code> directive imports a <strong>namespace</strong>.</p>
+                    <p>A namespace is a collection of related classes.</p>
+                    <p>The <code>System</code> namespace contains fundamental classes such as:</p>
+                    <ul>
+                        <li>Console</li>
+                        <li>Math</li>
+                        <li>DateTime</li>
+                        <li>String</li>
+                    </ul>
+                    <p>Without importing the namespace, the compiler would not recognize those classes.</p>
+
+                    <p>Example:</p>
+                    <div class="code-box">Console.WriteLine("Hello");</div>
+                    <p>Without <code>using System</code>, the program would need:</p>
+                    <div class="code-box">System.Console.WriteLine("Hello");</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">3. Namespaces</h3>
+                    <p>A namespace organizes code into logical groups.</p>
+                    <p>Example:</p>
+                    <div class="code-box">namespace MyApplication
+                        {
+                        class Program
+                        {
+                        }
+                        }</div>
+                    <p>Namespaces prevent naming conflicts.</p>
+                    <p>For example, two libraries may both contain a class named <code>Logger</code>.</p>
+                    <p>Namespaces ensure the compiler knows which one to use.</p>
+                    <p>Example:</p>
+                    <div class="code-box">ProjectA.Logger
+                        ProjectB.Logger</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">4. Classes</h3>
+                    <p>In C#, <strong>all code must exist inside a class</strong>.</p>
+                    <p>Example:</p>
+                    <div class="code-box">class Program
+                        {
+                        }</div>
+                    <p>A class is a blueprint used to create objects.</p>
+                    <p>Classes can contain:</p>
+                    <ul>
+                        <li>fields</li>
+                        <li>methods</li>
+                        <li>properties</li>
+                        <li>constructors</li>
+                    </ul>
+                    <p>In simple console programs, we usually create a class called:</p>
+                    <div class="code-box">Program</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example Class</h3>
+                    <div class="code-box">class Calculator
+                        {
+                        int number;
+                        }</div>
+                    <p>This class defines a variable called <code>number</code>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">5. The Main Method</h3>
+                    <p>The <strong>Main method is the entry point of every C# program</strong>.</p>
+                    <p>Execution starts here.</p>
+                    <p>Example:</p>
+                    <div class="code-box">static void Main()
+                        {
+                        }</div>
+                    <p>When the program runs, the runtime looks for the <code>Main</code> method.</p>
+                    <p>If it cannot find it, the program will fail to execute.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Main Method Variations</h3>
+                    <p>C# allows several variations of the Main method.</p>
+
+                    <h4>Basic Version</h4>
+                    <div class="code-box">static void Main()
+                        {
+                        }</div>
+
+                    <h4>With Arguments</h4>
+                    <div class="code-box">static void Main(string[] args)
+                        {
+                        }</div>
+                    <p>Arguments allow programs to receive command-line input.</p>
+                    <p>Example:</p>
+                    <div class="code-box">dotnet run hello</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example</h3>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main(string[] args)
+                        {
+                        Console.WriteLine(args[0]);
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">hello</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">6. Statements</h3>
+                    <p>A statement represents a single instruction executed by the program.</p>
+                    <p>Example:</p>
+                    <div class="code-box">int x = 5;</div>
+                    <p>Another example:</p>
+                    <div class="code-box">Console.WriteLine(x);</div>
+                    <p>Statements must end with a semicolon.</p>
+                    <div class="code-box">;</div>
+
+                    <p>Example:</p>
+                    <div class="code-box">int age = 20;
+                        string name = "Alice";</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">7. Code Blocks</h3>
+                    <p>Code blocks group statements together.</p>
+                    <p>They are enclosed with curly braces.</p>
+                    <div class="code-box">{
+                        }</div>
+                    <p>Example:</p>
+                    <div class="code-box">if (true)
+                        {
+                        Console.WriteLine("True");
+                        }</div>
+                    <p>Blocks define scope.</p>
+                    <p>Variables declared inside a block cannot be accessed outside it.</p>
+                    <p>Example:</p>
+                    <div class="code-box">{
+                        int x = 5;
+                        }</div>
+                    <p><code>x</code> cannot be accessed outside the block.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">8. File Structure of a C# Project</h3>
+                    <p>When you create a project using:</p>
+                    <div class="code-box">dotnet new console</div>
+                    <p>The system generates a project structure.</p>
+                    <p>Example structure:</p>
+                    <div class="code-box">MyProject
+                        â”‚
+                        â”œâ”€â”€ Program.cs
+                        â”œâ”€â”€ MyProject.csproj
+                        â”œâ”€â”€ bin
+                        â””â”€â”€ obj</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Program.cs</h3>
+                    <p>This file contains the main source code.</p>
+                    <p>Example:</p>
+                    <div class="code-box">Console.WriteLine("Hello World");</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">csproj File</h3>
+                    <p>Example:</p>
+                    <div class="code-box">MyProject.csproj</div>
+                    <p>This file defines:</p>
+                    <ul>
+                        <li>project settings</li>
+                        <li>dependencies</li>
+                        <li>target framework</li>
+                    </ul>
+                    <p>Example content:</p>
+                    <div class="code-box">&lt;Project Sdk="Microsoft.NET.Sdk"&gt;
+
+                        &lt;PropertyGroup&gt;
+                        &lt;OutputType&gt;Exe&lt;/OutputType&gt;
+                        &lt;TargetFramework&gt;net8.0&lt;/TargetFramework&gt;
+                        &lt;/PropertyGroup&gt;
+
+                        &lt;/Project&gt;</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">bin Folder</h3>
+                    <p>Contains compiled output.</p>
+                    <p>Example:</p>
+                    <div class="code-box">bin/Debug/net8.0/</div>
+                    <p>Inside you will find:</p>
+                    <div class="code-box">MyProject.dll</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">obj Folder</h3>
+                    <p>Contains temporary compilation files used during the build process.</p>
+                    <p>Developers rarely modify this folder.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">9. Compilation Process</h3>
+                    <p>C# does not compile directly into machine code.</p>
+                    <p>Instead it follows a multi-step process.</p>
+                    <div class="code-box">C# Source Code
+                        â†“
+                        C# Compiler
+                        â†“
+                        Intermediate Language (IL)
+                        â†“
+                        CLR Execution
+                        â†“
+                        Machine Code</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Step 1 Source Code</h3>
+                    <p>Example source file:</p>
+                    <div class="code-box">Program.cs</div>
+                    <p>Contains C# code.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Step 2 Compilation</h3>
+                    <p>The C# compiler (<code>csc</code>) compiles the source code.</p>
+                    <p>Command used internally:</p>
+                    <div class="code-box">csc Program.cs</div>
+                    <p>The result is <strong>Intermediate Language</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">10. Intermediate Language (IL)</h3>
+                    <p>IL is a CPU-independent language.</p>
+                    <p>Example IL code (simplified):</p>
+                    <div class="code-box">ldstr "Hello World"
+                        call Console.WriteLine</div>
+                    <p>The advantage:</p>
+                    <p>The same compiled program can run on different platforms.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">11. Common Language Runtime (CLR)</h3>
+                    <p>The <strong>CLR</strong> is the execution engine of .NET.</p>
+                    <p>Responsibilities include:</p>
+                    <ul>
+                        <li>memory management</li>
+                        <li>garbage collection</li>
+                        <li>security</li>
+                        <li>exception handling</li>
+                        <li>JIT compilation</li>
+                    </ul>
+                    <p>The CLR converts IL code into <strong>machine code</strong>.</p>
+                    <p>This is called <strong>Just-In-Time (JIT) compilation</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">12. Example Full Program Walkthrough</h3>
+                    <p>Example:</p>
+                    <div class="code-box">using System;
+
+                        namespace ExampleApp
+                        {
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        int number = 10;
+                        Console.WriteLine(number);
+                        }
+                        }
+                        }</div>
+
+                    <p>Output:</p>
+                    <div class="code-box">10</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Walkthrough</h3>
+                    <ol>
+                        <li><code>using System</code> imports core classes</li>
+                        <li><code>namespace ExampleApp</code> organizes the code</li>
+                        <li><code>class Program</code> defines the program container</li>
+                        <li><code>Main()</code> is the entry point</li>
+                        <li><code>int number = 10</code> declares a variable</li>
+                        <li><code>Console.WriteLine</code> prints output</li>
+                    </ol>
+
+                    <hr>
+
+                    <div class="notes-section">
+                        <h3 class="subtitle">Notes</h3>
+                        <p>Important rules of C# program structure:</p>
+                        <ul>
+                            <li>All code must be inside a class</li>
+                            <li>Programs start at <code>Main()</code></li>
+                            <li>Statements end with semicolons</li>
+                            <li>Curly braces define blocks</li>
+                            <li>Projects contain configuration files</li>
+                        </ul>
+                        <p>Understanding this structure helps when debugging large programs.</p>
+                    </div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Common Mistakes</h3>
+                    <h4>Missing Curly Braces</h4>
+                    <p>Incorrect:</p>
+                    <div class="code-box">class Program
+                        static void Main()
+                        Console.WriteLine("Hello");</div>
+                    <p>Correct:</p>
+                    <div class="code-box">class Program
+                        {
+                        static void Main()
+                        {
+                        Console.WriteLine("Hello");
+                        }
+                        }</div>
+
+                    <h4>Missing Main Method</h4>
+                    <p>Without <code>Main()</code> the program will not run.</p>
+
+                    <h4>Incorrect Namespace Usage</h4>
+                    <p>Incorrect:</p>
+                    <div class="code-box">Console.WriteLine("Hello");</div>
+                    <p>Without importing <code>System</code>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Exercises</h3>
+                    <h4>Exercise 1</h4>
+                    <p>Write a program that prints:</p>
+                    <div class="code-box">Learning C# Structure</div>
+
+                    <h4>Exercise 2</h4>
+                    <p>Create a class called:</p>
+                    <div class="code-box">Student</div>
+                    <p>Inside it declare a variable:</p>
+                    <div class="code-box">int age</div>
+
+                    <h4>Exercise 3</h4>
+                    <p>Modify the program so it prints two numbers.</p>
+
+                    <hr>
+
+                    <div class="notes-section">
+                        <h3 class="subtitle">Summary</h3>
+                        <p>You have now learned:</p>
+                        <ul>
+                            <li>how C# programs are structured</li>
+                            <li>the role of namespaces</li>
+                            <li>classes and methods</li>
+                            <li>the Main method</li>
+                            <li>statements and blocks</li>
+                            <li>project file structure</li>
+                            <li>the compilation process</li>
+                            <li>the CLR and IL</li>
+                        </ul>
+                        <p>These concepts form the <strong>foundation of every C# application</strong>.</p>
+                    </div>
+
+                    <div class="topic-nav-buttons">
+                        <a href="../../csharp_intro.html" class="nav-btn">&#8592; Previous</a>
+                        <a href="../03-syntax-basics/syntax-basics.html" class="nav-btn">Next &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+
+</html>

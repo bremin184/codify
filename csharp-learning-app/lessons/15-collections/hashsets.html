@@ -1,0 +1,259 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HashSet &amp; Generics - C# Collections</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a class="active" href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">15.5 HashSet&lt;T&gt; &amp; 15.6 Generics</h2>
+                    <p>A <strong>HashSet</strong> stores only <strong>unique values</strong> â€” duplicates are automatically ignored. This makes it ideal for membership testing and deduplication. <strong>Generics</strong> are the mechanism behind all typed collections like <code>List&lt;T&gt;</code> and <code>HashSet&lt;T&gt;</code>.</p>
+                    <hr>
+
+                    <!-- HashSet Lesson 1 -->
+                    <h3 class="subtitle">15.5 â€” Lesson 1: What is a HashSet?</h3>
+                    <p>A <code>HashSet&lt;T&gt;</code> guarantees that every element it contains is <strong>unique</strong>. If you try to add a value that already exists, the add operation is silently ignored â€” no error is thrown.</p>
+                    <p>HashSets are also very fast for checking membership â€” much faster than searching a List.</p>
+
+                    <h3 class="subtitle">Example â€” Duplicate Prevention</h3>
+                    <div class="code-box"><span class="keyword">using</span> System;
+<span class="keyword">using</span> System.Collections.Generic;
+
+<span class="class">HashSet</span>&lt;<span class="keyword">int</span>&gt; numbers = <span class="keyword">new</span> <span class="class">HashSet</span>&lt;<span class="keyword">int</span>&gt;();
+
+numbers.<span class="method">Add</span>(<span class="number">1</span>);
+numbers.<span class="method">Add</span>(<span class="number">2</span>);
+numbers.<span class="method">Add</span>(<span class="number">1</span>);  <span class="comment">// duplicate â€” ignored</span>
+numbers.<span class="method">Add</span>(<span class="number">3</span>);
+numbers.<span class="method">Add</span>(<span class="number">2</span>);  <span class="comment">// duplicate â€” ignored</span>
+
+Console.<span class="method">WriteLine</span>(<span class="string">"Count: "</span> + numbers.Count);  <span class="comment">// 3, not 5</span>
+
+<span class="keyword">foreach</span> (<span class="keyword">int</span> n <span class="keyword">in</span> numbers)
+    Console.<span class="method">Write</span>(n + <span class="string">" "</span>);</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Count: 3
+1 2 3</div>
+                    </div>
+                    <hr>
+
+                    <!-- HashSet Lesson 2 -->
+                    <h3 class="subtitle">15.5 â€” Lesson 2: HashSet Operations</h3>
+                    <p>HashSets support powerful set operations: <strong>union</strong>, <strong>intersection</strong>, and <strong>difference</strong>. These are very useful when comparing two groups of data.</p>
+
+                    <div class="code-box"><span class="class">HashSet</span>&lt;<span class="keyword">string</span>&gt; groupA = <span class="keyword">new</span> <span class="class">HashSet</span>&lt;<span class="keyword">string</span>&gt; { <span class="string">"Alice"</span>, <span class="string">"Bob"</span>, <span class="string">"Carol"</span> };
+<span class="class">HashSet</span>&lt;<span class="keyword">string</span>&gt; groupB = <span class="keyword">new</span> <span class="class">HashSet</span>&lt;<span class="keyword">string</span>&gt; { <span class="string">"Bob"</span>, <span class="string">"Carol"</span>, <span class="string">"Dave"</span> };
+
+<span class="comment">// Contains â€” O(1) fast lookup</span>
+Console.<span class="method">WriteLine</span>(groupA.<span class="method">Contains</span>(<span class="string">"Alice"</span>));  <span class="comment">// True</span>
+Console.<span class="method">WriteLine</span>(groupA.<span class="method">Contains</span>(<span class="string">"Dave"</span>));   <span class="comment">// False</span>
+
+<span class="comment">// IntersectWith â€” keep only items in BOTH sets</span>
+groupA.<span class="method">IntersectWith</span>(groupB);  <span class="comment">// groupA now = {Bob, Carol}</span>
+<span class="keyword">foreach</span> (<span class="keyword">var</span> name <span class="keyword">in</span> groupA)
+    Console.<span class="method">Write</span>(name + <span class="string">" "</span>);</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">True
+False
+Bob Carol</div>
+                    </div>
+
+                    <div class="notes-section">
+                        <h4>HashSet Method Summary</h4>
+                        <ul>
+                            <li><code>.Add(item)</code> â€” adds only if unique; returns <code>false</code> if duplicate</li>
+                            <li><code>.Contains(item)</code> â€” very fast membership check</li>
+                            <li><code>.Remove(item)</code> â€” removes the item</li>
+                            <li><code>.UnionWith(other)</code> â€” adds all items from another set</li>
+                            <li><code>.IntersectWith(other)</code> â€” keeps only items in both sets</li>
+                            <li><code>.ExceptWith(other)</code> â€” removes items found in the other set</li>
+                        </ul>
+                    </div>
+                    <hr>
+
+                    <!-- Generics -->
+                    <h3 class="subtitle">15.6 â€” Generics</h3>
+                    <p>Every collection you've used so far â€” <code>List&lt;int&gt;</code>, <code>Queue&lt;string&gt;</code>, <code>HashSet&lt;T&gt;</code> â€” is built using <strong>Generics</strong>. Generics let you write code that works with <strong>any data type safely</strong>, without needing to cast objects.</p>
+
+                    <h3 class="subtitle">The Problem Without Generics</h3>
+                    <div class="code-box"><span class="comment">// Old non-generic approach (ArrayList) â€” unsafe</span>
+ArrayList list = <span class="keyword">new</span> ArrayList();
+list.<span class="method">Add</span>(<span class="number">42</span>);
+list.<span class="method">Add</span>(<span class="string">"Hello"</span>);   <span class="comment">// Allowed! But mixing types is dangerous</span>
+
+<span class="keyword">int</span> value = (<span class="keyword">int</span>)list[<span class="number">0</span>];  <span class="comment">// Must cast â€” can crash at runtime</span></div>
+
+                    <h3 class="subtitle">The Solution â€” Generic Collections</h3>
+                    <div class="code-box"><span class="comment">// Generic approach â€” type-safe at compile time</span>
+<span class="class">List</span>&lt;<span class="keyword">int</span>&gt; numbers = <span class="keyword">new</span> <span class="class">List</span>&lt;<span class="keyword">int</span>&gt;();
+numbers.<span class="method">Add</span>(<span class="number">42</span>);
+<span class="comment">// numbers.Add("Hello");  // Compile error! Type-safe.</span>
+
+<span class="keyword">int</span> value = numbers[<span class="number">0</span>];  <span class="comment">// No cast needed â€” always an int</span></div>
+
+                    <h3 class="subtitle">You Can Write Your Own Generic Classes</h3>
+                    <div class="code-box"><span class="comment">// A generic Box that can hold any type</span>
+<span class="keyword">class</span> <span class="class">Box</span>&lt;<span class="type">T</span>&gt;
+{
+    <span class="keyword">public</span> <span class="type">T</span> Content;
+
+    <span class="keyword">public void</span> <span class="method">Display</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Content: "</span> + Content);
+    }
+}
+
+<span class="comment">// Usage</span>
+<span class="class">Box</span>&lt;<span class="keyword">int</span>&gt; intBox = <span class="keyword">new</span> <span class="class">Box</span>&lt;<span class="keyword">int</span>&gt; { Content = <span class="number">100</span> };
+intBox.<span class="method">Display</span>();
+
+<span class="class">Box</span>&lt;<span class="keyword">string</span>&gt; strBox = <span class="keyword">new</span> <span class="class">Box</span>&lt;<span class="keyword">string</span>&gt; { Content = <span class="string">"Hello"</span> };
+strBox.<span class="method">Display</span>();</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Content: 100
+Content: Hello</div>
+                    </div>
+                    <hr>
+
+                    <!-- Collections Comparison -->
+                    <h3 class="subtitle">Module Summary â€” Which Collection to Use?</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Collection</th>
+                                <th>Order</th>
+                                <th>Duplicates</th>
+                                <th>Best For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>List&lt;T&gt;</code></td>
+                                <td>Indexed</td>
+                                <td>Yes</td>
+                                <td>General-purpose ordered data</td>
+                            </tr>
+                            <tr>
+                                <td><code>Dictionary&lt;K,V&gt;</code></td>
+                                <td>By key</td>
+                                <td>Keys unique</td>
+                                <td>Fast key-based lookups</td>
+                            </tr>
+                            <tr>
+                                <td><code>Queue&lt;T&gt;</code></td>
+                                <td>FIFO</td>
+                                <td>Yes</td>
+                                <td>Processing in arrival order</td>
+                            </tr>
+                            <tr>
+                                <td><code>Stack&lt;T&gt;</code></td>
+                                <td>LIFO</td>
+                                <td>Yes</td>
+                                <td>Undo history, backtracking</td>
+                            </tr>
+                            <tr>
+                                <td><code>HashSet&lt;T&gt;</code></td>
+                                <td>Unordered</td>
+                                <td>No</td>
+                                <td>Unique items, fast membership test</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Mini Project -->
+                    <h3 class="subtitle">&#127941; Mini Project â€” Student Manager</h3>
+                    <p>Build a console student management system using what you've learned:</p>
+                    <div class="code-box"><span class="comment">// Required collections</span>
+<span class="class">List</span>&lt;<span class="keyword">string</span>&gt; studentNames;        <span class="comment">// ordered list of all students</span>
+<span class="class">Dictionary</span>&lt;<span class="keyword">int</span>, <span class="keyword">string</span>&gt; studentById; <span class="comment">// ID â†’ name lookup</span>
+<span class="class">HashSet</span>&lt;<span class="keyword">string</span>&gt; uniqueSubjects;      <span class="comment">// unique subjects enrolled</span>
+
+<span class="comment">// Required methods</span>
+<span class="keyword">void</span> <span class="method">AddStudent</span>(<span class="keyword">int</span> id, <span class="keyword">string</span> name)  { }
+<span class="keyword">void</span> <span class="method">RemoveStudent</span>(<span class="keyword">int</span> id)           { }
+<span class="keyword">void</span> <span class="method">FindStudent</span>(<span class="keyword">int</span> id)             { }
+<span class="keyword">void</span> <span class="method">DisplayAll</span>()                      { }</div>
+                    <hr>
+
+                    <!-- Exercises -->
+                    <h3 class="subtitle">Exercises</h3>
+                    <p><strong>Beginner:</strong> Create a <code>HashSet&lt;string&gt;</code> of usernames. Try adding duplicate names and print how many unique usernames there are.</p>
+                    <p><strong>Intermediate:</strong> Given a list of quiz answers (may have repeats), use a <code>HashSet</code> to find how many <em>unique</em> answers were submitted.</p>
+                    <p><strong>Advanced:</strong> Build a system that uses all 4 collection types: a <code>Queue</code> for incoming orders, a <code>Stack</code> for undo history, a <code>List</code> for the product catalog, and a <code>Dictionary</code> for product ID lookups.</p>
+
+                    <div class="topic-nav-buttons">
+                        <a href="stacks.html" class="nav-btn">&#8592; Previous: Stacks</a>
+                        <a href="../16-exceptions/try-catch.html" class="nav-btn">Next: Exceptions &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+</html>

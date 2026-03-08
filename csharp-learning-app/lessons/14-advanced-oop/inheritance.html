@@ -1,0 +1,274 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inheritance - C# Advanced OOP</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a class="active" href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a class="active" href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">14.1 Inheritance</h2>
+                    <p>Inheritance is one of the four pillars of Object-Oriented Programming. It allows a class to <strong>reuse properties and methods</strong> from another class, reducing code duplication and enabling logical hierarchies.</p>
+                    <hr>
+
+                    <!-- Lesson 1 -->
+                    <h3 class="subtitle">Lesson 1 â€” What is Inheritance?</h3>
+                    <p>In C#, one class can <strong>inherit</strong> from another class. The class being inherited from is called the <strong>base class</strong> (or parent class). The class that inherits is called the <strong>derived class</strong> (or child class).</p>
+                    <p>Think of it like a real-world family tree:</p>
+                    <div class="code-box"><span class="comment">// Real-world analogy</span>
+Animal
+ â”œâ”€â”€ Dog
+ â”œâ”€â”€ Cat
+ â””â”€â”€ Bird</div>
+
+                    <p>All animals share common behaviors (eating, sleeping). Instead of writing those behaviors three times, we write them once in <code>Animal</code> and let <code>Dog</code>, <code>Cat</code>, and <code>Bird</code> <strong>inherit</strong> them.</p>
+
+                    <h3 class="subtitle">Syntax</h3>
+                    <div class="code-box"><span class="keyword">class</span> <span class="class">DerivedClass</span> : <span class="class">BaseClass</span>
+{
+}</div>
+
+                    <h3 class="subtitle">Example</h3>
+                    <div class="code-box"><span class="keyword">class</span> <span class="class">Animal</span>
+{
+    <span class="keyword">public void</span> <span class="method">Eat</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Eating..."</span>);
+    }
+}
+
+<span class="keyword">class</span> <span class="class">Dog</span> : <span class="class">Animal</span>
+{
+    <span class="comment">// Dog inherits Eat() from Animal</span>
+}</div>
+
+                    <h3 class="subtitle">Usage</h3>
+                    <div class="code-box"><span class="class">Dog</span> d = <span class="keyword">new</span> <span class="class">Dog</span>();
+d.<span class="method">Eat</span>();  <span class="comment">// Works! Dog inherited this method</span></div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Eating...</div>
+                    </div>
+
+                    <div class="notes-section">
+                        <h4>Key Concepts</h4>
+                        <ul>
+                            <li><strong>Base class</strong> â€” the parent that is being inherited from</li>
+                            <li><strong>Derived class</strong> â€” the child that inherits from the base</li>
+                            <li>The colon <code>:</code> symbol means "inherits from"</li>
+                            <li>C# supports <strong>single inheritance</strong> â€” a class can only inherit from one base class</li>
+                        </ul>
+                    </div>
+                    <hr>
+
+                    <!-- Lesson 2 -->
+                    <h3 class="subtitle">Lesson 2 â€” Accessing Base Class Members</h3>
+                    <p>A derived class can access <strong>public</strong> and <strong>protected</strong> members of the base class. Private members are hidden and cannot be accessed.</p>
+
+                    <div class="code-box"><span class="keyword">class</span> <span class="class">Animal</span>
+{
+    <span class="keyword">public string</span> name;   <span class="comment">// public â€” accessible anywhere</span>
+    <span class="keyword">protected int</span> age;    <span class="comment">// protected â€” accessible in derived classes</span>
+    <span class="keyword">private string</span> dna;   <span class="comment">// private â€” only accessible inside Animal</span>
+
+    <span class="keyword">public void</span> <span class="method">Sleep</span>()
+    {
+        Console.<span class="method">WriteLine</span>(name + <span class="string">" is sleeping."</span>);
+    }
+}
+
+<span class="keyword">class</span> <span class="class">Dog</span> : <span class="class">Animal</span>
+{
+    <span class="keyword">public void</span> <span class="method">ShowAge</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Age: "</span> + age);  <span class="comment">// OK â€” protected is accessible</span>
+    }
+}</div>
+
+                    <h3 class="subtitle">Usage</h3>
+                    <div class="code-box"><span class="class">Dog</span> d = <span class="keyword">new</span> <span class="class">Dog</span>();
+d.name = <span class="string">"Rex"</span>;   <span class="comment">// public â€” accessible from outside</span>
+d.<span class="method">Sleep</span>();
+d.<span class="method">ShowAge</span>();</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Rex is sleeping.
+Age: 0</div>
+                    </div>
+
+                    <div class="notes-section">
+                        <h4>Access Levels Summary</h4>
+                        <ul>
+                            <li><code>public</code> â€” accessible everywhere</li>
+                            <li><code>protected</code> â€” accessible in the class and all derived classes</li>
+                            <li><code>private</code> â€” only accessible inside the defining class</li>
+                        </ul>
+                    </div>
+                    <hr>
+
+                    <!-- Lesson 3 -->
+                    <h3 class="subtitle">Lesson 3 â€” The <code>base</code> Keyword</h3>
+                    <p>The <code>base</code> keyword lets a derived class explicitly call the <strong>constructor or methods</strong> of its base class. This is useful when you want to run the parent's setup code alongside the child's.</p>
+
+                    <h3 class="subtitle">Example â€” Calling Base Constructor</h3>
+                    <div class="code-box"><span class="keyword">class</span> <span class="class">Animal</span>
+{
+    <span class="keyword">public</span> <span class="class">Animal</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Animal created"</span>);
+    }
+
+    <span class="keyword">public void</span> <span class="method">Breathe</span>()
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Breathing..."</span>);
+    }
+}
+
+<span class="keyword">class</span> <span class="class">Dog</span> : <span class="class">Animal</span>
+{
+    <span class="keyword">public</span> <span class="class">Dog</span>() : <span class="keyword">base</span>()   <span class="comment">// calls Animal's constructor first</span>
+    {
+        Console.<span class="method">WriteLine</span>(<span class="string">"Dog created"</span>);
+    }
+
+    <span class="keyword">public void</span> <span class="method">Fetch</span>()
+    {
+        <span class="keyword">base</span>.<span class="method">Breathe</span>();  <span class="comment">// calls Animal's Breathe() method</span>
+        Console.<span class="method">WriteLine</span>(<span class="string">"Fetching the ball!"</span>);
+    }
+}</div>
+
+                    <h3 class="subtitle">Usage</h3>
+                    <div class="code-box"><span class="class">Dog</span> d = <span class="keyword">new</span> <span class="class">Dog</span>();
+d.<span class="method">Fetch</span>();</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Animal created
+Dog created
+Breathing...
+Fetching the ball!</div>
+                    </div>
+
+                    <div class="notes-section">
+                        <h4>Notes</h4>
+                        <ul>
+                            <li>The base class constructor always runs <strong>before</strong> the derived class constructor</li>
+                            <li><code>base()</code> in the constructor chain calls the parent constructor</li>
+                            <li><code>base.MethodName()</code> calls a base class method from within the derived class</li>
+                        </ul>
+                    </div>
+                    <hr>
+
+                    <!-- Lesson 4 -->
+                    <h3 class="subtitle">Lesson 4 â€” Preventing Inheritance (<code>sealed</code>)</h3>
+                    <p>Sometimes you want to <strong>prevent other classes from inheriting</strong> your class. You can do this using the <code>sealed</code> keyword. A sealed class cannot be used as a base class.</p>
+
+                    <h3 class="subtitle">Example</h3>
+                    <div class="code-box"><span class="keyword">sealed class</span> <span class="class">Configuration</span>
+{
+    <span class="keyword">public string</span> DatabasePath = <span class="string">"app.db"</span>;
+    <span class="keyword">public int</span> MaxConnections = <span class="number">10</span>;
+}
+
+<span class="comment">// This would cause a COMPILE ERROR:</span>
+<span class="comment">// class MyConfig : Configuration { }</span></div>
+
+                    <h3 class="subtitle">Usage</h3>
+                    <div class="code-box"><span class="class">Configuration</span> config = <span class="keyword">new</span> <span class="class">Configuration</span>();
+Console.<span class="method">WriteLine</span>(config.DatabasePath);</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">app.db</div>
+                    </div>
+
+                    <div class="notes-section">
+                        <h4>When to Use <code>sealed</code></h4>
+                        <ul>
+                            <li>When a class represents a <strong>final design</strong> that should not be modified by subclassing</li>
+                            <li>Security-sensitive classes (e.g. authentication, configuration)</li>
+                            <li>Performance optimization â€” sealed methods can be called slightly faster</li>
+                        </ul>
+                    </div>
+                    <hr>
+
+                    <!-- Exercises -->
+                    <h3 class="subtitle">Exercises</h3>
+                    <p><strong>Beginner:</strong> Create a <code>Vehicle</code> base class with a <code>Drive()</code> method. Create a <code>Car</code> class that inherits from <code>Vehicle</code>. Create a <code>Car</code> object and call <code>Drive()</code>.</p>
+                    <p><strong>Intermediate:</strong> Create a <code>Person</code> base class with <code>name</code> and <code>age</code> fields. Create a <code>Student</code> derived class that adds a <code>studentId</code> field. Use <code>base()</code> in the constructor to initialize name and age.</p>
+                    <p><strong>Advanced:</strong> Create an <code>Animal</code> hierarchy: <code>Animal â†’ Mammal â†’ Dog</code>. Use the <code>base</code> keyword to chain constructors at each level and print messages showing the order of construction.</p>
+
+                    <div class="topic-nav-buttons">
+                        <a href="../13-oop-basics/classes-and-objects.html" class="nav-btn">&#8592; Previous: OOP Basics</a>
+                        <a href="polymorphism.html" class="nav-btn">Next: Polymorphism &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# gRPC - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a class="active" href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">21.5 gRPC in C#</h2>
+
+                    <p><strong>gRPC</strong> (Google Remote Procedure Call) is a <strong>high-performance, strongly-typed RPC framework</strong> that allows <strong>client-server communication</strong> using <strong>protocol buffers</strong> instead of JSON.</p>
+                    <p>It is ideal for <strong>microservices, real-time services, and low-latency applications</strong>.</p>
+
+                    <h3 class="subtitle">21.5.1 What is gRPC</h3>
+                    <p>Key Concepts:</p>
+                    <ul>
+                        <li><strong>RPC (Remote Procedure Call):</strong> Call methods on a remote server as if they were local function calls.</li>
+                        <li><strong>Protocol Buffers (Protobuf):</strong> Binary serialization format &mdash; faster and smaller than JSON.</li>
+                        <li><strong>Strongly typed:</strong> Compile-time type safety enforced via <code>.proto</code> definitions.</li>
+                        <li><strong>Multi-language:</strong> C#, Java, Python, Go, and many more.</li>
+                        <li><strong>Transport:</strong> HTTP/2 for multiplexing and low-latency connections.</li>
+                    </ul>
+
+                    <p>Example Use Cases:</p>
+                    <ul>
+                        <li>Microservices communication</li>
+                        <li>Real-time streaming data</li>
+                        <li>Low-latency internal APIs</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.5.2 Setting Up gRPC in C#</h3>
+
+                    <h4>Step 1 &mdash; Create a gRPC Project</h4>
+                    <div class="code-box">dotnet new grpc -n GrpcApp
+cd GrpcApp</div>
+
+                    <h4>Step 2 &mdash; Project Structure</h4>
+                    <ul>
+                        <li><strong>Protos/</strong> &rarr; Contains <code>.proto</code> files (service definitions)</li>
+                        <li><strong>Services/</strong> &rarr; Server-side C# implementations</li>
+                        <li><strong>Program.cs</strong> &rarr; Configures and starts the gRPC server</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.5.3 Defining a gRPC Service (.proto file)</h3>
+                    <p>The <code>.proto</code> file is the <strong>contract</strong> between client and server. All message types and methods are defined here.</p>
+
+                    <p>Example &mdash; <code>greet.proto</code>:</p>
+                    <div class="code-box">syntax = "proto3";
+
+option csharp_namespace = "GrpcApp";
+
+service Greeter {
+    rpc SayHello (HelloRequest) returns (HelloReply);
+}
+
+message HelloRequest {
+    string name = 1;
+}
+
+message HelloReply {
+    string message = 1;
+}</div>
+
+                    <p>Explanation:</p>
+                    <ul>
+                        <li><code>service Greeter</code> &rarr; Defines the RPC service name.</li>
+                        <li><code>rpc SayHello</code> &rarr; A method that takes <code>HelloRequest</code> and returns <code>HelloReply</code>.</li>
+                        <li><code>message</code> &rarr; Defines the data structures (like classes in C#).</li>
+                        <li>Field numbers (e.g., <code>= 1</code>) &rarr; Used by Protobuf for binary encoding.</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.5.4 Implementing the Service (Server Side)</h3>
+                    <p>The server implements the methods defined in the <code>.proto</code> file by extending the auto-generated base class.</p>
+
+                    <div class="code-box">using Grpc.Core;
+using GrpcApp;
+
+public class GreeterService : Greeter.GreeterBase
+{
+    public override Task&lt;HelloReply&gt; SayHello(HelloRequest request, ServerCallContext context)
+    {
+        return Task.FromResult(new HelloReply
+        {
+            Message = $"Hello {request.Name}!"
+        });
+    }
+}</div>
+
+                    <p>Key Points:</p>
+                    <ul>
+                        <li><code>Greeter.GreeterBase</code> &rarr; Auto-generated base class from your <code>.proto</code> file.</li>
+                        <li><code>ServerCallContext</code> &rarr; Provides metadata, cancellation tokens, and peer information.</li>
+                        <li><code>Task.FromResult</code> &rarr; Returns a completed task with the reply object.</li>
+                    </ul>
+
+                    <p><strong>Exercise:</strong> Implement a service called <code>CalculatorService</code> with a method <code>Add</code> that accepts two integers and returns their sum.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.5.5 Configure the gRPC Server</h3>
+                    <p>Register the gRPC service and map its route in <code>Program.cs</code>.</p>
+
+                    <div class="code-box">var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddGrpc();
+var app = builder.Build();
+
+app.MapGrpcService&lt;GreeterService&gt;();
+app.MapGet("/", () => "Use a gRPC client to communicate.");
+
+app.Run();</div>
+
+                    <p><strong>Exercise:</strong> Run the server and confirm it starts on <code>https://localhost:5001</code>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.5.6 Creating a gRPC Client</h3>
+                    <p>The client uses a generated stub to call server methods as if they were local.</p>
+
+                    <div class="code-box">using Grpc.Net.Client;
+using GrpcApp;
+
+var channel = GrpcChannel.ForAddress("https://localhost:5001");
+var client = new Greeter.GreeterClient(channel);
+
+var reply = await client.SayHelloAsync(new HelloRequest { Name = "Alice" });
+Console.WriteLine(reply.Message);</div>
+
+                    <p>Output:</p>
+                    <div class="code-box">Hello Alice!</div>
+
+                    <p>Key Points:</p>
+                    <ul>
+                        <li><code>GrpcChannel.ForAddress</code> &rarr; Creates a reusable connection channel to the server.</li>
+                        <li><code>Greeter.GreeterClient</code> &rarr; Auto-generated client stub from the <code>.proto</code> file.</li>
+                        <li><code>SayHelloAsync</code> &rarr; Async version of the <code>SayHello</code> RPC call.</li>
+                    </ul>
+
+                    <p><strong>Exercise:</strong> Create a console app, connect to your gRPC server, call <code>SayHello</code>, and print the result.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.5.7 Streaming with gRPC</h3>
+                    <p>gRPC supports three streaming patterns beyond simple request-reply (unary):</p>
+
+                    <table class="data-table">
+                        <tr>
+                            <th>Type</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td>Server Streaming</td>
+                            <td>Server sends multiple messages for one request</td>
+                        </tr>
+                        <tr>
+                            <td>Client Streaming</td>
+                            <td>Client sends multiple messages, server replies once</td>
+                        </tr>
+                        <tr>
+                            <td>Bidirectional</td>
+                            <td>Both sides send multiple messages simultaneously</td>
+                        </tr>
+                    </table>
+
+                    <h4>Example &mdash; Server Streaming</h4>
+                    <div class="code-box">public override async Task ListNumbers(
+    Empty request,
+    IServerStreamWriter&lt;NumberReply&gt; responseStream,
+    ServerCallContext context)
+{
+    for (int i = 1; i &lt;= 5; i++)
+    {
+        await responseStream.WriteAsync(new NumberReply { Number = i });
+        await Task.Delay(500); // simulate delay between messages
+    }
+}</div>
+
+                    <p>Client reads the stream:</p>
+                    <div class="code-box">var call = client.ListNumbers(new Empty());
+
+await foreach (var reply in call.ResponseStream.ReadAllAsync())
+{
+    Console.WriteLine($"Received: {reply.Number}");
+}</div>
+
+                    <p><strong>Exercise:</strong> Implement a streaming method <code>Countdown</code> that sends numbers from 10 down to 0 with a 300ms delay.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.5.8 Error Handling</h3>
+                    <p>Use <code>RpcException</code> on the server to return structured errors to the client.</p>
+
+                    <p>Server throws an error:</p>
+                    <div class="code-box">throw new RpcException(new Status(StatusCode.InvalidArgument, "Name cannot be empty"));</div>
+
+                    <p>Client catches the error:</p>
+                    <div class="code-box">try
+{
+    var reply = await client.SayHelloAsync(new HelloRequest { Name = "" });
+}
+catch (RpcException ex)
+{
+    Console.WriteLine($"gRPC Error: {ex.Status.StatusCode} - {ex.Status.Detail}");
+}</div>
+
+                    <p>Common Status Codes:</p>
+                    <table class="data-table">
+                        <tr>
+                            <th>Code</th>
+                            <th>Meaning</th>
+                        </tr>
+                        <tr>
+                            <td><code>OK</code></td>
+                            <td>Success</td>
+                        </tr>
+                        <tr>
+                            <td><code>InvalidArgument</code></td>
+                            <td>Bad input from client</td>
+                        </tr>
+                        <tr>
+                            <td><code>NotFound</code></td>
+                            <td>Requested resource missing</td>
+                        </tr>
+                        <tr>
+                            <td><code>Unauthenticated</code></td>
+                            <td>Missing or invalid credentials</td>
+                        </tr>
+                        <tr>
+                            <td><code>Internal</code></td>
+                            <td>Server-side error</td>
+                        </tr>
+                    </table>
+
+                    <hr>
+
+                    <h2 class="topic-title">Mini Project: gRPC Calculator</h2>
+
+                    <p><strong>Features:</strong></p>
+                    <ul>
+                        <li>Methods: <code>Add</code>, <code>Subtract</code>, <code>Multiply</code>, <code>Divide</code></li>
+                        <li>Server streaming for sending back an operations history log</li>
+                        <li>Console client that calls all four methods and displays results</li>
+                    </ul>
+
+                    <p>Example proto definition:</p>
+                    <div class="code-box">service Calculator {
+    rpc Add (CalcRequest) returns (CalcReply);
+    rpc Subtract (CalcRequest) returns (CalcReply);
+    rpc Multiply (CalcRequest) returns (CalcReply);
+    rpc Divide (CalcRequest) returns (CalcReply);
+}
+
+message CalcRequest {
+    double a = 1;
+    double b = 2;
+}
+
+message CalcReply {
+    double result = 1;
+}</div>
+
+                    <p>Example console client workflow:</p>
+                    <div class="code-box">var addResult = await client.AddAsync(new CalcRequest { A = 10, B = 5 });
+Console.WriteLine($"10 + 5 = {addResult.Result}");
+
+var divResult = await client.DivideAsync(new CalcRequest { A = 10, B = 0 });
+Console.WriteLine($"10 / 0 = {divResult.Result}");</div>
+
+                    <p><strong>Exercise:</strong> Add <code>Divide</code> with proper error handling &mdash; throw <code>StatusCode.InvalidArgument</code> when dividing by zero.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">21.5.10 Common Mistakes</h3>
+                    <ul>
+                        <li>Forgetting <strong>https</strong> &mdash; gRPC requires HTTP/2 which needs TLS.</li>
+                        <li>Mismatch between <code>.proto</code> message fields and C# class properties.</li>
+                        <li>Blocking calls inside streaming methods &mdash; always use <code>async/await</code>.</li>
+                        <li>Not catching <code>RpcException</code> on the client &mdash; causes unhandled crashes.</li>
+                        <li>Ignoring cancellation tokens &mdash; long-running streams should check <code>context.CancellationToken</code>.</li>
+                    </ul>
+
+                    <h3 class="subtitle">21.5.11 Best Practices</h3>
+                    <ul>
+                        <li>Use <strong>Protobuf</strong> for all message types &mdash; never skip to raw strings.</li>
+                        <li>Validate all inputs server-side before processing.</li>
+                        <li>Use <code>async/await</code> throughout &mdash; especially in streaming methods.</li>
+                        <li>Limit maximum message sizes to prevent denial-of-service attacks.</li>
+                        <li>Version your <code>.proto</code> files &mdash; add new fields, never remove or renumber them.</li>
+                    </ul>
+
+                    <h3 class="subtitle">21.5.12 Summary</h3>
+                    <ul>
+                        <li>gRPC uses <strong>Protocol Buffers</strong> &mdash; smaller and faster than JSON.</li>
+                        <li><strong>Strongly typed</strong> &mdash; compile-time safety from <code>.proto</code> definitions.</li>
+                        <li>Supports <strong>unary, server streaming, client streaming, and bidirectional</strong> RPCs.</li>
+                        <li>Best suited for <strong>microservices, internal APIs, and real-time systems</strong>.</li>
+                        <li>Works across <strong>C#, Java, Python, Go</strong>, and many more languages.</li>
+                    </ul>
+
+                    <div class="topic-nav-buttons">
+                        <a href="../19-networking/signalr.html" class="nav-btn">&#8592; Previous</a>
+                        <a href="#" class="nav-btn" style="pointer-events: none; opacity: 0.5;">Next: Async Programming &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+</html>

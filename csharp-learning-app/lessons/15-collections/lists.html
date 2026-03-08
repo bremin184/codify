@@ -1,0 +1,261 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lists - C# Collections</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a class="active" href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">15.1 List&lt;T&gt;</h2>
+                    <p>A <strong>List</strong> is one of the most used collection types in C#. Unlike a fixed-size array, a List can <strong>automatically grow and shrink</strong> as you add or remove items. Lists are provided by the .NET Framework and require the namespace <code>System.Collections.Generic</code>.</p>
+                    <hr>
+
+                    <!-- Lesson 1 -->
+                    <h3 class="subtitle">Lesson 1 â€” What is a List?</h3>
+                    <p>A <code>List&lt;T&gt;</code> is a <strong>generic collection</strong> â€” the <code>T</code> is a placeholder for the data type you want to store (e.g. <code>int</code>, <code>string</code>). It works like a dynamic array: items have index positions and you can access them by index, but unlike arrays it resizes automatically.</p>
+
+                    <h3 class="subtitle">Syntax</h3>
+                    <div class="code-box"><span class="keyword">using</span> System.Collections.Generic;
+
+<span class="class">List</span>&lt;<span class="type">T</span>&gt; listName = <span class="keyword">new</span> <span class="class">List</span>&lt;<span class="type">T</span>&gt;();</div>
+
+                    <h3 class="subtitle">Example</h3>
+                    <div class="code-box"><span class="keyword">using</span> System;
+<span class="keyword">using</span> System.Collections.Generic;
+
+<span class="keyword">class</span> <span class="class">Program</span>
+{
+    <span class="keyword">static void</span> <span class="method">Main</span>()
+    {
+        <span class="class">List</span>&lt;<span class="keyword">int</span>&gt; numbers = <span class="keyword">new</span> <span class="class">List</span>&lt;<span class="keyword">int</span>&gt;();
+
+        numbers.<span class="method">Add</span>(<span class="number">10</span>);
+        numbers.<span class="method">Add</span>(<span class="number">20</span>);
+        numbers.<span class="method">Add</span>(<span class="number">30</span>);
+
+        Console.<span class="method">WriteLine</span>(numbers[<span class="number">0</span>]);  <span class="comment">// First element</span>
+        Console.<span class="method">WriteLine</span>(numbers[<span class="number">2</span>]);  <span class="comment">// Third element</span>
+    }
+}</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">10
+30</div>
+                    </div>
+
+                    <div class="notes-section">
+                        <h4>List vs. Array</h4>
+                        <ul>
+                            <li><strong>Array</strong> â€” fixed size, must declare size upfront: <code>int[] arr = new int[5];</code></li>
+                            <li><strong>List</strong> â€” dynamic size, grows automatically: <code>List&lt;int&gt; list = new List&lt;int&gt;();</code></li>
+                            <li>Lists are almost always preferred over arrays in real C# applications</li>
+                        </ul>
+                    </div>
+                    <hr>
+
+                    <!-- Lesson 2 -->
+                    <h3 class="subtitle">Lesson 2 â€” Adding Items</h3>
+                    <p>Use <code>.Add()</code> to append an item to the end of the list. Use <code>.Insert(index, value)</code> to add an item at a specific position.</p>
+
+                    <div class="code-box"><span class="class">List</span>&lt;<span class="keyword">string</span>&gt; fruits = <span class="keyword">new</span> <span class="class">List</span>&lt;<span class="keyword">string</span>&gt;();
+
+fruits.<span class="method">Add</span>(<span class="string">"Apple"</span>);    <span class="comment">// index 0</span>
+fruits.<span class="method">Add</span>(<span class="string">"Banana"</span>);   <span class="comment">// index 1</span>
+fruits.<span class="method">Add</span>(<span class="string">"Orange"</span>);   <span class="comment">// index 2</span>
+
+<span class="comment">// Insert "Mango" at index 1 â€” shifts others right</span>
+fruits.<span class="method">Insert</span>(<span class="number">1</span>, <span class="string">"Mango"</span>);
+
+Console.<span class="method">WriteLine</span>(fruits[<span class="number">1</span>]);</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Mango</div>
+                    </div>
+                    <hr>
+
+                    <!-- Lesson 3 -->
+                    <h3 class="subtitle">Lesson 3 â€” Accessing Elements &amp; Count</h3>
+                    <p>Access items using their <strong>zero-based index</strong>. Use <code>.Count</code> to get the number of items in the list.</p>
+
+                    <div class="code-box"><span class="class">List</span>&lt;<span class="keyword">string</span>&gt; names = <span class="keyword">new</span> <span class="class">List</span>&lt;<span class="keyword">string</span>&gt; { <span class="string">"Alice"</span>, <span class="string">"Bob"</span>, <span class="string">"Charlie"</span> };
+
+Console.<span class="method">WriteLine</span>(names[<span class="number">0</span>]);       <span class="comment">// Alice</span>
+Console.<span class="method">WriteLine</span>(names[<span class="number">2</span>]);       <span class="comment">// Charlie</span>
+Console.<span class="method">WriteLine</span>(names.Count);    <span class="comment">// 3</span></div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Alice
+Charlie
+3</div>
+                    </div>
+                    <hr>
+
+                    <!-- Lesson 4 -->
+                    <h3 class="subtitle">Lesson 4 â€” Removing Items</h3>
+                    <p>Three ways to remove items from a list:</p>
+
+                    <div class="code-box"><span class="class">List</span>&lt;<span class="keyword">int</span>&gt; numbers = <span class="keyword">new</span> <span class="class">List</span>&lt;<span class="keyword">int</span>&gt; { <span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>, <span class="number">40</span> };
+
+<span class="comment">// Remove by VALUE â€” removes the first match</span>
+numbers.<span class="method">Remove</span>(<span class="number">20</span>);
+<span class="comment">// List is now: 10, 30, 40</span>
+
+<span class="comment">// Remove by INDEX</span>
+numbers.<span class="method">RemoveAt</span>(<span class="number">0</span>);
+<span class="comment">// List is now: 30, 40</span>
+
+<span class="comment">// Remove ALL items</span>
+numbers.<span class="method">Clear</span>();
+<span class="comment">// List is now: (empty)</span>
+
+Console.<span class="method">WriteLine</span>(numbers.Count);</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">0</div>
+                    </div>
+                    <hr>
+
+                    <!-- Lesson 5 -->
+                    <h3 class="subtitle">Lesson 5 â€” Looping Through a List</h3>
+                    <p>You can loop through a list with a <code>for</code> loop (using index) or a <code>foreach</code> loop (simpler, no index needed).</p>
+
+                    <div class="code-box"><span class="class">List</span>&lt;<span class="keyword">string</span>&gt; cities = <span class="keyword">new</span> <span class="class">List</span>&lt;<span class="keyword">string</span>&gt; { <span class="string">"Nairobi"</span>, <span class="string">"Mombasa"</span>, <span class="string">"Kisumu"</span> };
+
+<span class="comment">// foreach â€” clean and simple</span>
+<span class="keyword">foreach</span> (<span class="keyword">string</span> city <span class="keyword">in</span> cities)
+{
+    Console.<span class="method">WriteLine</span>(city);
+}
+
+Console.<span class="method">WriteLine</span>(<span class="string">"---"</span>);
+
+<span class="comment">// for â€” use when you need the index</span>
+<span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; cities.Count; i++)
+{
+    Console.<span class="method">WriteLine</span>(i + <span class="string">": "</span> + cities[i]);
+}</div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">Nairobi
+Mombasa
+Kisumu
+---
+0: Nairobi
+1: Mombasa
+2: Kisumu</div>
+                    </div>
+                    <hr>
+
+                    <!-- Lesson 6 -->
+                    <h3 class="subtitle">Lesson 6 â€” Sorting &amp; Searching</h3>
+                    <p><code>.Sort()</code> sorts the list in ascending order. <code>.Contains()</code> checks if an item exists. <code>.IndexOf()</code> returns the index of a value, or <code>-1</code> if not found.</p>
+
+                    <div class="code-box"><span class="class">List</span>&lt;<span class="keyword">int</span>&gt; scores = <span class="keyword">new</span> <span class="class">List</span>&lt;<span class="keyword">int</span>&gt; { <span class="number">45</span>, <span class="number">12</span>, <span class="number">88</span>, <span class="number">3</span>, <span class="number">67</span> };
+
+scores.<span class="method">Sort</span>();  <span class="comment">// sorts ascending</span>
+
+<span class="keyword">foreach</span> (<span class="keyword">int</span> s <span class="keyword">in</span> scores)
+    Console.<span class="method">Write</span>(s + <span class="string">" "</span>);
+
+Console.<span class="method">WriteLine</span>();
+Console.<span class="method">WriteLine</span>(scores.<span class="method">Contains</span>(<span class="number">88</span>));    <span class="comment">// True</span>
+Console.<span class="method">WriteLine</span>(scores.<span class="method">IndexOf</span>(<span class="number">12</span>));    <span class="comment">// 1</span></div>
+
+                    <div class="result-box">
+                        <h4>Output:</h4>
+                        <div class="result-output">3 12 45 67 88
+True
+1</div>
+                    </div>
+
+                    <div class="notes-section">
+                        <h4>Common Mistakes</h4>
+                        <ul>
+                            <li>Forgetting <code>using System.Collections.Generic;</code> at the top</li>
+                            <li>Accessing an index that doesn't exist â€” causes <code>ArgumentOutOfRangeException</code></li>
+                            <li>Comparing arrays and lists â€” they are different types</li>
+                        </ul>
+                    </div>
+                    <hr>
+
+                    <!-- Exercises -->
+                    <h3 class="subtitle">Exercises</h3>
+                    <p><strong>Beginner:</strong> Create a <code>List&lt;string&gt;</code> called <code>studentNames</code>. Add 4 names, then print all using <code>foreach</code>.</p>
+                    <p><strong>Intermediate:</strong> Create a <code>List&lt;int&gt;</code> of 6 scores. Sort them, then print the lowest and highest using the first and last index after sorting.</p>
+                    <p><strong>Advanced:</strong> Create a simple phone book â€” <code>List&lt;string&gt;</code> where each entry is <code>"Name: Number"</code>. Allow the user to add entries and search by name using <code>Contains()</code>.</p>
+
+                    <div class="topic-nav-buttons">
+                        <a href="../14-advanced-oop/interfaces.html" class="nav-btn">&#8592; Previous: Advanced OOP</a>
+                        <a href="dictionaries.html" class="nav-btn">Next: Dictionaries &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+</html>

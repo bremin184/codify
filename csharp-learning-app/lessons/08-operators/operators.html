@@ -1,0 +1,519 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# Operators - Offline C# Learning</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <button class="menu-toggle" id="menuToggle">&#9776;</button>
+            <h1>C# Tutorial</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>C# Tutorial</h3>
+                <ul>
+                                                                                                                                                                                                                                                                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../csharp_intro.html">1. Introduction</a></li>
+                    <li><a href="../02-program-structure/program-structure.html">2. Program Structure</a></li>
+                    <li><a href="../03-syntax-basics/syntax-basics.html">3. Syntax Basics</a></li>
+                    <li><a href="../04-comments/comments.html">4. Comments</a></li>
+                    <li><a href="../05-variables/variables.html">5. Variables</a></li>
+                    <li><a href="../06-data-types/data-types.html">6. Data Types</a></li>
+                    <li><a href="../07-type-casting/type-casting.html">7. Type Casting</a></li>
+                    <li><a class="active" href="../08-operators/operators.html">8. Operators</a></li>
+                    <li><a href="../09-strings/strings.html">9. Strings</a></li>
+                    <li><a href="../10-user-input/user-input.html">10. User Input</a></li>
+                    <li><a href="../11-conditionals/conditionals.html">11. Conditionals</a></li>
+                    <li><a href="../12-loops/loops.html">12. Loops</a></li>
+                    <li><a href="../13-arrays/arrays.html">13. Arrays</a></li>
+                    <li><a href="../14-methods/methods.html">14. Methods</a></li>
+                    <li><a href="../15-oop/oop.html">15. OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16. Advanced OOP</a></li>
+                    <li><a href="../14-advanced-oop/inheritance.html">16.1 Inheritance</a></li>
+                    <li><a href="../14-advanced-oop/polymorphism.html">16.2 Polymorphism</a></li>
+                    <li><a href="../14-advanced-oop/abstract-classes.html">16.3 Abstraction</a></li>
+                    <li><a href="../14-advanced-oop/interfaces.html">16.4 Interfaces</a></li>
+                    <li><a href="../15-collections/lists.html">17.1 Lists</a></li>
+                    <li><a href="../15-collections/dictionaries.html">17.2 Dictionaries</a></li>
+                    <li><a href="../15-collections/queues.html">17.3 Queues</a></li>
+                    <li><a href="../15-collections/stacks.html">17.4 Stacks</a></li>
+                    <li><a href="../15-collections/hashsets.html">17.5 HashSets</a></li>
+                    <li><a href="../16-exceptions/try-catch.html">18. Exceptions</a></li>
+                    <li><a href="../17-file-handling/reading-files.html">19. File Handling</a></li>
+                    <li><a href="../18-databases/sqlite-introduction.html">20. Databases</a></li>
+                    <li><a href="../19-networking/http-basics.html">21. Networking</a></li>
+                    <li><a href="../19-networking/http-basics.html">21.1 HTTP Basics</a></li>
+                    <li><a href="../19-networking/rest-apis.html">21.2 REST APIs</a></li>
+                    <li><a href="../19-networking/sockets.html">21.3 Sockets</a></li>
+                    <li><a href="../19-networking/signalr.html">21.4 SignalR</a></li>
+                    <li><a href="../19-networking/grpc.html">21.5 gRPC</a></li>
+                    <li><a href="../20-async/async-programming.html">22. Async Programming</a></li>
+                    <li><a href="../21-building-applications/building-applications.html">23. Building Applications</a></li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <div class="content-inner">
+                    <h2 class="topic-title">C# Operators</h2>
+
+                    <p>Operators are special symbols used to perform operations on variables and values.</p>
+                    <p>They allow programs to perform calculations, comparisons, and logical decisions.</p>
+                    <p>Without operators, a program would not be able to process data or make decisions.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">What Are Operators?</h3>
+                    <p>An operator is a symbol that performs an operation on one or more values.</p>
+                    <p>Example:</p>
+                    <div class="code-box">5 + 3</div>
+                    <p>Explanation:</p>
+                    <div class="code-box">5 â†’ operand
+                        + â†’ operator
+                        3 â†’ operand</div>
+                    <p>Result:</p>
+                    <div class="code-box">8</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Why Operators Are Important</h3>
+                    <p>Operators allow programs to manipulate data.</p>
+                    <ul>
+                        <li>Perform mathematical calculations</li>
+                        <li>Compare values</li>
+                        <li>Combine logical conditions</li>
+                        <li>Control program flow</li>
+                    </ul>
+                    <p>Examples:</p>
+                    <div class="code-box">total = price * quantity
+                        age >= 18
+                        isLoggedIn && isAdmin</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Operands vs Operators</h3>
+                    <p>Operands are the values used by operators.</p>
+                    <p>Example:</p>
+                    <div class="code-box">10 - 4</div>
+                    <p>Breakdown:</p>
+                    <div class="code-box">10 â†’ operand
+                        - â†’ operator
+                        4 â†’ operand</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Categories of Operators</h3>
+                    <p>C# provides several categories of operators.</p>
+                    <ul>
+                        <li>Arithmetic Operators</li>
+                        <li>Assignment Operators</li>
+                        <li>Comparison Operators</li>
+                        <li>Logical Operators</li>
+                        <li>Bitwise Operators</li>
+                        <li>Unary Operators</li>
+                        <li>Ternary Operator</li>
+                        <li>Null-Coalescing Operator</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">Arithmetic Operators</h3>
+                    <p>Arithmetic operators perform mathematical calculations.</p>
+                    <table>
+                        <tr>
+                            <th>Operator</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td>+</td>
+                            <td>addition</td>
+                        </tr>
+                        <tr>
+                            <td>-</td>
+                            <td>subtraction</td>
+                        </tr>
+                        <tr>
+                            <td>*</td>
+                            <td>multiplication</td>
+                        </tr>
+                        <tr>
+                            <td>/</td>
+                            <td>division</td>
+                        </tr>
+                        <tr>
+                            <td>%</td>
+                            <td>remainder</td>
+                        </tr>
+                    </table>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Arithmetic Operations</h3>
+                    <div class="code-box">using System;
+
+                        class Program
+                        {
+                        static void Main()
+                        {
+                        int a = 10;
+                        int b = 3;
+
+                        Console.WriteLine(a + b);
+                        Console.WriteLine(a - b);
+                        Console.WriteLine(a * b);
+                        Console.WriteLine(a / b);
+                        Console.WriteLine(a % b);
+                        }
+                        }</div>
+                    <p>Output:</p>
+                    <div class="code-box">13
+                        7
+                        30
+                        3
+                        1</div>
+                    <p>Explanation:</p>
+                    <div class="code-box">% gives the remainder</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Increment and Decrement</h3>
+                    <p>These operators increase or decrease a variable by one.</p>
+                    <table>
+                        <tr>
+                            <th>Operator</th>
+                            <th>Meaning</th>
+                        </tr>
+                        <tr>
+                            <td>++</td>
+                            <td>add 1</td>
+                        </tr>
+                        <tr>
+                            <td>--</td>
+                            <td>subtract 1</td>
+                        </tr>
+                    </table>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Increment</h3>
+                    <div class="code-box">int number = 5;
+
+                        number++;
+
+                        Console.WriteLine(number);</div>
+                    <p>Output:</p>
+                    <div class="code-box">6</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Assignment Operators</h3>
+                    <p>Assignment operators store values in variables.</p>
+                    <table>
+                        <tr>
+                            <th>Operator</th>
+                            <th>Example</th>
+                            <th>Meaning</th>
+                        </tr>
+                        <tr>
+                            <td>=</td>
+                            <td>x = 5</td>
+                            <td>assign</td>
+                        </tr>
+                        <tr>
+                            <td>+=</td>
+                            <td>x += 3</td>
+                            <td>x = x + 3</td>
+                        </tr>
+                        <tr>
+                            <td>-=</td>
+                            <td>x -= 2</td>
+                            <td>subtract</td>
+                        </tr>
+                        <tr>
+                            <td>*=</td>
+                            <td>x *= 4</td>
+                            <td>multiply</td>
+                        </tr>
+                        <tr>
+                            <td>/=</td>
+                            <td>x /= 2</td>
+                            <td>divide</td>
+                        </tr>
+                    </table>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Assignment</h3>
+                    <div class="code-box">int score = 10;
+
+                        score += 5;
+
+                        Console.WriteLine(score);</div>
+                    <p>Output:</p>
+                    <div class="code-box">15</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Comparison Operators</h3>
+                    <p>Comparison operators compare two values and return a boolean result.</p>
+                    <table>
+                        <tr>
+                            <th>Operator</th>
+                            <th>Meaning</th>
+                        </tr>
+                        <tr>
+                            <td>==</td>
+                            <td>equal</td>
+                        </tr>
+                        <tr>
+                            <td>!=</td>
+                            <td>not equal</td>
+                        </tr>
+                        <tr>
+                            <td>&gt;</td>
+                            <td>greater</td>
+                        </tr>
+                        <tr>
+                            <td>&lt;</td>
+                            <td>less</td>
+                        </tr>
+                        <tr>
+                            <td>&gt;=</td>
+                            <td>greater or equal</td>
+                        </tr>
+                        <tr>
+                            <td>&lt;=</td>
+                            <td>less or equal</td>
+                        </tr>
+                    </table>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Comparison</h3>
+                    <div class="code-box">int age = 18;
+
+                        Console.WriteLine(age >= 18);</div>
+                    <p>Output:</p>
+                    <div class="code-box">True</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Logical Operators</h3>
+                    <p>Logical operators combine boolean expressions.</p>
+                    <table>
+                        <tr>
+                            <th>Operator</th>
+                            <th>Meaning</th>
+                        </tr>
+                        <tr>
+                            <td>&amp;&amp;</td>
+                            <td>AND</td>
+                        </tr>
+                        <tr>
+                            <td>||</td>
+                            <td>OR</td>
+                        </tr>
+                        <tr>
+                            <td>!</td>
+                            <td>NOT</td>
+                        </tr>
+                    </table>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Logical Operators</h3>
+                    <div class="code-box">bool isAdult = true;
+                        bool hasTicket = false;
+
+                        Console.WriteLine(isAdult && hasTicket);</div>
+                    <p>Output:</p>
+                    <div class="code-box">False</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Bitwise Operators</h3>
+                    <p>Bitwise operators operate on binary numbers.</p>
+                    <table>
+                        <tr>
+                            <th>Operator</th>
+                            <th>Meaning</th>
+                        </tr>
+                        <tr>
+                            <td>&amp;</td>
+                            <td>AND</td>
+                        </tr>
+                        <tr>
+                            <td>|</td>
+                            <td>OR</td>
+                        </tr>
+                        <tr>
+                            <td>^</td>
+                            <td>XOR</td>
+                        </tr>
+                        <tr>
+                            <td>~</td>
+                            <td>NOT</td>
+                        </tr>
+                        <tr>
+                            <td>&lt;&lt;</td>
+                            <td>left shift</td>
+                        </tr>
+                        <tr>
+                            <td>&gt;&gt;</td>
+                            <td>right shift</td>
+                        </tr>
+                    </table>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Bitwise</h3>
+                    <div class="code-box">int a = 5;
+                        int b = 3;
+
+                        Console.WriteLine(a & b);</div>
+                    <p>Binary explanation:</p>
+                    <div class="code-box">5 â†’ 101
+                        3 â†’ 011
+                        Result â†’ 001</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Operator Precedence</h3>
+                    <p>Operator precedence determines the order in which operations are executed.</p>
+                    <p>Example:</p>
+                    <div class="code-box">2 + 3 * 4</div>
+                    <p>Result:</p>
+                    <div class="code-box">14</div>
+                    <p>Multiplication happens <strong>before addition</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Precedence</h3>
+                    <div class="code-box">Console.WriteLine(2 + 3 * 4);</div>
+                    <p>Output:</p>
+                    <div class="code-box">14</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Short-Circuit Evaluation</h3>
+                    <p>Logical operators sometimes stop evaluating expressions early.</p>
+                    <p>Example:</p>
+                    <div class="code-box">false && something</div>
+                    <p>The second part <strong>never runs</strong>.</p>
+
+                    <hr>
+
+                    <h3 class="subtitle">Unary Operators</h3>
+                    <p>Unary operators operate on a single operand.</p>
+                    <p>Examples:</p>
+                    <div class="code-box">++
+                        --
+                        !
+                        +
+                        -</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Ternary Operator</h3>
+                    <p>The ternary operator is a short form of an if-else statement.</p>
+                    <p>Syntax:</p>
+                    <div class="code-box">condition ? value1 : value2</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: Ternary</h3>
+                    <div class="code-box">int age = 20;
+
+                        string result = age >= 18 ? "Adult" : "Minor";
+
+                        Console.WriteLine(result);</div>
+                    <p>Output:</p>
+                    <div class="code-box">Adult</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Null-Coalescing Operator</h3>
+                    <p>The null-coalescing operator returns a default value if a variable is null.</p>
+                    <p>Syntax:</p>
+                    <div class="code-box">variable ?? defaultValue</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Example: ?? Operator</h3>
+                    <div class="code-box">string name = null;
+
+                        string result = name ?? "Guest";
+
+                        Console.WriteLine(result);</div>
+                    <p>Output:</p>
+                    <div class="code-box">Guest</div>
+
+                    <hr>
+
+                    <h3 class="subtitle">Common Mistakes</h3>
+                    <ul>
+                        <li>Confusing <code>=</code> and <code>==</code></li>
+                        <li>Ignoring operator precedence</li>
+                        <li>Using integer division accidentally</li>
+                        <li>Forgetting parentheses</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">Best Practices</h3>
+                    <ul>
+                        <li>Use parentheses to clarify complex expressions</li>
+                        <li>Avoid overly complex conditions</li>
+                        <li>Use meaningful variable names</li>
+                        <li>Prefer readability over clever code</li>
+                    </ul>
+
+                    <hr>
+
+                    <h3 class="subtitle">Real World Analogy</h3>
+                    <p>Operators are like tools used to manipulate objects.</p>
+                    <p>Examples:</p>
+                    <div class="code-box">Calculator â†’ arithmetic operators
+                        Judge â†’ comparison operators
+                        Security guard â†’ logical operators</div>
+
+                    <hr>
+
+                    <div class="notes-section">
+                        <h3 class="subtitle">Summary</h3>
+                        <ul>
+                            <li>Operators perform operations on values.</li>
+                            <li>Arithmetic operators handle calculations.</li>
+                            <li>Comparison operators evaluate relationships.</li>
+                            <li>Logical operators combine conditions.</li>
+                            <li>Special operators simplify common tasks.</li>
+                        </ul>
+                    </div>
+
+                    <div class="topic-nav-buttons">
+                        <a href="../07-type-casting/type-casting.html" class="nav-btn">&#8592; Previous</a>
+                        <a href="../09-strings/strings.html" class="nav-btn">Next &#8594;</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Offline C# Learning App</p>
+        </footer>
+    </div>
+
+    <script src="../../js/navigation.js"></script>
+    <script src="../../js/highlighter.js"></script>
+</body>
+
+</html>
